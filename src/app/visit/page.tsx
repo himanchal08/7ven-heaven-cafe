@@ -11,21 +11,21 @@ import { IcingDripDivider } from "@/components/ui/IcingDripDivider";
 export const metadata: Metadata = {
   title: "Visit & Directions | 7ven Heaven Cafe, Civil Lines, Jhansi",
   description:
-    "Find 7ven Heaven Cafe at 1081 Semi Basement, Opp. Pramod Petrol Pump, Shivpuri Road, Civil Lines, Jhansi. Open daily 10 AM–12 AM. Easy pickup.",
+    "Find 7ven Heaven Cafe at 1081 Semi Basement, Opp. Pramod Petrol Pump, Civil Lines, Jhansi. Open 10 AM - 12 AM.",
   alternates: { canonical: "/visit" },
   openGraph: {
     type: "website",
     url: "/visit",
     title: "Visit & Directions | 7ven Heaven Cafe, Civil Lines, Jhansi",
     description:
-      "Find 7ven Heaven Cafe at 1081 Semi Basement, Opp. Pramod Petrol Pump, Shivpuri Road, Civil Lines, Jhansi. Open daily 10 AM–12 AM. Easy pickup.",
-    images: [{ url: "/assets/og-image.png", width: 1200, height: 630 }],
+      "Find 7ven Heaven Cafe at 1081 Semi Basement, Opp. Pramod Petrol Pump, Civil Lines, Jhansi. Open 10 AM - 12 AM.",
+    images: [{ url: "/assets/og-image.png", width: 1200, height: 630, type: "image/png" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Visit & Directions | 7ven Heaven Cafe, Civil Lines, Jhansi",
     description:
-      "Find 7ven Heaven Cafe at 1081 Semi Basement, Opp. Pramod Petrol Pump, Shivpuri Road, Civil Lines, Jhansi. Open daily 10 AM–12 AM. Easy pickup.",
+      "Find 7ven Heaven Cafe at 1081 Semi Basement, Opp. Pramod Petrol Pump, Civil Lines, Jhansi. Open 10 AM - 12 AM.",
     images: ["/assets/og-image.png"],
   },
 };
@@ -55,17 +55,17 @@ const WALK_IN_AMENITIES = [
 
 const BEST_TIMES = [
   {
-    window: "10:00 AM – 2:00 PM",
+    window: "10:00 AM - 2:00 PM",
     title: "Calm Café Hours",
     desc: "Unhurried cold coffee, grilled sandwiches, and freshly stocked morning pastry trays.",
   },
   {
-    window: "5:00 PM – 9:30 PM",
+    window: "5:00 PM - 9:30 PM",
     title: "Peak Hangout Buzz",
     desc: "Busy Civil Lines evening crowd for pizzas, thick shakes, warm brownies, and family pickups.",
   },
   {
-    window: "9:30 PM – 12:00 AM",
+    window: "9:30 PM - 12:00 AM",
     title: "Midnight Rescue Window",
     desc: "Ideal for surprise birthday pickups. WhatsApp us by 8:30 PM to lock your exotic flavour.",
   },
@@ -77,7 +77,6 @@ export default function VisitPage() {
       <Navbar />
 
       <main className="flex-1">
-        {/* Floor M1 Hero */}
         <section
           data-floor="M1"
           data-floor-label="FIND HEAVEN"
@@ -120,16 +119,13 @@ export default function VisitPage() {
           bottomColor="var(--buttercream)"
         />
 
-        {/* Illustrated Landmark Map + 5 Real Café Photos + Weekly Hours */}
         <FindHeaven />
 
-        {/* Live Google Map + Amenities */}
         <section
           aria-label="Live map and amenities"
           className="bg-[var(--buttercream)] text-[var(--night)] pb-20 md:pb-28 border-t border-[var(--line-light)] pt-16"
         >
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12 space-y-16">
-            {/* Real Interactive Google Maps Embed */}
             <div className="overflow-hidden rounded-2xl border border-[var(--line-light)] bg-[#FFFBF4] shadow-lg">
               <div className="flex flex-wrap items-center justify-center sm:justify-between text-center sm:text-left gap-2 bg-[var(--night)] px-5 py-3.5 text-[var(--buttercream)]">
                 <span className="font-led text-[11px] tracking-[0.14em] text-[var(--halo)]">
@@ -153,7 +149,6 @@ export default function VisitPage() {
               />
             </div>
 
-            {/* Walk-in Amenities */}
             <div className="space-y-8">
               <h2
                 className="font-shout text-[var(--night)] text-center sm:text-left"
@@ -201,7 +196,6 @@ export default function VisitPage() {
           bottomColor="var(--night)"
         />
 
-        {/* Best Times to Visit */}
         <section
           aria-label="Best times to visit"
           className="bg-after-hours text-[var(--buttercream)] py-20 md:py-24"

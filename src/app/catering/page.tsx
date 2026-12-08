@@ -12,21 +12,21 @@ import { IcingDripDivider } from "@/components/ui/IcingDripDivider";
 export const metadata: Metadata = {
   title: "Event Catering & Bulk Cakes | 7ven Heaven Cafe, Jhansi",
   description:
-    "Custom multi-tier eggless cakes, brownie boxes & party trays for birthdays, weddings & college fests in Jhansi. Book with 7ven Heaven Cafe.",
+    "Custom eggless multi-tier cakes, brownie boxes & party trays for birthdays, weddings & fests in Jhansi.",
   alternates: { canonical: "/catering" },
   openGraph: {
     type: "website",
     url: "/catering",
     title: "Event Catering & Bulk Cakes | 7ven Heaven Cafe, Jhansi",
     description:
-      "Custom multi-tier eggless cakes, brownie boxes & party trays for birthdays, weddings & college fests in Jhansi. Book with 7ven Heaven Cafe.",
-    images: [{ url: "/assets/og-image.png", width: 1200, height: 630 }],
+      "Custom eggless multi-tier cakes, brownie boxes & party trays for birthdays, weddings & fests in Jhansi.",
+    images: [{ url: "/assets/og-image.png", width: 1200, height: 630, type: "image/png" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Event Catering & Bulk Cakes | 7ven Heaven Cafe, Jhansi",
     description:
-      "Custom multi-tier eggless cakes, brownie boxes & party trays for birthdays, weddings & college fests in Jhansi. Book with 7ven Heaven Cafe.",
+      "Custom eggless multi-tier cakes, brownie boxes & party trays for birthdays, weddings & fests in Jhansi.",
     images: ["/assets/og-image.png"],
   },
 };
@@ -61,7 +61,6 @@ export default function CateringPage() {
       <Navbar />
 
       <main className="flex-1">
-        {/* Floor E2 Hero */}
         <section
           data-floor="E2"
           data-floor-label="BIG DAYS"
@@ -115,7 +114,6 @@ export default function CateringPage() {
           bottomColor="var(--buttercream)"
         />
 
-        {/* Editorial Tall Package Panels */}
         <section
           aria-label="Event packages"
           className="bg-[var(--buttercream)] text-[var(--night)] py-20 md:py-28"
@@ -210,7 +208,6 @@ export default function CateringPage() {
           bottomColor="var(--night)"
         />
 
-        {/* 3-Step Process */}
         <section
           aria-label="How event booking works"
           className="bg-after-hours text-[var(--buttercream)] py-20 md:py-24"
@@ -254,7 +251,6 @@ export default function CateringPage() {
           bottomColor="var(--buttercream)"
         />
 
-        {/* Event Inquiry Form */}
         <section
           id="catering-form"
           aria-label="Catering inquiry form"

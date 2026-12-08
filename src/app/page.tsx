@@ -18,58 +18,45 @@ export default function HomePage() {
       <Navbar />
 
       <main className="flex-1">
-        {/* Floor G · "HEAVEN IS one floor DOWNSTAIRS." Hero */}
         <Hero />
 
-        {/* Liquid Icing Drip: Night -> Buttercream */}
         <IcingDripDivider
           topColor="var(--night)"
           bottomColor="var(--buttercream)"
         />
 
-        {/* Floors 07 -> 01 · Pinned 7-Step Staircase Descent */}
         <Staircase />
 
-        {/* Liquid Icing Drip: Buttercream -> Night */}
         <IcingDripDivider
           topColor="var(--buttercream)"
           bottomColor="var(--night)"
         />
 
-        {/* Floor 06 · The 7 Wonders (Pinned Horizontal Gallery with 7 Real Cutouts) */}
         <SevenWonders />
 
-        {/* Floor 05 · Midnight Manifesto (Scroll-Scrubbed Words + SlotWord) */}
         <Manifesto />
 
-        {/* Liquid Icing Drip: Night -> Buttercream */}
         <IcingDripDivider
           topColor="var(--night)"
           bottomColor="var(--buttercream)"
         />
 
-        {/* Floor 03 · Interactive Layered Build-a-Cake Studio */}
         <CakeBuilder />
 
-        {/* Liquid Icing Drip: Buttercream -> Night */}
         <IcingDripDivider
           topColor="var(--buttercream)"
           bottomColor="var(--night)"
         />
 
-        {/* Floor 02 · The Receipt Wall (Draggable Reviews + Real Craft Triptych) */}
         <ReceiptWall />
 
-        {/* Liquid Icing Drip: Night -> Buttercream */}
         <IcingDripDivider
           topColor="var(--night)"
           bottomColor="var(--buttercream)"
         />
 
-        {/* Floor 01 · How to Find Heaven (Scroll-Drawn Map + 5 Real Café Photos) */}
         <FindHeaven />
 
-        {/* Good to Know FAQ */}
         <section
           id="faq"
           data-floor="01"
@@ -102,7 +89,6 @@ export default function HomePage() {
         </section>
       </main>
 
-      {/* Floor B1 · Footer with Stack-a-Cake Arcade Game */}
       <Footer showGame />
     </div>
   );

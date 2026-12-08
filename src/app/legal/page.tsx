@@ -9,21 +9,21 @@ import { IcingDripDivider } from "@/components/ui/IcingDripDivider";
 export const metadata: Metadata = {
   title: "Privacy, Exact Weight & Allergens | 7ven Heaven Cafe",
   description:
-    "Plain-English DPDP privacy policy, exact cake weight billing, refund terms, and 100% eggless allergen notice for 7ven Heaven Cafe, Civil Lines.",
+    "DPDP privacy policy, exact cake weight billing, refund terms, and 100% eggless allergen notice for 7ven Heaven Cafe.",
   alternates: { canonical: "/legal" },
   openGraph: {
     type: "website",
     url: "/legal",
     title: "Privacy, Exact Weight & Allergens | 7ven Heaven Cafe",
     description:
-      "Plain-English DPDP privacy policy, exact cake weight billing, refund terms, and 100% eggless allergen notice for 7ven Heaven Cafe, Civil Lines.",
-    images: [{ url: "/assets/og-image.png", width: 1200, height: 630 }],
+      "DPDP privacy policy, exact cake weight billing, refund terms, and 100% eggless allergen notice for 7ven Heaven Cafe.",
+    images: [{ url: "/assets/og-image.png", width: 1200, height: 630, type: "image/png" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Privacy, Exact Weight & Allergens | 7ven Heaven Cafe",
     description:
-      "Plain-English DPDP privacy policy, exact cake weight billing, refund terms, and 100% eggless allergen notice for 7ven Heaven Cafe, Civil Lines.",
+      "DPDP privacy policy, exact cake weight billing, refund terms, and 100% eggless allergen notice for 7ven Heaven Cafe.",
     images: ["/assets/og-image.png"],
   },
 };
@@ -34,7 +34,6 @@ export default function LegalPage() {
       <Navbar />
 
       <main className="flex-1">
-        {/* Floor L0 Calm Hero */}
         <section
           data-floor="L0"
           data-floor-label="FINE PRINT"
@@ -66,10 +65,8 @@ export default function LegalPage() {
           bottomColor="var(--buttercream)"
         />
 
-        {/* Sticky Section Tabs */}
         <LegalTabs />
 
-        {/* Policy Cards */}
         <section
           aria-label="Policies"
           className="bg-[var(--buttercream)] text-[var(--night)] py-14 md:py-20"

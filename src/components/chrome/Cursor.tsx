@@ -16,11 +16,6 @@ interface Sprinkle {
 
 const SPRINKLE_COLORS = ["#FFC23D", "#E1213A", "#F6EAD7", "#F4C9D2"];
 
-/**
- * Demand-Driven Custom After Hours Pointer:
- * - Zero idle CPU/GPU cost: RAF automatically stops when cursor settles and no sprinkles exist.
- * - Uses GPU-only transforms; canvas is hidden when empty.
- */
 export function Cursor() {
   const dotRef = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);

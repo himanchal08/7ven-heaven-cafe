@@ -9,9 +9,6 @@ interface SlotWordProps {
   className?: string;
 }
 
-/**
- * Synchronized vertical slot-machine word switcher (inspired by Svarn's philosophy slot).
- */
 export function SlotWord({
   words,
   intervalMs = 2400,

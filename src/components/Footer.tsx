@@ -22,11 +22,6 @@ interface FooterProps {
 
 const WORDMARK_CHARS = "7VEN HEAVEN".split("");
 
-/**
- * Floor B1: "You've arrived."
- * Features the interactive Stack-a-Cake game, cursor-dodging giant wordmark,
- * Jhansi Fort skyline accent, copyable phone, and "Take the lift to G ↑".
- */
 export function Footer({
   showGame = true,
 }: FooterProps) {
@@ -51,7 +46,6 @@ export function Footer({
       data-floor-label="BASEMENT ONE"
       className="relative w-full bg-[var(--night-deep)] text-[var(--buttercream)] border-t border-[var(--line-dark)] overflow-hidden"
     >
-      {/* Subtle Jhansi Fort Skyline Silhouette behind lower footer */}
       <img
         src={assets.illustrations.jhansiSkyline}
         alt=""
@@ -60,7 +54,6 @@ export function Footer({
       />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12 pt-16 md:pt-24 pb-10 space-y-14">
-        {/* Top B1 Arrival Strip + Take the Lift Back Up */}
         <div className="flex flex-col sm:flex-row items-center sm:items-end justify-between gap-6 border-b border-[var(--line-dark)] pb-8 text-center sm:text-left">
           <div className="space-y-2">
             <span className="font-led text-[11px] tracking-[0.2em] text-[var(--halo)]">
@@ -81,10 +74,8 @@ export function Footer({
           </button>
         </div>
 
-        {/* Interactive Stack-a-Cake Footer Mini-Game */}
         {showGame && <StackACake />}
 
-        {/* 4 Editorial Columns (Centered on mobile, left-aligned on sm+) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 text-center sm:text-left">
           <div className="space-y-3">
             <p className="font-led text-[11px] tracking-[0.18em] text-[var(--halo)]">
@@ -222,7 +213,6 @@ export function Footer({
           </div>
         </div>
 
-        {/* Giant Playful Cursor-Reactive Wordmark */}
         <div className="w-full pt-4 border-t border-[var(--line-dark)] text-center select-none overflow-hidden">
           <Link
             href="/"
@@ -241,7 +231,6 @@ export function Footer({
           </Link>
         </div>
 
-        {/* Bottom Legal Line */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--buttercream)]/55 text-center sm:text-left">
           <p>
             7ven Heaven Cafe · Civil Lines, Jhansi · Est. 2018 · FSSAI Lic. No.{" "}

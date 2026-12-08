@@ -11,14 +11,14 @@ const OCCASIONS = [
   "House Gathering",
 ] as const;
 
-const GUEST_COUNTS = ["15–30", "30–60", "60–120", "120+"] as const;
+const GUEST_COUNTS = ["15-30", "30-60", "60-120", "120+"] as const;
 
 export function CateringInquiryForm() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [occasion, setOccasion] = useState<string>("Birthday");
   const [eventDate, setEventDate] = useState("");
-  const [guestCount, setGuestCount] = useState<string>("30–60");
+  const [guestCount, setGuestCount] = useState<string>("30-60");
   const [venueArea, setVenueArea] = useState("");
   const [details, setDetails] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -73,7 +73,7 @@ export function CateringInquiryForm() {
               required
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              placeholder="+91 98390 00000"
+              placeholder="+91 12345 67898"
               className="w-full rounded-xl border border-[#241410]/25 bg-[#FBF5EB] px-4 py-3 text-sm font-medium placeholder:text-[#6B5852]/70 focus:border-[#6E1F35] focus:bg-white focus:outline-none transition-colors"
             />
           </label>
@@ -110,7 +110,6 @@ export function CateringInquiryForm() {
           </label>
         </div>
 
-        {/* Estimated guest count pills */}
         <div>
           <span className="block text-center sm:text-left text-sm font-bold mb-2">
             Estimated guest count

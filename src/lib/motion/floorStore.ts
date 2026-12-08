@@ -23,7 +23,6 @@ const SERVER_FLOOR: FloorState = {
 };
 const EMPTY_TOASTS: ToastItem[] = [];
 
-// ── Lift Floor Store ────────────────────────────────────────────────────────
 let floorState: FloorState = SERVER_FLOOR;
 const floorListeners = new Set<() => void>();
 
@@ -56,7 +55,6 @@ export function useFloorState(): FloorState {
   );
 }
 
-// ── Toast Store ─────────────────────────────────────────────────────────────
 let toasts: ToastItem[] = EMPTY_TOASTS;
 let toastSeq = 0;
 const toastListeners = new Set<() => void>();
@@ -86,7 +84,6 @@ export function useToasts(): ToastItem[] {
   );
 }
 
-// ── Theme / Midnight Mode Store ─────────────────────────────────────────────
 let isMidnightActive = false;
 let themePreference: ThemePreference = "auto";
 const themeListeners = new Set<() => void>();
@@ -111,7 +108,6 @@ export function toggleMidnightMode() {
   try {
     window.localStorage.setItem("7h_theme_pref", pref);
   } catch {
-    // ignore storage failures
   }
   setMidnightState(next, pref);
   showToast(
@@ -127,7 +123,6 @@ export function getSavedThemePreference(): ThemePreference {
     const val = window.localStorage.getItem("7h_theme_pref");
     if (val === "night" || val === "midnight") return val;
   } catch {
-    // ignore
   }
   return "auto";
 }

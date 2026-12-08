@@ -70,7 +70,6 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
   const clock = useIstClock();
   const sprinkleCanvasRef = useRef<HTMLCanvasElement | null>(null);
 
-  // 1. Snappy, low-latency Lenis smooth scroll synced cleanly with GSAP ticker
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -100,7 +99,6 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  // 2. Auto Midnight Mode (after 9 PM IST unless user manually chose otherwise)
   useEffect(() => {
     if (!clock.mounted) return;
     const saved = getSavedThemePreference();
@@ -111,7 +109,6 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
     }
   }, [clock.mounted, clock.isMidnightAuto]);
 
-  // 3. Route-level + section `[data-floor]` ScrollTrigger sync
   useEffect(() => {
     const base = ROUTE_FLOORS[pathname] ?? { code: "B7", label: "LOST FLOOR" };
     setCurrentFloor(base.code, base.label);
@@ -140,7 +137,6 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
     };
   }, [pathname]);
 
-  // 4. Visibility-aware tab title easter egg
   useEffect(() => {
     const originalTitle = document.title;
     let restoreTimer: number | null = null;
@@ -168,7 +164,6 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
     };
   }, [pathname]);
 
-  // 5. `777` Sprinkle Storm keyboard easter egg (zero-cost canvas hidden when idle)
   useEffect(() => {
     let buffer = "";
     let rafId = 0;

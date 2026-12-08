@@ -3,12 +3,6 @@
 import { useSyncExternalStore } from "react";
 import { assets } from "@/config/assets";
 
-/**
- * Subtle Sound Manager (strictly OFF by default).
- * Plays uploaded MP3s from `assets.audio` if present, or clean
- * synthesized Web Audio brass chimes / soft pops as zero-404 fallbacks.
- */
-
 let enabled = false;
 const listeners = new Set<() => void>();
 let audioCtx: AudioContext | null = null;
@@ -50,7 +44,6 @@ export function toggleSound(): boolean {
   try {
     window.localStorage.setItem("7h_sound", enabled ? "on" : "off");
   } catch {
-    // ignore
   }
   listeners.forEach((l) => l());
   if (enabled) {
@@ -81,7 +74,6 @@ function playFile(url: string, volume = 0.35): boolean {
   }
 }
 
-/** Warm dual-harmonic brass lift ding */
 export function playLiftDing() {
   if (!enabled) return;
   if (assets.audio.liftDing && playFile(assets.audio.liftDing, 0.35)) return;
@@ -111,7 +103,6 @@ export function playLiftDing() {
   });
 }
 
-/** Subtle tactile pop on button/cake selection */
 export function playPop() {
   if (!enabled) return;
   if (assets.audio.pop && playFile(assets.audio.pop, 0.28)) return;
@@ -135,7 +126,6 @@ export function playPop() {
   osc.stop(now + 0.09);
 }
 
-/** Soft warm chord when lighting the candle / sending WhatsApp order */
 export function playCandleWhoosh() {
   if (!enabled) return;
   if (assets.audio.candleWhoosh && playFile(assets.audio.candleWhoosh, 0.35))

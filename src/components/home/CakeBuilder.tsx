@@ -33,8 +33,8 @@ const TOPPINGS = [
 ] as const;
 
 const WEIGHTS = [
-  { label: "500g", estimate: "₹650 – ₹800", layers: 2 },
-  { label: "1 kg", estimate: "₹1,250 – ₹1,550", layers: 3 },
+  { label: "500g", estimate: "₹650 - ₹800", layers: 2 },
+  { label: "1 kg", estimate: "₹1,250 - ₹1,550", layers: 3 },
   { label: "1.5 kg+", estimate: "₹1,900+", layers: 3 },
   { label: "Custom Tier", estimate: "Quote on WhatsApp", layers: 4 },
 ] as const;
@@ -46,11 +46,6 @@ const QUICK_INSCRIPTIONS = [
   "Happy Anniversary",
 ] as const;
 
-/**
- * Interactive Layered Build-a-Cake Studio (Floor 03).
- * Stacks visual sponge, frosting drip, garnish, piped Caveat Brush inscription,
- * and lights the animated #7 candle when sent to the kitchen on WhatsApp.
- */
 export function CakeBuilder() {
   const [spongeIdx, setSpongeIdx] = useState(0);
   const [frostingIdx, setFrostingIdx] = useState(0);
@@ -132,7 +127,6 @@ export function CakeBuilder() {
       className="relative bg-[var(--buttercream)] text-[var(--night)] py-20 md:py-28 scroll-mt-16"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
-        {/* Top Editorial Header */}
         <div className="flex flex-col items-center text-center md:flex-row md:items-end md:text-left justify-between gap-6 border-b border-[var(--line-light)] pb-6 mb-10 md:mb-12">
           <div className="space-y-2">
             <span className="font-led text-[11px] tracking-[0.18em] text-[var(--cherry)]">
@@ -156,10 +150,8 @@ export function CakeBuilder() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* ── LEFT STICKY LIVE LAYERED CAKE STAGE + RECEIPT ─────────────── */}
           <div className="lg:col-span-5 cake-sticky-media space-y-5">
             <div className="relative overflow-hidden rounded-2xl border border-[var(--night)]/15 bg-[var(--night)] p-6 sm:p-8 text-[var(--buttercream)] shadow-2xl shadow-[var(--night)]/20">
-              {/* Top Stage Status */}
               <div className="flex items-center justify-between gap-2 pb-4 border-b border-[var(--line-dark)]">
                 <span className="font-led text-[10px] tracking-[0.16em] text-[var(--halo)]">
                   LIVE CAKE PREVIEW · {weight.label.toUpperCase()}
@@ -169,14 +161,12 @@ export function CakeBuilder() {
                 </span>
               </div>
 
-              {/* Interactive SVG Layered Cake Visualizer */}
               <div className="relative my-4 flex flex-col items-center justify-center py-4">
                 <svg
                   viewBox="0 0 360 280"
                   className="w-full max-w-[330px] h-auto overflow-visible"
                   aria-label={`Live cake preview: ${sponge.name} sponge with ${frosting.name} frosting`}
                 >
-                  {/* Warm glow when candle is lit */}
                   {candleLit && (
                     <circle
                       cx="180"
@@ -187,16 +177,13 @@ export function CakeBuilder() {
                     />
                   )}
 
-                  {/* Signature Number "7" Candle on Top */}
                   <g transform="translate(160, 26)">
-                    {/* Wick */}
                     <path
                       d="M 20 14 V 24"
                       stroke="#F6EAD7"
                       strokeWidth="2.5"
                       strokeLinecap="round"
                     />
-                    {/* Animated Flickering Flame (lights on WhatsApp submit or hover) */}
                     <AnimatePresence>
                       {candleLit && (
                         <motion.g
@@ -213,7 +200,6 @@ export function CakeBuilder() {
                         </motion.g>
                       )}
                     </AnimatePresence>
-                    {/* Wax 7 */}
                     <path
                       d="M 6 24 H 34 V 32 L 19 64 H 10 L 24 33 H 11 V 38 H 6 V 24 Z"
                       fill="#FFC23D"
@@ -223,7 +209,6 @@ export function CakeBuilder() {
                     />
                   </g>
 
-                  {/* Pedestal Stand */}
                   <ellipse
                     cx="180"
                     cy="240"
@@ -241,14 +226,12 @@ export function CakeBuilder() {
                     fill="none"
                   />
 
-                  {/* Dynamic Stacked Sponge Layers (animates when weight or sponge changes) */}
                   <motion.g
                     key={`${sponge.name}-${weight.layers}`}
                     initial={{ y: -14, opacity: 0.4 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ type: "spring", stiffness: 360, damping: 24 }}
                   >
-                    {/* Bottom Tier Sponge */}
                     <rect
                       x="76"
                       y="174"
@@ -259,7 +242,6 @@ export function CakeBuilder() {
                       stroke="#150D18"
                       strokeWidth="2.5"
                     />
-                    {/* Mid Filling Cream Band */}
                     <rect
                       x="76"
                       y="162"
@@ -270,7 +252,6 @@ export function CakeBuilder() {
                       stroke="#150D18"
                       strokeWidth="2"
                     />
-                    {/* Top Tier Sponge */}
                     <rect
                       x="76"
                       y="108"
@@ -282,7 +263,6 @@ export function CakeBuilder() {
                       strokeWidth="2.5"
                     />
 
-                    {/* Optional Extra Upper Tier for Custom Tier */}
                     {weight.layers >= 4 && (
                       <motion.rect
                         initial={{ y: -18, opacity: 0 }}
@@ -299,7 +279,6 @@ export function CakeBuilder() {
                     )}
                   </motion.g>
 
-                  {/* Frosting Crown + Organic Drip */}
                   <motion.path
                     key={frosting.name}
                     initial={{ scaleY: 0.6, opacity: 0.5 }}
@@ -312,7 +291,6 @@ export function CakeBuilder() {
                     strokeWidth="2.5"
                   />
 
-                  {/* Toppings Accents */}
                   <g key={topping}>
                     {topping === "Fresh Fruit & Cherries" && (
                       <>
@@ -429,7 +407,6 @@ export function CakeBuilder() {
                   </g>
                 </svg>
 
-                {/* Live Piped Message Plaque in Caveat Brush */}
                 <div className="mt-2 w-full rounded-xl border border-[var(--halo)]/35 bg-[var(--night-elevated)] px-4 py-3 text-center">
                   <p className="font-led text-[9px] tracking-[0.2em] text-[var(--halo)]/80 mb-1">
                     PIPED ON TOP IN ICING
@@ -440,7 +417,6 @@ export function CakeBuilder() {
                 </div>
               </div>
 
-              {/* Departure Mono Counter Slip Summary */}
               <dl className="grid grid-cols-2 gap-y-2 border-t border-dashed border-[var(--line-dark)] pt-4 font-led text-[11px]">
                 <dt className="text-[var(--muted-on-dark)]">SPONGE</dt>
                 <dd className="text-right text-[var(--buttercream)]">
@@ -470,12 +446,10 @@ export function CakeBuilder() {
             </div>
           </div>
 
-          {/* ── RIGHT INTERACTIVE STUDIO CONTROLS ─────────────────────────── */}
           <form
             onSubmit={handleSubmit}
             className="lg:col-span-7 rounded-2xl border border-[var(--line-light)] bg-[#FFFBF4] p-6 sm:p-8 md:p-10 space-y-7 shadow-xl shadow-[var(--night)]/5"
           >
-            {/* 01 Sponge */}
             <div>
               <span className="block text-center sm:text-left font-led text-[11px] tracking-[0.16em] text-[var(--night)]/65 mb-2.5">
                 01 · CHOOSE SPONGE (100% EGGLESS)
@@ -510,7 +484,6 @@ export function CakeBuilder() {
               </div>
             </div>
 
-            {/* 02 Frosting */}
             <div>
               <span className="block text-center sm:text-left font-led text-[11px] tracking-[0.16em] text-[var(--night)]/65 mb-2.5">
                 02 · CHOOSE FROSTING &amp; DRIP
@@ -544,7 +517,6 @@ export function CakeBuilder() {
               </div>
             </div>
 
-            {/* 03 Topping */}
             <div>
               <span className="block text-center sm:text-left font-led text-[11px] tracking-[0.16em] text-[var(--night)]/65 mb-2.5">
                 03 · SIGNATURE TOPPING
@@ -573,7 +545,6 @@ export function CakeBuilder() {
               </div>
             </div>
 
-            {/* 04 Weight */}
             <div>
               <span className="block text-center sm:text-left font-led text-[11px] tracking-[0.16em] text-[var(--night)]/65 mb-2.5">
                 04 · EXACT COUNTER WEIGHT
@@ -613,7 +584,6 @@ export function CakeBuilder() {
               </div>
             </div>
 
-            {/* 05 Live Piped Message */}
             <div className="space-y-2.5">
               <label className="block">
                 <span className="block text-center sm:text-left font-led text-[11px] tracking-[0.16em] text-[var(--night)]/65 mb-2">
@@ -645,7 +615,6 @@ export function CakeBuilder() {
               </div>
             </div>
 
-            {/* 06 Contact & Pickup Details (Indian formatting) */}
             <div className="space-y-4 pt-2 border-t border-[var(--line-light)]">
               <span className="block text-center sm:text-left font-led text-[11px] tracking-[0.16em] text-[var(--night)]/65">
                 06 · COUNTER DETAILS
@@ -675,7 +644,7 @@ export function CakeBuilder() {
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+91 98390 00000"
+                    placeholder="+91 12345 67898"
                     className="w-full rounded-xl border border-[var(--line-light)] bg-[var(--buttercream)]/60 px-4 py-3 text-sm font-medium focus:border-[var(--night)] focus:bg-white focus:outline-none"
                   />
                 </label>
@@ -698,7 +667,7 @@ export function CakeBuilder() {
 
                 <label className="block">
                   <span className="block text-xs font-bold mb-1.5">
-                    Preferred time (10:00 AM – 12:00 AM)
+                    Preferred time (10:00 AM - 12:00 AM)
                   </span>
                   <input
                     type="text"
@@ -724,7 +693,6 @@ export function CakeBuilder() {
               </label>
             </div>
 
-            {/* Single Cherry Accent Submit */}
             <div className="space-y-3 pt-1">
               <IcingButton
                 type="submit"

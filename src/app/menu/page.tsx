@@ -11,21 +11,21 @@ import { IcingDripDivider } from "@/components/ui/IcingDripDivider";
 export const metadata: Metadata = {
   title: "Menu & INR Prices | 7ven Heaven Cafe, Civil Lines, Jhansi",
   description:
-    "Explore 30+ eggless classic & exotic cakes (500g/1kg), brownies, ice cream, pizzas & shakes in INR at 7ven Heaven Cafe, Civil Lines, Jhansi.",
+    "30+ eggless classic & exotic cakes, brownies, ice cream, pizzas & shakes in INR at 7ven Heaven Cafe, Jhansi.",
   alternates: { canonical: "/menu" },
   openGraph: {
     type: "website",
     url: "/menu",
     title: "Menu & INR Prices | 7ven Heaven Cafe, Civil Lines, Jhansi",
     description:
-      "Explore 30+ eggless classic & exotic cakes (500g/1kg), brownies, ice cream, pizzas & shakes in INR at 7ven Heaven Cafe, Civil Lines, Jhansi.",
-    images: [{ url: "/assets/og-image.png", width: 1200, height: 630 }],
+      "30+ eggless classic & exotic cakes, brownies, ice cream, pizzas & shakes in INR at 7ven Heaven Cafe, Jhansi.",
+    images: [{ url: "/assets/og-image.png", width: 1200, height: 630, type: "image/png" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Menu & INR Prices | 7ven Heaven Cafe, Civil Lines, Jhansi",
     description:
-      "Explore 30+ eggless classic & exotic cakes (500g/1kg), brownies, ice cream, pizzas & shakes in INR at 7ven Heaven Cafe, Civil Lines, Jhansi.",
+      "30+ eggless classic & exotic cakes, brownies, ice cream, pizzas & shakes in INR at 7ven Heaven Cafe, Jhansi.",
     images: ["/assets/og-image.png"],
   },
 };
@@ -36,7 +36,6 @@ export default function MenuPage() {
       <Navbar />
 
       <main className="flex-1">
-        {/* Floor C1 Editorial Velvet Hero */}
         <section
           data-floor="C1"
           data-floor-label="THE COUNTER"
@@ -68,7 +67,6 @@ export default function MenuPage() {
           bottomColor="var(--buttercream)"
         />
 
-        {/* Editorial Price Board */}
         <MenuCatalog />
 
         <IcingDripDivider
@@ -76,7 +74,6 @@ export default function MenuPage() {
           bottomColor="var(--night)"
         />
 
-        {/* Custom Quote Band */}
         <section
           aria-label="Custom cake quote"
           className="bg-after-hours text-[var(--buttercream)] py-20 md:py-28"

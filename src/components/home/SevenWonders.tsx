@@ -24,11 +24,8 @@ export interface WonderSpec {
   description: string;
   image: string;
   alt: string;
-  /** Atmospheric radial accent glow unique to this cake */
   glow: string;
-  /** Theme colour dots for subtle garnish burst on hover */
   garnishColors: readonly [string, string, string];
-  /** Pre-fill mapping into CakeBuilder */
   builderPreset: {
     sponge: string;
     frosting: string;
@@ -186,10 +183,6 @@ export const SEVEN_WONDERS: readonly WonderSpec[] = [
   },
 ];
 
-/**
- * The 7 Wonders: Pinned Horizontal Editorial Gallery (Desktop) + Snap Carousel (Mobile).
- * Showcases all 7 real transparent cake cutouts floating freely with hover garnish bursts & PriceFlip.
- */
 export function SevenWonders() {
   const wrapRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -266,9 +259,7 @@ export function SevenWonders() {
       aria-label="The 7 Wonders: Seven signature cakes"
       className="relative w-full bg-[var(--night)] text-[var(--buttercream)] overflow-hidden"
     >
-      {/* ── DESKTOP PINNED HORIZONTAL GALLERY (lg+) ────────────────────────── */}
       <div className="hidden lg:flex h-[100svh] flex-col justify-between pt-20 pb-8">
-        {/* Top Header Bar */}
         <div className="mx-auto w-full max-w-[1440px] px-12 flex items-end justify-between border-b border-[var(--line-dark)] pb-4 shrink-0">
           <div className="flex items-baseline gap-4">
             <span className="font-led text-xs tracking-[0.2em] text-[var(--halo)]">
@@ -282,7 +273,6 @@ export function SevenWonders() {
             <span className="font-led text-xs tracking-[0.18em] text-[var(--buttercream)]/75">
               NO. {SEVEN_WONDERS[activeIdx]?.num ?? "01"} / 07
             </span>
-            {/* Tiny progress bar */}
             <div className="h-1 w-28 overflow-hidden rounded-full bg-[var(--line-dark)]">
               <div
                 className="h-full bg-[var(--halo)] transition-all duration-300"
@@ -294,7 +284,6 @@ export function SevenWonders() {
           </div>
         </div>
 
-        {/* Horizontal Panels Track */}
         <div className="relative flex-1 flex items-center overflow-hidden">
           <div ref={trackRef} className="flex will-change-transform">
             {SEVEN_WONDERS.map((wonder) => (
@@ -303,7 +292,6 @@ export function SevenWonders() {
                 className="relative w-screen shrink-0 px-8 xl:px-12 flex items-center justify-center"
               >
                 <div className="mx-auto grid w-full max-w-[1340px] grid-cols-12 items-center gap-6 xl:gap-8">
-                  {/* Left: Editorial Typography & CTA (6 cols) */}
                   <div className="col-span-6 space-y-4 xl:space-y-5 relative z-10">
                     <div className="flex items-center gap-3">
                       <span className="font-led text-xs tracking-[0.18em] text-[var(--halo)]">
@@ -350,7 +338,6 @@ export function SevenWonders() {
                     </div>
                   </div>
 
-                  {/* Right: Unboxed Floating Transparent Cake Cutout (6 cols, balanced at 1024/1280/1440) */}
                   <div className="col-span-6 relative flex items-center justify-center">
                     <div
                       data-cursor="taste"
@@ -366,14 +353,12 @@ export function SevenWonders() {
                       }}
                       className="group relative flex h-[340px] w-[340px] xl:h-[460px] xl:w-[460px] items-center justify-center cursor-pointer"
                     >
-                      {/* Bespoke Cake Mood Backlight */}
                       <div
                         aria-hidden="true"
                         style={{ background: wonder.glow }}
                         className="pointer-events-none absolute inset-0 rounded-full transition-transform duration-500 group-hover:scale-110"
                       />
 
-                      {/* Real Transparent Garnish Cutouts Bursting on Hover */}
                       <img
                         src={assets.garnish.cherry}
                         alt=""
@@ -396,7 +381,6 @@ export function SevenWonders() {
                         className="pointer-events-none absolute bottom-6 right-6 z-0 w-24 h-24 object-contain opacity-0 scale-75 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-90 group-hover:scale-100 group-hover:translate-x-4 group-hover:translate-y-4"
                       />
 
-                      {/* Zero-cost ground shadow ellipse */}
                       <div
                         aria-hidden="true"
                         className="pointer-events-none absolute bottom-8 left-1/2 -translate-x-1/2 h-10 w-64 rounded-full"
@@ -406,7 +390,6 @@ export function SevenWonders() {
                         }}
                       />
 
-                      {/* Giant Watermark Number Behind Cake */}
                       <span
                         aria-hidden="true"
                         className="pointer-events-none absolute -top-6 right-2 font-shout text-[11rem] leading-none text-[var(--buttercream)]/[0.04] select-none"
@@ -414,7 +397,6 @@ export function SevenWonders() {
                         {wonder.num}
                       </span>
 
-                      {/* Real Transparent Studio Cake Cutout */}
                       <img
                         src={wonder.image}
                         alt={wonder.alt}
@@ -430,7 +412,6 @@ export function SevenWonders() {
           </div>
         </div>
 
-        {/* Bottom Index Strip */}
         <div className="mx-auto w-full max-w-[1440px] px-8 xl:px-12 flex items-center justify-between pt-3 border-t border-[var(--line-dark)] shrink-0">
           <div className="flex items-center gap-3.5 xl:gap-6">
             {SEVEN_WONDERS.map((w, idx) => (
@@ -452,7 +433,6 @@ export function SevenWonders() {
         </div>
       </div>
 
-      {/* ── MOBILE / TABLET NATIVE SWIPE CAROUSEL (< lg, centered text on mobile) ── */}
       <div className="lg:hidden py-16 px-5 sm:px-8 space-y-8">
         <div className="flex flex-col sm:flex-row items-center sm:items-end justify-between gap-4 border-b border-[var(--line-dark)] pb-5 text-center sm:text-left">
           <div>

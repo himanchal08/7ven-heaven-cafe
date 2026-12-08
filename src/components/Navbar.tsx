@@ -13,10 +13,6 @@ import {
 } from "@/lib/motion/floorStore";
 import { playPop, toggleSound, useSoundEnabled } from "@/lib/motion/sound";
 
-/**
- * Minimal Svarn-inspired floating After Hours top bar:
- * Brand Wordmark SVG (left) · Lift Floor Display (center) · Ambient toggles + MENU (right).
- */
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const soundOn = useSoundEnabled();
@@ -26,7 +22,6 @@ export function Navbar() {
     <>
       <header className="fixed top-0 inset-x-0 z-50 pointer-events-none">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 sm:gap-3 px-3 sm:px-7 md:px-10 py-3 sm:py-4">
-          {/* Left: Uploaded Custom 7ven Heaven Brand Mark & Wordmark */}
           <Link
             href="/"
             onClick={() => playPop()}
@@ -45,12 +40,10 @@ export function Navbar() {
             />
           </Link>
 
-          {/* Center: Lift Floor Readout */}
           <div className="pointer-events-auto">
             <LiftDisplay onClick={() => setMenuOpen(true)} />
           </div>
 
-          {/* Right: Midnight Mode + Sound + Crisp MENU Button */}
           <div className="pointer-events-auto flex items-center gap-2">
             <button
               type="button"

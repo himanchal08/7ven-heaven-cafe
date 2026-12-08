@@ -34,9 +34,6 @@ const VARIANT_CLASSES: Record<Variant, string> = {
   "ghost-light": "icing-btn icing-btn-ghost-light",
 };
 
-/**
- * Magnetic icing-fill CTA button (cherry = 1 per viewport max).
- */
 export function IcingButton(props: ButtonProps | LinkProps) {
   const {
     children,

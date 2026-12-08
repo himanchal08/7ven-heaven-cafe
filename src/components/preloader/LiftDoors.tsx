@@ -10,12 +10,6 @@ const SEQUENCE = [
   { code: "B1", label: "7VEN HEAVEN" },
 ] as const;
 
-/**
- * Architectural Lift-Door Preloader ("G -> 01 -> B1 -> Doors Slide Apart").
- * - React 19 StrictMode safe: session flag is written only when doors open.
- * - First visit: ~1.35s. Repeat visit in same session: ~0.35s quick part.
- * - Click anywhere to skip immediately; never blocks SSR/LCP HTML.
- */
 export function LiftDoors() {
   const prefersReduced = useReducedMotion();
   const [mounted, setMounted] = useState(true);
@@ -42,7 +36,6 @@ export function LiftDoors() {
       try {
         window.sessionStorage.setItem("7h_lift_seen", "1");
       } catch {
-        // ignore
       }
       playLiftDing();
       setDoorsOpen(true);
@@ -68,7 +61,6 @@ export function LiftDoors() {
     try {
       window.sessionStorage.setItem("7h_lift_seen", "1");
     } catch {
-      // ignore
     }
     setDoorsOpen(true);
     window.dispatchEvent(new CustomEvent("7h:doors-open"));
@@ -86,7 +78,6 @@ export function LiftDoors() {
       onClick={handleSkip}
       className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden cursor-pointer select-none"
     >
-      {/* Left Lift Door */}
       <motion.div
         initial={{ x: "0%" }}
         animate={{ x: doorsOpen ? "-102%" : "0%" }}
@@ -96,7 +87,6 @@ export function LiftDoors() {
         <div className="h-24 w-1 rounded-l-full bg-[var(--halo)]/25 mr-3" />
       </motion.div>
 
-      {/* Right Lift Door */}
       <motion.div
         initial={{ x: "0%" }}
         animate={{ x: doorsOpen ? "102%" : "0%" }}
@@ -106,7 +96,6 @@ export function LiftDoors() {
         <div className="h-24 w-1 rounded-r-full bg-[var(--halo)]/25 ml-3" />
       </motion.div>
 
-      {/* Center Brass LED Floor Indicator */}
       <AnimatePresence>
         {!doorsOpen && (
           <motion.div

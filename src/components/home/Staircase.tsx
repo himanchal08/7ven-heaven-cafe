@@ -77,11 +77,6 @@ const STEP_PATHS = [
   "M 652 377 C 654 395 651 412 653 427 C 696 425 744 428 790 426",
 ] as const;
 
-/**
- * Floors 07 -> 01: The Pinned 7-Step Descent.
- * Draws the user's hand-drawn `staircase-down.svg` step-by-step on scroll,
- * ticking the navbar LiftDisplay from 07 down to 01.
- */
 export function Staircase() {
   const sectionRef = useRef<HTMLElement>(null);
   const pathRefs = useRef<(SVGPathElement | null)[]>([]);
@@ -96,7 +91,6 @@ export function Staircase() {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
-      // Desktop pinned scroll choreography
       mm.add(
         "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
         () => {
@@ -192,7 +186,6 @@ export function Staircase() {
       className="relative min-h-[100svh] w-full bg-[var(--buttercream)] text-[var(--night)] flex items-center py-20 lg:py-12 overflow-hidden"
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-12">
-        {/* Top Editorial Meta Row */}
         <div className="flex flex-col sm:flex-row items-center sm:justify-between gap-2 sm:gap-4 border-b border-[var(--line-light)] pb-4 mb-8 lg:mb-10 text-center sm:text-left">
           <span className="font-led text-[11px] tracking-[0.18em] text-[var(--night)]/70">
             THE DESCENT · SEVEN STEPS TO B1
@@ -203,7 +196,6 @@ export function Staircase() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left: Hand-Drawn 7-Step Staircase SVG + Night Entrance Peek */}
           <div className="lg:col-span-7 relative">
             <svg
               viewBox="0 0 820 500"
@@ -214,7 +206,6 @@ export function Staircase() {
               role="img"
               aria-label="Hand-drawn 7-step staircase going down to B1"
             >
-              {/* Faint ghost blueprint of the entire staircase */}
               <g stroke="currentColor" strokeOpacity="0.14" strokeWidth="2.2">
                 <path d="M 32 76 Q 90 73 148 77" />
                 {STEP_PATHS.map((d, i) => (
@@ -224,14 +215,12 @@ export function Staircase() {
                 <path d="M 690 426 L 690 334 C 690 296 762 296 762 334 L 762 426" />
               </g>
 
-              {/* Street Landing G */}
               <path
                 d="M 32 76 Q 90 73 148 77"
                 stroke="currentColor"
                 strokeWidth="3"
               />
 
-              {/* Animated Drawn Steps 07 -> 01 */}
               {STEP_PATHS.map((d, i) => (
                 <path
                   key={`step-${i}`}
@@ -244,7 +233,6 @@ export function Staircase() {
                 />
               ))}
 
-              {/* Handrail */}
               <path
                 ref={handrailRef}
                 d="M 164 42 C 316 132 484 232 644 326"
@@ -253,7 +241,6 @@ export function Staircase() {
                 strokeOpacity="0.85"
               />
 
-              {/* B1 Arch Doorway */}
               <path
                 ref={doorwayRef}
                 d="M 690 426 L 690 334 C 690 296 762 296 762 334 L 762 426"
@@ -261,13 +248,11 @@ export function Staircase() {
                 strokeWidth="3"
               />
 
-              {/* Pendant Lamp glow inside B1 Doorway */}
               <g stroke="#150D18" strokeWidth="2">
                 <path d="M 726 306 L 726 326" />
                 <path d="M 718 332 C 722 339 730 339 734 332" />
               </g>
 
-              {/* Interactive Step Indicator Nodes */}
               {DESCENT_STEPS.map((s, idx) => {
                 const isActive = idx === activeIdx;
                 const isPassed = idx < activeIdx;
@@ -308,7 +293,6 @@ export function Staircase() {
               })}
             </svg>
 
-            {/* Real Night-Staircase Photo Peek tucked beneath landing */}
             <div className="mt-4 lg:mt-0 lg:absolute lg:bottom-2 lg:left-2 mx-auto lg:mx-0 w-full max-w-xs lg:w-56 xl:w-64 overflow-hidden rounded-xl border border-[var(--line-light)] shadow-xl">
               <div className="relative aspect-[16/9]">
                 <img
@@ -324,7 +308,6 @@ export function Staircase() {
             </div>
           </div>
 
-          {/* Right: Active Step Truth Panel */}
           <div className="lg:col-span-5 flex flex-col justify-between gap-8 text-center lg:text-left items-center lg:items-start">
             <div className="space-y-4">
               <span className="font-scribble text-2xl text-[var(--cherry)] block -rotate-1">
@@ -347,7 +330,6 @@ export function Staircase() {
               </p>
             </div>
 
-            {/* Interactive Step Buttons (Mobile-friendly + direct desktop jumping) */}
             <div className="w-full pt-4 border-t border-[var(--line-light)]">
               <p className="font-led text-[10px] tracking-[0.16em] text-[var(--night)]/55 mb-3">
                 TAP ANY STEP OR KEEP SCROLLING ↓

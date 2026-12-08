@@ -70,7 +70,6 @@ export function FloorMenu({ open, onClose }: FloorMenuProps) {
           transition={{ duration: 0.28 }}
           className="fixed inset-0 z-[90] flex flex-col bg-[var(--night-deep)]/98 text-[var(--buttercream)] backdrop-blur-xl overflow-y-auto"
         >
-          {/* Top Bar */}
           <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 sm:px-8 py-5 border-b border-[var(--line-dark)]">
             <div className="flex items-center gap-3">
               <span className="font-led text-xs tracking-[0.18em] text-[var(--halo)]">
@@ -92,7 +91,6 @@ export function FloorMenu({ open, onClose }: FloorMenuProps) {
             </button>
           </div>
 
-          {/* Floor Button Panel */}
           <div className="mx-auto flex flex-1 w-full max-w-7xl flex-col justify-between gap-10 px-5 sm:px-8 py-10 md:py-14">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
               {FLOORS.map((floor, idx) => {
@@ -123,7 +121,6 @@ export function FloorMenu({ open, onClose }: FloorMenuProps) {
                       }`}
                     >
                       <div className="flex items-center gap-5">
-                        {/* Illuminated Elevator Floor Button */}
                         <span
                           className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full border font-led text-sm transition-all ${
                             isCurrent
@@ -150,7 +147,6 @@ export function FloorMenu({ open, onClose }: FloorMenuProps) {
               })}
             </div>
 
-            {/* Bottom Utility Row: Controls + Address + Phone Copy */}
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-t border-[var(--line-dark)] pt-7 text-center lg:text-left">
               <div className="space-y-1.5">
                 <p className="font-scribble text-xl text-[var(--halo)]">

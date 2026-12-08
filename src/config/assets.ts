@@ -1,8 +1,3 @@
-/**
- * Centralized Asset Registry for 7ven Heaven Cafe ("Heaven is Downstairs").
- * Contains only actively rendered, optimized production assets.
- */
-
 export interface AssetSlot {
   src: string;
   alt: string;

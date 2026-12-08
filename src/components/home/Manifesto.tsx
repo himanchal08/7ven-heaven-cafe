@@ -12,12 +12,6 @@ const OCCASION_SLOTS = [
   "11:58 PM SURPRISES",
 ] as const;
 
-/**
- * Midnight Manifesto:
- * - Scroll-scrubbed word-by-word opacity reveal (SplitText scrub-words).
- * - Synchronized SlotWord switcher ("BIRTHDAYS / BREAKUPS / BOARD EXAMS / 11:58 PM SURPRISES").
- * - Hand-drawn wavy icing highlight underline.
- */
 export function Manifesto() {
   const paraRef = useRef<HTMLParagraphElement>(null);
 
@@ -45,7 +39,6 @@ export function Manifesto() {
           </span>
         </div>
 
-        {/* Scroll-Scrubbed Monumental Paragraph */}
         <p
           ref={paraRef}
           className="font-shout candle-glow-text text-[var(--buttercream)] leading-[0.98]"
@@ -56,7 +49,6 @@ export function Manifesto() {
           these stairs,
         </p>
 
-        {/* Slot-Machine Punchline Row */}
         <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-4 pt-2">
           <SlotWord
             words={OCCASION_SLOTS}
@@ -68,7 +60,6 @@ export function Manifesto() {
             style={{ fontSize: "clamp(2.6rem, 5.8vw, 5.2rem)" }}
           >
             …deserves cake.
-            {/* Wavy Icing Underline */}
             <svg
               viewBox="0 0 260 22"
               fill="none"
@@ -85,7 +76,6 @@ export function Manifesto() {
           </span>
         </div>
 
-        {/* Quirky Handwritten Footnote */}
         <div className="flex items-center justify-center md:justify-start gap-3 pt-4">
           <ScribbleArrow
             direction="loop-right"

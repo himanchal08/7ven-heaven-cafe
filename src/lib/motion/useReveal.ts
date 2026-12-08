@@ -11,7 +11,6 @@ export type RevealMode = "masked-lines" | "drop-step" | "scrub-words";
 
 interface UseRevealOptions {
   mode: RevealMode;
-  /** Play immediately on mount (e.g. Hero) vs triggered on scroll */
   immediate?: boolean;
   delay?: number;
   start?: string;

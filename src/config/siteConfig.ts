@@ -59,12 +59,12 @@ export const siteConfig = {
       "https://www.google.com/maps?q=7ven+Heaven+Cafe+Civil+Lines+Jhansi+UP+284001&output=embed",
   },
   contact: {
-    phoneDisplay: "080041 39630",
-    phoneInternational: "+91 80041 39630",
-    phoneHref: "tel:+918004139630",
-    whatsappNumber: "918004139630",
+    phoneDisplay: "12345 67898",
+    phoneInternational: "+91 12345 67898",
+    phoneHref: "tel:+911234567898",
+    whatsappNumber: "911234567898",
     whatsappPrefill: (message: string) =>
-      `https://wa.me/918004139630?text=${encodeURIComponent(message)}`,
+      `https://wa.me/911234567898?text=${encodeURIComponent(message)}`,
     swiggyUrl:
       "https://www.swiggy.com/city/jhansi/7ven-heaven-cafe-shivpuri-rd-civil-lines-rest104802",
   },
@@ -72,20 +72,19 @@ export const siteConfig = {
     openHour: 10,
     closeHour: 24,
     closeLabel: "12 AM",
-    compact: "10 AM – 12 AM",
-    fullRange: "10:00 AM – 12:00 AM",
+    compact: "10 AM - 12 AM",
+    fullRange: "10:00 AM - 12:00 AM",
     weekly: [
-      { day: "Monday", hours: "10:00 AM – 12:00 AM" },
-      { day: "Tuesday", hours: "10:00 AM – 12:00 AM" },
-      { day: "Wednesday", hours: "10:00 AM – 12:00 AM" },
-      { day: "Thursday", hours: "10:00 AM – 12:00 AM" },
-      { day: "Friday", hours: "10:00 AM – 12:00 AM" },
-      { day: "Saturday", hours: "10:00 AM – 12:00 AM" },
-      { day: "Sunday", hours: "10:00 AM – 12:00 AM" },
+      { day: "Monday", hours: "10:00 AM - 12:00 AM" },
+      { day: "Tuesday", hours: "10:00 AM - 12:00 AM" },
+      { day: "Wednesday", hours: "10:00 AM - 12:00 AM" },
+      { day: "Thursday", hours: "10:00 AM - 12:00 AM" },
+      { day: "Friday", hours: "10:00 AM - 12:00 AM" },
+      { day: "Saturday", hours: "10:00 AM - 12:00 AM" },
+      { day: "Sunday", hours: "10:00 AM - 12:00 AM" },
     ],
   },
   menu: [
-    // Category 1: Classic Cakes (5)
     {
       id: "pineapple-classic",
       name: "Pineapple Classic Cake",
@@ -139,7 +138,6 @@ export const siteConfig = {
       image: "/images/wonders/wonder-01-triple-chocolate.webp",
     },
 
-    // Category 2: Exotic Cakes (7)
     {
       id: "triple-chocolate",
       name: "Triple Chocolate Indulgence",
@@ -215,7 +213,6 @@ export const siteConfig = {
       image: "/images/wonders/wonder-05-caramel-white-choco.webp",
     },
 
-    // Category 3: Pastries & Brownies (5)
     {
       id: "dutch-truffle-pastry",
       name: "Dutch Truffle Pastry",
@@ -266,7 +263,6 @@ export const siteConfig = {
       image: "/images/photos/counter-display.webp",
     },
 
-    // Category 4: Ice Cream (1)
     {
       id: "ice-cream-scoops",
       name: "Ice Cream Scoops & Sundaes",
@@ -279,7 +275,6 @@ export const siteConfig = {
       image: "/images/photos/counter-display.webp",
     },
 
-    // Category 5: Café Savouries (7)
     {
       id: "margherita-pizza",
       name: 'Classic Margherita Pizza (8")',
@@ -348,7 +343,6 @@ export const siteConfig = {
       image: "/images/photos/interior-wide.webp",
     },
 
-    // Category 6: Shakes & Coffee (5)
     {
       id: "belgian-choco-shake",
       name: "Belgian Chocolate Thick Shake",
@@ -404,7 +398,7 @@ export const siteConfig = {
     {
       id: "house-party-box",
       name: "The House Party Box",
-      guests: "15 – 25 Guests",
+      guests: "15 - 25 Guests",
       startingPrice: "From ₹2,499",
       badge: "Popular",
       image: "/images/photos/counter-display.webp",
@@ -418,7 +412,7 @@ export const siteConfig = {
     {
       id: "birthday-celebration-spread",
       name: "Birthday & Theme Celebration Spread",
-      guests: "30 – 60 Guests",
+      guests: "30 - 60 Guests",
       startingPrice: "From ₹5,499",
       badge: "Bestseller",
       image: "/images/photos/piping-inscription.webp",
@@ -432,7 +426,7 @@ export const siteConfig = {
     {
       id: "weddings-corporate-gifting",
       name: "Weddings, Sangeet & Corporate Gifting",
-      guests: "60 – 300+ Guests",
+      guests: "60 - 300+ Guests",
       startingPrice: "Custom Quote",
       badge: "Bespoke",
       image: "/images/photos/boxing-cake.webp",
@@ -481,11 +475,11 @@ export const siteConfig = {
     },
     {
       q: "How far ahead should I book a custom or multi-tier cake?",
-      a: "Standard classic and exotic cakes (500g & 1 kg) are available daily or within a few hours. For photo cakes, sculpted fondant themes, or 2 kg+ multi-tier cakes, please reach out 24–48 hours ahead.",
+      a: "Standard classic and exotic cakes (500g & 1 kg) are available daily or within a few hours. For photo cakes, sculpted fondant themes, or 2 kg+ multi-tier cakes, please reach out 24-48 hours ahead.",
     },
     {
       q: "Is my order confirmed when I submit the form?",
-      a: "Submitting the form sends your request directly to our counter team. Your slot is officially locked once we confirm design, exact weight, and timing on WhatsApp (+91 80041 39630).",
+      a: "Submitting the form sends your request directly to our counter team. Your slot is officially locked once we confirm design, exact weight, and timing on WhatsApp (+91 12345 67898).",
     },
     {
       q: "Do you offer delivery in Jhansi?",

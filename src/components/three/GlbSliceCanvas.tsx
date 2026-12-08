@@ -17,7 +17,6 @@ function SliceModel({ url }: { url: string }) {
     const g = groupRef.current;
     if (!g) return;
     g.rotation.y += delta * 0.28;
-    // Gentle pointer-reactive lean
     const targetX = state.pointer.y * 0.22;
     const targetZ = -state.pointer.x * 0.16;
     g.rotation.x += (targetX - g.rotation.x) * 0.06;
@@ -33,10 +32,6 @@ function SliceModel({ url }: { url: string }) {
   );
 }
 
-/**
- * Lazy-loaded React Three Fiber GLB canvas for the Hero cake slice.
- * Automatically activates the moment `assets.three.heroSlice.glb` is populated.
- */
 export default function GlbSliceCanvas({ url }: GlbSliceCanvasProps) {
   return (
     <Canvas

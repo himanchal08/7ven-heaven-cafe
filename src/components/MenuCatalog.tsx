@@ -46,7 +46,6 @@ const CATEGORY_META: Record<
   },
 };
 
-/** Upgrade known signature cakes to their real transparent WEBP cutouts */
 function getPreviewImage(item: MenuItem): { src: string; isCutout: boolean } {
   const map: Record<string, string> = {
     "triple-chocolate": assets.wonders.tripleChocolate.src,
@@ -61,12 +60,6 @@ function getPreviewImage(item: MenuItem): { src: string; isCutout: boolean } {
   return { src: item.image, isCutout: false };
 }
 
-/**
- * Floor C1: "The Counter" Editorial Bakery Price Board.
- * - Sticky Departure Mono category rail + live instant search.
- * - Editorial price-list rows (Item name ··· dotted leader ··· ₹Price + WhatsApp).
- * - Hovering any row reveals a crisp floating image preview tracking the cursor on desktop.
- */
 export function MenuCatalog() {
   const prefersReduced = useReducedMotion();
   const [activeCategory, setActiveCategory] = useState<"All" | MenuCategory>(
@@ -137,7 +130,6 @@ export function MenuCatalog() {
       }}
       className="relative bg-[var(--buttercream)] text-[var(--night)] pb-24 md:pb-32"
     >
-      {/* Floating Cursor Preview Card (Desktop Fine Pointer) */}
       {hoveredItem && hoveredPreview && !prefersReduced && (
         <div
           aria-hidden="true"
@@ -168,7 +160,6 @@ export function MenuCatalog() {
       <div className="sticky top-0 z-30 bg-[var(--buttercream)] border-b border-[var(--line-light)] pt-[66px] sm:pt-[74px] pb-4 shadow-[0_6px_18px_-10px_rgba(21,13,24,0.16)]">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12 space-y-3.5">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-            {/* Search Input */}
             <div className="relative w-full md:max-w-sm">
               <Search
                 className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--night)]/50"
@@ -194,7 +185,6 @@ export function MenuCatalog() {
               )}
             </div>
 
-            {/* Eggless Legend + Count */}
             <div className="flex items-center justify-center md:justify-end gap-4 font-led text-[11px]">
               <span className="inline-flex items-center gap-1.5 text-[var(--muted-on-light)]">
                 <img
@@ -210,7 +200,6 @@ export function MenuCatalog() {
             </div>
           </div>
 
-          {/* Category Rail Tabs */}
           <div
             role="tablist"
             aria-label="Filter menu by category"
@@ -265,7 +254,6 @@ export function MenuCatalog() {
         </div>
       </div>
 
-      {/* Editorial Price Board Sections */}
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12 pt-12 md:pt-16 space-y-16">
         {visibleSections.length === 0 ? (
           <div className="mx-auto max-w-md rounded-2xl border border-[var(--line-light)] bg-[#FFFBF4] p-10 text-center space-y-4">
@@ -290,7 +278,6 @@ export function MenuCatalog() {
         ) : (
           visibleSections.map(({ category, meta, items }) => (
             <div key={category} className="space-y-6">
-              {/* Category Header */}
               <div className="flex flex-col items-center text-center sm:flex-row sm:items-end sm:text-left justify-between gap-3 border-b-2 border-[var(--night)] pb-4">
                 <div className="space-y-1">
                   <span className="font-led text-[11px] tracking-[0.18em] text-[var(--cherry)]">
@@ -310,7 +297,6 @@ export function MenuCatalog() {
                 )}
               </div>
 
-              {/* Editorial Price-List Rows */}
               <div className="divide-y divide-[var(--line-light)]">
                 {items.map((item) => {
                   const preview = getPreviewImage(item);
@@ -328,7 +314,6 @@ export function MenuCatalog() {
                       className="group flex flex-col items-center text-center sm:flex-row sm:items-center sm:text-left justify-between gap-3.5 sm:gap-5 py-5 transition-colors hover:bg-[var(--night)]/[0.03] -mx-3 px-3 rounded-lg"
                     >
                       <div className="flex flex-col items-center sm:flex-row sm:items-center gap-3 sm:gap-4 min-w-0 flex-1">
-                        {/* Small crisp thumbnail visible on mobile/tablet */}
                         <div className="lg:hidden h-16 w-16 sm:h-14 sm:w-14 shrink-0 overflow-hidden rounded-lg border border-[var(--line-light)] bg-[#FFFBF4] p-1">
                           <img
                             src={preview.src}
@@ -364,13 +349,11 @@ export function MenuCatalog() {
                         </div>
                       </div>
 
-                      {/* Dotted Leader (Desktop) */}
                       <div
                         aria-hidden="true"
                         className="hidden xl:block flex-1 max-w-[160px] border-b border-dotted border-[var(--night)]/30"
                       />
 
-                      {/* Price + 1-Click WhatsApp */}
                       <div className="flex items-center justify-center sm:justify-end gap-4 shrink-0">
                         <span className="font-led text-base sm:text-lg text-[var(--night)]">
                           {formatInrPrice(item)}

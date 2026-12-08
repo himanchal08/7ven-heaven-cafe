@@ -1,17 +1,11 @@
 import React from "react";
 
 interface IcingDripDividerProps {
-  /** Fill color of the dripping edge (matches the section ABOVE it) */
   topColor: string;
-  /** Background color behind the drips (matches the section BELOW it) */
   bottomColor: string;
-  /** Optional subtle halo rim stroke along the drip edge */
   rimColor?: string;
 }
 
-/**
- * Liquid icing-drip transition between Night and Buttercream sections.
- */
 export function IcingDripDivider({
   topColor,
   bottomColor,

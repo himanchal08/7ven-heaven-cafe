@@ -20,11 +20,6 @@ const TONE_CLASSES: Record<string, string> = {
   sugar: "bg-[#F4C9D2] text-[#150D18] border-[#150D18]/20",
 };
 
-/**
- * Floor 02: The Receipt Wall.
- * Draggable counter-receipt review cards with Framer Motion spring physics
- * plus a 3-frame behind-the-counter craft strip using the uploaded bakery photos.
- */
 export function ReceiptWall() {
   const prefersReduced = useReducedMotion();
   const boardRef = useRef<HTMLDivElement>(null);
@@ -44,7 +39,6 @@ export function ReceiptWall() {
       className="relative bg-after-hours text-[var(--buttercream)] py-20 md:py-28 border-t border-[var(--line-dark)] overflow-hidden"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12 space-y-12">
-        {/* Header Row */}
         <div className="flex flex-col md:flex-row items-center md:items-end justify-between gap-5 md:gap-6 border-b border-[var(--line-dark)] pb-6 text-center md:text-left">
           <div className="space-y-2">
             <span className="font-led text-[11px] tracking-[0.18em] text-[var(--halo)]">
@@ -79,7 +73,6 @@ export function ReceiptWall() {
           </div>
         </div>
 
-        {/* Draggable Counter Receipts Board */}
         <div
           ref={boardRef}
           key={resetKey}
@@ -103,18 +96,15 @@ export function ReceiptWall() {
                   canDrag ? "cursor-grab active:cursor-grabbing" : ""
                 } ${TONE_CLASSES[meta.tone]}`}
               >
-                {/* Receipt Perforation Header */}
                 <div className="flex items-center justify-between border-b border-dashed border-[#150D18]/25 pb-3 font-led text-[10px] tracking-[0.12em] text-[#150D18]/65">
                   <span>7VEN HEAVEN · B1</span>
                   <span>{meta.orderNo}</span>
                 </div>
 
-                {/* Quote Body */}
                 <p className="font-whisper text-2xl sm:text-[1.6rem] leading-snug text-[#150D18]">
                   “{t.quote}”
                 </p>
 
-                {/* Receipt Footer */}
                 <div className="space-y-2 border-t border-dashed border-[#150D18]/25 pt-3">
                   <div className="flex items-center justify-between font-led text-[10px] tracking-[0.1em] text-[#E1213A]">
                     <span>{meta.item}</span>
@@ -134,7 +124,6 @@ export function ReceiptWall() {
           })}
         </div>
 
-        {/* Behind-the-Counter Real Craft Triptych (Uploaded Photos p5, p6, p7) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-6 border-t border-[var(--line-dark)]">
           {[
             {

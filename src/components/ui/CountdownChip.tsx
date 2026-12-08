@@ -7,12 +7,6 @@ interface CountdownChipProps {
   className?: string;
 }
 
-/**
- * Live IST countdown to midnight closing:
- * - Normal open hours: "CLOSES IN 2H 14M"
- * - After 11 PM IST:   "LAST CALL · 47 MIN" with flickering candle
- * - Closed hours:      "OPENS IN XH YM"
- */
 export function CountdownChip({ className = "" }: CountdownChipProps) {
   const clock = useIstClock();
 

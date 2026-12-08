@@ -14,9 +14,6 @@ interface ScribbleArrowProps {
   delay?: number;
 }
 
-/**
- * Hand-drawn stroke SVG arrow that draws itself on entry/scroll.
- */
 export function ScribbleArrow({
   className = "w-16 h-12",
   color = "var(--halo)",

@@ -8,9 +8,6 @@ interface PriceFlipProps {
   className?: string;
 }
 
-/**
- * Tactile micro-interaction: hover flips `₹800` smoothly to `~8 SLICES`.
- */
 export function PriceFlip({
   price,
   slicesLabel = "~8 SLICES",

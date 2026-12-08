@@ -41,13 +41,6 @@ const CAFE_GALLERY = [
   },
 ] as const;
 
-/**
- * Floor 01: How to Find Heaven.
- * Scroll-choreographed section:
- * - Scrubbed route-map drawing (Shivpuri Rd -> Pramod Petrol Pump -> cherry arrow -> B1 pin)
- * - Staggered entrance on header, map card, and weekly hours rows
- * - Clip-path curtain unveil + subtle scrubbed parallax zoom on the 5-photo café gallery
- */
 export function FindHeaven() {
   const sectionRef = useRef<HTMLElement>(null);
   const mapSvgRef = useRef<SVGSVGElement>(null);
@@ -63,7 +56,6 @@ export function FindHeaven() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = gsap.context(() => {
-      // 1. Header + skyline parallax entrance
       gsap.from("[data-fh-header]", {
         y: 30,
         opacity: 0,
@@ -89,7 +81,6 @@ export function FindHeaven() {
         },
       });
 
-      // 2. Map card & hours card smooth rise
       gsap.from("[data-fh-card]", {
         y: 36,
         opacity: 0,
@@ -104,7 +95,6 @@ export function FindHeaven() {
         },
       });
 
-      // 3. Weekly hours row ripple
       gsap.from("[data-fh-hour-row]", {
         x: -14,
         opacity: 0,
@@ -119,7 +109,6 @@ export function FindHeaven() {
         },
       });
 
-      // 4. Scroll-scrubbed illustrated route-map path drawing
       const paths = svg.querySelectorAll<SVGGeometryElement>("[data-draw-path]");
       paths.forEach((p) => {
         const len = p.getTotalLength();
@@ -153,7 +142,6 @@ export function FindHeaven() {
         });
       }
 
-      // 5. Right 5-photo café gallery: curtain unveil + subtle scroll zoom
       if (galleryFrameRef.current) {
         gsap.fromTo(
           galleryFrameRef.current,
@@ -216,7 +204,6 @@ export function FindHeaven() {
       aria-label="How to find 7ven Heaven Cafe"
       className="relative bg-[var(--buttercream)] text-[var(--night)] py-20 md:py-28 overflow-hidden"
     >
-      {/* Subtle Jhansi Fort Skyline Watermark Horizon with slow parallax drift */}
       <img
         data-fh-skyline
         src={assets.illustrations.jhansiSkyline}
@@ -226,7 +213,6 @@ export function FindHeaven() {
       />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12 space-y-12">
-        {/* Header */}
         <div className="flex flex-col md:flex-row items-center md:items-end justify-between gap-5 md:gap-6 border-b border-[var(--line-light)] pb-6 text-center md:text-left">
           <div className="space-y-2">
             <span
@@ -253,14 +239,11 @@ export function FindHeaven() {
           </p>
         </div>
 
-        {/* Main 12-Col Split: Illustrated Route Map + Hours (Left) | Real 5-Photo Switcher (Right) */}
         <div
           data-fh-grid
           className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start"
         >
-          {/* Left: Scroll-Drawn Route Map + Weekly Hours */}
           <div className="lg:col-span-6 space-y-6">
-            {/* Illustrated Map Card */}
             <div
               data-fh-card
               className="rounded-2xl border border-[var(--line-light)] bg-[#FFFBF4] p-5 sm:p-7 shadow-lg shadow-[var(--night)]/5"
@@ -286,14 +269,12 @@ export function FindHeaven() {
                 role="img"
                 aria-label="Route map from Shivpuri Road and Pramod Petrol Pump to 7ven Heaven Cafe"
               >
-                {/* Faint ghost underlay so layout is legible before scrub completes */}
                 <g opacity="0.12">
                   <path d="M 36 226 C 210 212 420 202 804 176" />
                   <path d="M 36 274 C 210 260 420 250 804 224" />
                   <path d="M 332 172 C 348 218 424 268 518 286" />
                 </g>
 
-                {/* Shivpuri Road double lines */}
                 <path
                   data-draw-path
                   d="M 36 226 C 210 212 420 202 804 176"
@@ -308,7 +289,6 @@ export function FindHeaven() {
                   opacity="0.4"
                 />
 
-                {/* Pramod Petrol Pump */}
                 <g>
                   <rect
                     data-draw-path
@@ -337,7 +317,6 @@ export function FindHeaven() {
                   />
                 </g>
 
-                {/* Crossing route arrow in cherry red */}
                 <path
                   data-draw-path
                   d="M 332 172 C 348 218 424 268 518 286"
@@ -351,7 +330,6 @@ export function FindHeaven() {
                   strokeWidth="3"
                 />
 
-                {/* 7ven Heaven B1 Destination */}
                 <g stroke="#150D18">
                   <rect
                     data-draw-path
@@ -387,7 +365,6 @@ export function FindHeaven() {
                   </g>
                 </g>
 
-                {/* Crisp Map Labels */}
                 <text
                   x="64"
                   y="212"
@@ -425,7 +402,6 @@ export function FindHeaven() {
                 {siteConfig.address.full}
               </p>
 
-              {/* Actions */}
               <div className="mt-5 flex flex-wrap justify-center sm:justify-start gap-3">
                 <IcingButton
                   href={siteConfig.address.mapsUrl}
@@ -456,7 +432,6 @@ export function FindHeaven() {
               </div>
             </div>
 
-            {/* Compact Weekly Hours */}
             <div
               data-fh-card
               data-fh-hours
@@ -464,7 +439,7 @@ export function FindHeaven() {
             >
               <div className="flex items-center justify-between pb-3 border-b border-[var(--line-light)]">
                 <span className="font-led text-[11px] tracking-[0.14em] text-[var(--night)]">
-                  OPEN DAILY · 10:00 AM – 12:00 AM
+                  OPEN DAILY · 10:00 AM - 12:00 AM
                 </span>
                 <span className="inline-flex items-center gap-1.5 font-led text-[10px] text-[var(--cherry)]">
                   <span className="status-dot-live" aria-hidden="true" />
@@ -500,7 +475,6 @@ export function FindHeaven() {
             </div>
           </div>
 
-          {/* Right: Full Editorial 5-Photo Café Gallery Switcher with scroll unveil & parallax zoom */}
           <div className="lg:col-span-6 lg:sticky lg:top-24 space-y-4">
             <div
               ref={galleryFrameRef}
@@ -529,7 +503,6 @@ export function FindHeaven() {
                   {activePhoto.caption}
                 </p>
 
-                {/* High-contrast frosted cocoa/night thumbnail strip */}
                 <div
                   role="tablist"
                   aria-label="7ven Heaven Cafe photos"

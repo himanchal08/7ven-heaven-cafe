@@ -39,13 +39,6 @@ const MIN_SURVIVAL_WIDTH = 22;
 const PERFECT_TOLERANCE = 3.5;
 const SHOT_CLOCK_MS = 3200; // 3.2s per drop!
 
-/**
- * Playable Canvas 2D Footer Arcade: "Stack-a-Cake" (Hard Mode).
- * - Crisp 1:1 responsive canvas width (zero horizontal stretch!).
- * - Narrower 132px base tier, steep escalating speed + sine surge after Tier 3,
- *   tight 3.5px Perfect snap, minimum 22px balance threshold, and a 3.2s drop shot-clock!
- * - Demand-driven RAF (0% CPU when idle or off-screen).
- */
 export function StackACake() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -85,7 +78,6 @@ export function StackACake() {
       if (saved > 0) setBest(saved);
       if (saved >= 7) setUnlockedCode(true);
     } catch {
-      // ignore
     }
   }, []);
 
@@ -141,7 +133,6 @@ export function StackACake() {
     const diff = s.activeX - prev.x;
     const absDiff = Math.abs(diff);
 
-    // Missed completely
     if (absDiff >= s.activeW - 2) {
       triggerGameOver("Missed the stack completely!");
       return;
@@ -151,9 +142,7 @@ export function StackACake() {
     let nextW = s.activeW;
 
     if (absDiff <= PERFECT_TOLERANCE) {
-      // Razor-sharp PERFECT landing!
       nextX = prev.x;
-      // Micro +4px recovery reward on a 2+ perfect streak (capped at base width)
       const bonus = s.streak >= 1 ? 4 : 0;
       nextW = Math.min(START_WIDTH, prev.width + bonus);
       nextX = prev.x - (nextW - prev.width) / 2;
@@ -163,7 +152,6 @@ export function StackACake() {
       window.setTimeout(() => setPerfectFlash(false), 480);
       playPop();
     } else {
-      // Strict trim of any overhang
       const overlapStart = Math.max(prev.x, s.activeX);
       const overlapEnd = Math.min(prev.x + prev.width, s.activeX + s.activeW);
       nextX = overlapStart;
@@ -171,7 +159,6 @@ export function StackACake() {
       s.streak = 0;
       setStreak(0);
 
-      // Too narrow to balance -> Cake collapses!
       if (nextW < MIN_SURVIVAL_WIDTH) {
         triggerGameOver("Too thin to balance! The cake toppled.");
         return;
@@ -208,7 +195,6 @@ export function StackACake() {
       try {
         window.localStorage.setItem("7h_stack_best", String(nextBest));
       } catch {
-        // ignore
       }
       return nextBest;
     });
@@ -219,12 +205,10 @@ export function StackACake() {
       showToast("7 TIERS STACKED! Counter code STACK7 unlocked 🍰");
     }
 
-    // Prepare next harder tier
     s.activeW = nextW;
     const fromLeft = s.score % 2 === 1;
     s.activeX = fromLeft ? 16 : Math.max(16, s.width - nextW - 16);
     s.dir = fromLeft ? 1 : -1;
-    // Steep arcade acceleration (4.6 -> 10.6 px/frame)
     s.baseSpeed = Math.min(10.8, 4.6 + s.score * 0.72);
     s.phase = Math.random() * Math.PI * 2;
     s.tierStartedAt = performance.now();
@@ -252,7 +236,6 @@ export function StackACake() {
     return () => io.disconnect();
   }, []);
 
-  // Responsive 1:1 Canvas sizing (no stretch) + demand-driven RAF loop
   useEffect(() => {
     const stage = stageRef.current;
     const canvas = canvasRef.current;
@@ -301,14 +284,12 @@ export function StackACake() {
 
       ctx.clearRect(0, 0, W, CANVAS_H);
 
-      // Center pedestal plate
       const plateW = Math.min(280, W * 0.62);
       ctx.fillStyle = "rgba(246, 234, 215, 0.16)";
       ctx.beginPath();
       ctx.roundRect((W - plateW) / 2, BASE_Y + 2, plateW, 7, 4);
       ctx.fill();
 
-      // Subtle center guide line
       ctx.strokeStyle = "rgba(255, 194, 61, 0.09)";
       ctx.setLineDash([4, 6]);
       ctx.beginPath();
@@ -327,12 +308,10 @@ export function StackACake() {
       });
 
       if (s.status === "playing") {
-        // Shot-clock countdown per tier (tightens slightly as tiers climb)
         const limit = Math.max(1900, SHOT_CLOCK_MS - s.score * 140);
         const elapsed = now - s.tierStartedAt;
         const pct = Math.max(0, 1 - elapsed / limit);
 
-        // Draw top shot-clock bar inside canvas
         ctx.fillStyle = "rgba(246, 234, 215, 0.1)";
         ctx.fillRect(16, 12, W - 32, 4);
         ctx.fillStyle = pct < 0.32 ? "#E1213A" : "#FFC23D";
@@ -343,7 +322,6 @@ export function StackACake() {
           return;
         }
 
-        // Deceptive speed surge after Tier 2 (sine wave modulation!)
         s.phase += 0.08 * dtScale;
         const surge =
           s.score >= 2 ? 1 + Math.sin(s.phase) * Math.min(0.42, s.score * 0.08) : 1;
@@ -466,7 +444,6 @@ export function StackACake() {
         </div>
       </div>
 
-      {/* Playable 1:1 Aspect Canvas Stage */}
       <div
         ref={stageRef}
         role="button"
@@ -487,14 +464,12 @@ export function StackACake() {
           className="block w-full"
         />
 
-        {/* Perfect Landing Flash */}
         {perfectFlash && (
           <span className="pointer-events-none absolute top-7 left-1/2 -translate-x-1/2 rounded-full bg-[var(--halo)] px-3 py-0.5 font-led text-[11px] text-[var(--night)]">
             PERFECT!
           </span>
         )}
 
-        {/* Idle / Game Over Overlay */}
         {status !== "playing" && (
           <div className="absolute inset-0 flex flex-col items-center justify-center bg-[var(--night-deep)]/75 text-center p-4 gap-3">
             <p className="font-scribble text-2xl sm:text-3xl text-[var(--halo)]">
@@ -528,7 +503,6 @@ export function StackACake() {
         )}
       </div>
 
-      {/* Reward Unlock Banner */}
       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         {unlockedCode ? (
           <div className="flex flex-wrap items-center gap-3 w-full justify-between rounded-xl border border-[var(--halo)]/50 bg-[var(--halo)]/10 px-4 py-2.5">

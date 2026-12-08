@@ -15,12 +15,6 @@ import { playPop } from "@/lib/motion/sound";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-/**
- * Floor G: Hero ("HEAVEN IS *one floor* DOWNSTAIRS.")
- * - Masked-line rise on lines 1–2, drop-a-step letter bounce on "DOWNSTAIRS."
- * - Floating 3D/cutout HeroSliceStage overlapping the giant edge-to-edge typography.
- * - Exactly ONE cherry-red accent CTA per viewport.
- */
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const line1Ref = useRef<HTMLSpanElement>(null);
@@ -74,7 +68,6 @@ export function Hero() {
           "-=0.55"
         );
 
-        // Gentle scroll parallax on the floating hero cake object
         if (stageWrapRef.current) {
           gsap.to(stageWrapRef.current, {
             yPercent: -12,
@@ -122,15 +115,12 @@ export function Hero() {
       aria-label="7ven Heaven Cafe: Heaven is downstairs"
       className="relative min-h-[100svh] w-full bg-after-hours text-[var(--buttercream)] flex flex-col justify-between pt-24 sm:pt-28 pb-8 overflow-x-clip"
     >
-      {/* Subtle vertical architectural hairline rules */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 left-1/2 hidden lg:block w-px bg-[var(--line-dark)] opacity-35"
       />
 
-      {/* Main Stage */}
       <div className="relative z-10 mx-auto w-full max-w-[1440px] flex-1 flex flex-col justify-center px-5 sm:px-8 md:px-10 lg:px-12 py-4 sm:py-6">
-        {/* Top Meta Strip: Location + Live Closing Countdown */}
         <div className="flex flex-col md:flex-row items-center md:justify-between gap-3 sm:gap-4 mb-8 sm:mb-10 text-center md:text-left">
           <p className="font-led text-[10px] sm:text-[11px] tracking-[0.14em] sm:tracking-[0.16em] text-[var(--muted-on-dark)]">
             NO. 1081 · SEMI BASEMENT · SHIVPURI RD, JHANSI · EST.{" "}
@@ -139,9 +129,7 @@ export function Hero() {
           <CountdownChip />
         </div>
 
-        {/* Asymmetric Giant Type + Overlapping Floating Cake Object */}
         <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center">
-          {/* Giant Edge-to-Edge Headline (Centered on mobile/tablet, editorial left on lg+) */}
           <div className="lg:col-span-8 relative z-20 text-center lg:text-left">
             <h1
               className="candle-glow-text select-none"
@@ -170,7 +158,6 @@ export function Hero() {
               </span>
             </h1>
 
-            {/* Hand-drawn Scribble Note + Animated Arrow */}
             <div className="mt-5 sm:mt-6 flex items-center justify-center lg:justify-start gap-3 lg:pl-4 mx-auto lg:mx-0 max-w-md">
               <ScribbleArrow
                 direction="down-right"
@@ -184,7 +171,6 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Floating Cake Slice Stage (Clean overlap on xl, balanced on 1024/1280) */}
           <div
             ref={stageWrapRef}
             className="lg:col-span-4 lg:-ml-8 xl:-ml-14 relative z-10"
@@ -193,7 +179,6 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Bottom Editorial Action Row */}
         <div className="mt-8 sm:mt-12 lg:mt-14 pt-6 border-t border-[var(--line-dark)] flex flex-col md:flex-row items-center md:items-end justify-between gap-6 text-center md:text-left">
           <p className="max-w-md text-sm sm:text-base lg:text-lg text-[var(--muted-on-dark)] leading-relaxed">
             100% eggless celebration cakes, warm crinkle-top brownies, ice
@@ -202,7 +187,6 @@ export function Hero() {
           </p>
 
           <div className="flex flex-wrap items-center justify-center md:justify-end gap-3.5">
-            {/* The ONE cherry-red accent CTA in the hero viewport */}
             <IcingButton
               href="/#order-cake"
               variant="cherry"
@@ -223,7 +207,6 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Bottom Scroll Cue: Mini Animated Staircase */}
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-12 pt-4 flex items-center justify-center sm:justify-between">
         <button
           type="button"

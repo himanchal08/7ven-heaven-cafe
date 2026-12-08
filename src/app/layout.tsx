@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { siteConfig } from "@/config/siteConfig";
+import { getSiteUrl } from "@/lib/siteUrl";
 import { MotionProvider } from "@/lib/motion/MotionProvider";
 import { LiftDoors } from "@/components/preloader/LiftDoors";
 import { Cursor } from "@/components/chrome/Cursor";
@@ -43,10 +44,10 @@ const manrope = localFont({
   display: "swap",
 });
 
-const SITE_URL = "https://7venheavencafe.in";
+const SITE_URL = getSiteUrl();
 const OG_TITLE = "7ven Heaven Cafe Jhansi | 100% Eggless Cakes Till Midnight";
 const OG_DESC =
-  "100% eggless celebration cakes, warm brownies & café bites at 1081 Semi Basement, Civil Lines, Jhansi. Open daily 10 AM–12 AM. WhatsApp +91 80041 39630.";
+  "100% eggless cakes, warm brownies & cafe bites at Civil Lines, Jhansi. Open daily 10 AM - 12 AM. Order on WhatsApp.";
 
 export const viewport: Viewport = {
   themeColor: "#150D18",
@@ -99,7 +100,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: SITE_URL,
+    url: "/",
     siteName: siteConfig.fullName,
     title: OG_TITLE,
     description: OG_DESC,
@@ -108,6 +109,7 @@ export const metadata: Metadata = {
         url: "/assets/og-image.png",
         width: 1200,
         height: 630,
+        type: "image/png",
         alt: "7ven Heaven Cafe: 100% Eggless Cakes Till Midnight, Civil Lines, Jhansi",
       },
     ],
@@ -127,7 +129,7 @@ const BAKERY_JSON_LD = {
   description: OG_DESC,
   url: SITE_URL,
   image: `${SITE_URL}/assets/og-image.png`,
-  telephone: "+91-80041-39630",
+  telephone: "+91-12345-67898",
   priceRange: "₹₹",
   servesCuisine: ["Bakery", "Eggless Cakes", "Desserts", "Cafe"],
   foundingDate: String(siteConfig.established),
