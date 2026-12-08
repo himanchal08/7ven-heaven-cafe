@@ -1,0 +1,758 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight, Flame } from "lucide-react";
+import { siteConfig } from "@/config/siteConfig";
+import { IcingButton } from "@/components/ui/IcingButton";
+import { playCandleWhoosh, playPop } from "@/lib/motion/sound";
+import { showToast } from "@/lib/motion/floorStore";
+import type { WonderSpec } from "./SevenWonders";
+
+const SPONGES = [
+  { name: "Dark Cocoa", color: "#3A1F19", crumb: "#562E24" },
+  { name: "Red Velvet", color: "#8F1D2C", crumb: "#B8293D" },
+  { name: "Sweet Paan", color: "#89B06C", crumb: "#B5D38E" },
+  { name: "Classic Vanilla", color: "#EFD9AE", crumb: "#F8EAD0" },
+] as const;
+
+const FROSTINGS = [
+  { name: "Triple Ganache", color: "#26120F", drip: "#1A0B08", textLight: true },
+  { name: "Cream Cheese", color: "#FFF8EE", drip: "#F5E6D0", textLight: false },
+  { name: "Gulkand Cream", color: "#CDE2B2", drip: "#B5D38E", textLight: false },
+  { name: "Salted Caramel", color: "#D18132", drip: "#B5641A", textLight: true },
+  { name: "Whipped Vanilla", color: "#FBF3E4", drip: "#EFE0C6", textLight: false },
+] as const;
+
+const TOPPINGS = [
+  "Chocolate Curls",
+  "Velvet Crumbs",
+  "Rose Petals & Vark",
+  "Fresh Fruit & Cherries",
+  "Midnight Sprinkles",
+] as const;
+
+const WEIGHTS = [
+  { label: "500g", estimate: "₹650 – ₹800", layers: 2 },
+  { label: "1 kg", estimate: "₹1,250 – ₹1,550", layers: 3 },
+  { label: "1.5 kg+", estimate: "₹1,900+", layers: 3 },
+  { label: "Custom Tier", estimate: "Quote on WhatsApp", layers: 4 },
+] as const;
+
+const QUICK_INSCRIPTIONS = [
+  "Happy Birthday!",
+  "Happy 25th!",
+  "Midnight Surprise 🍰",
+  "Happy Anniversary",
+] as const;
+
+/**
+ * Interactive Layered Build-a-Cake Studio (Floor 03).
+ * Stacks visual sponge, frosting drip, garnish, piped Caveat Brush inscription,
+ * and lights the animated #7 candle when sent to the kitchen on WhatsApp.
+ */
+export function CakeBuilder() {
+  const [spongeIdx, setSpongeIdx] = useState(0);
+  const [frostingIdx, setFrostingIdx] = useState(0);
+  const [topping, setTopping] = useState<string>(TOPPINGS[0]);
+  const [weightIdx, setWeightIdx] = useState(0);
+  const [selectedWonderName, setSelectedWonderName] = useState<string | null>(
+    "Triple Chocolate Indulgence"
+  );
+  const [inscription, setInscription] = useState("Happy 25th Riya!");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [date, setDate] = useState("");
+  const [time, setTime] = useState("09:00 PM");
+  const [notes, setNotes] = useState("");
+  const [candleLit, setCandleLit] = useState(false);
+
+  // Sync automatically when a user clicks "Make it mine" in SevenWonders
+  useEffect(() => {
+    const onSelectWonder = (e: Event) => {
+      const wonder = (e as CustomEvent<WonderSpec>).detail;
+      if (!wonder) return;
+      setSelectedWonderName(`${wonder.name} ${wonder.whisper}`);
+      const sIdx = SPONGES.findIndex(
+        (s) => s.name === wonder.builderPreset.sponge
+      );
+      const fIdx = FROSTINGS.findIndex(
+        (f) => f.name === wonder.builderPreset.frosting
+      );
+      if (sIdx >= 0) setSpongeIdx(sIdx);
+      if (fIdx >= 0) setFrostingIdx(fIdx);
+      setTopping(wonder.builderPreset.topping);
+      setCandleLit(false);
+      showToast(`Loaded ${wonder.name} into Cake Studio`);
+    };
+
+    window.addEventListener("7h:select-wonder", onSelectWonder);
+    return () => window.removeEventListener("7h:select-wonder", onSelectWonder);
+  }, []);
+
+  const sponge = SPONGES[spongeIdx];
+  const frosting = FROSTINGS[frostingIdx];
+  const weight = WEIGHTS[weightIdx];
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setCandleLit(true);
+    playCandleWhoosh();
+    showToast("Candle lit! Opening Civil Lines kitchen WhatsApp 🕯️");
+
+    const message = [
+      `Hi 7ven Heaven Cafe! I'd like to confirm a custom 100% eggless cake order:`,
+      selectedWonderName ? `• Inspired by: ${selectedWonderName}` : null,
+      `• Weight: ${weight.label} (${weight.estimate})`,
+      `• Sponge: ${sponge.name}`,
+      `• Frosting & Drip: ${frosting.name}`,
+      `• Topping: ${topping}`,
+      `• Piped Message: "${inscription.trim() || "None"}"`,
+      `• Name: ${name}`,
+      `• Phone / WhatsApp: ${phone}`,
+      `• Date & Time: ${date || "Flexible"} at ${time || "Flexible"}`,
+      notes ? `• Theme / Allergy Notes: ${notes}` : null,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    window.open(
+      siteConfig.contact.whatsappPrefill(message),
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
+
+  return (
+    <section
+      id="order-cake"
+      data-floor="03"
+      data-floor-label="CAKE STUDIO"
+      aria-label="Build-a-Cake Studio"
+      className="relative bg-[var(--buttercream)] text-[var(--night)] py-20 md:py-28 scroll-mt-16"
+    >
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
+        {/* Top Editorial Header */}
+        <div className="flex flex-col items-center text-center md:flex-row md:items-end md:text-left justify-between gap-6 border-b border-[var(--line-light)] pb-6 mb-10 md:mb-12">
+          <div className="space-y-2">
+            <span className="font-led text-[11px] tracking-[0.18em] text-[var(--cherry)]">
+              BUILD-A-CAKE STUDIO · 100% EGGLESS · CIVIL LINES
+            </span>
+            <h2
+              className="font-shout text-[var(--night)]"
+              style={{ fontSize: "clamp(2.8rem, 6vw, 5.4rem)" }}
+            >
+              BUILD YOUR{" "}
+              <span className="font-whisper text-[var(--cherry)]">
+                midnight
+              </span>{" "}
+              CAKE.
+            </h2>
+          </div>
+          <p className="max-w-sm mx-auto md:mx-0 text-sm sm:text-base text-[var(--muted-on-light)] leading-relaxed">
+            Stack your sponge, frosting, and piped message below. Zero upfront
+            payment online; we confirm exact weight &amp; design on WhatsApp.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* ── LEFT STICKY LIVE LAYERED CAKE STAGE + RECEIPT ─────────────── */}
+          <div className="lg:col-span-5 cake-sticky-media space-y-5">
+            <div className="relative overflow-hidden rounded-2xl border border-[var(--night)]/15 bg-[var(--night)] p-6 sm:p-8 text-[var(--buttercream)] shadow-2xl shadow-[var(--night)]/20">
+              {/* Top Stage Status */}
+              <div className="flex items-center justify-between gap-2 pb-4 border-b border-[var(--line-dark)]">
+                <span className="font-led text-[10px] tracking-[0.16em] text-[var(--halo)]">
+                  LIVE CAKE PREVIEW · {weight.label.toUpperCase()}
+                </span>
+                <span className="font-led text-[10px] tracking-[0.14em] text-[var(--buttercream)]/70">
+                  100% EGGLESS
+                </span>
+              </div>
+
+              {/* Interactive SVG Layered Cake Visualizer */}
+              <div className="relative my-4 flex flex-col items-center justify-center py-4">
+                <svg
+                  viewBox="0 0 360 280"
+                  className="w-full max-w-[330px] h-auto overflow-visible"
+                  aria-label={`Live cake preview: ${sponge.name} sponge with ${frosting.name} frosting`}
+                >
+                  {/* Warm glow when candle is lit */}
+                  {candleLit && (
+                    <circle
+                      cx="180"
+                      cy="42"
+                      r="54"
+                      fill="#FFC23D"
+                      fillOpacity="0.22"
+                    />
+                  )}
+
+                  {/* Signature Number "7" Candle on Top */}
+                  <g transform="translate(160, 26)">
+                    {/* Wick */}
+                    <path
+                      d="M 20 14 V 24"
+                      stroke="#F6EAD7"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                    />
+                    {/* Animated Flickering Flame (lights on WhatsApp submit or hover) */}
+                    <AnimatePresence>
+                      {candleLit && (
+                        <motion.g
+                          initial={{ scale: 0, opacity: 0 }}
+                          animate={{ scale: 1, opacity: 1 }}
+                          exit={{ scale: 0, opacity: 0 }}
+                          className="candle-flicker"
+                        >
+                          <path
+                            d="M 20 -8 C 28 2 28 12 20 16 C 12 12 12 2 20 -8 Z"
+                            fill="#FFC23D"
+                          />
+                          <circle cx="20" cy="8" r="3" fill="#E1213A" />
+                        </motion.g>
+                      )}
+                    </AnimatePresence>
+                    {/* Wax 7 */}
+                    <path
+                      d="M 6 24 H 34 V 32 L 19 64 H 10 L 24 33 H 11 V 38 H 6 V 24 Z"
+                      fill="#FFC23D"
+                      stroke="#150D18"
+                      strokeWidth="2"
+                      strokeLinejoin="round"
+                    />
+                  </g>
+
+                  {/* Pedestal Stand */}
+                  <ellipse
+                    cx="180"
+                    cy="240"
+                    rx="132"
+                    ry="18"
+                    fill="#F6EAD7"
+                    fillOpacity="0.14"
+                  />
+                  <path
+                    d="M 62 232 H 298 M 148 232 L 156 262 H 204 L 212 232 M 126 262 H 234"
+                    stroke="#F6EAD7"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    fill="none"
+                  />
+
+                  {/* Dynamic Stacked Sponge Layers (animates when weight or sponge changes) */}
+                  <motion.g
+                    key={`${sponge.name}-${weight.layers}`}
+                    initial={{ y: -14, opacity: 0.4 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ type: "spring", stiffness: 360, damping: 24 }}
+                  >
+                    {/* Bottom Tier Sponge */}
+                    <rect
+                      x="76"
+                      y="174"
+                      width="208"
+                      height="56"
+                      rx="10"
+                      fill={sponge.color}
+                      stroke="#150D18"
+                      strokeWidth="2.5"
+                    />
+                    {/* Mid Filling Cream Band */}
+                    <rect
+                      x="76"
+                      y="162"
+                      width="208"
+                      height="14"
+                      rx="4"
+                      fill={frosting.color}
+                      stroke="#150D18"
+                      strokeWidth="2"
+                    />
+                    {/* Top Tier Sponge */}
+                    <rect
+                      x="76"
+                      y="108"
+                      width="208"
+                      height="56"
+                      rx="10"
+                      fill={sponge.color}
+                      stroke="#150D18"
+                      strokeWidth="2.5"
+                    />
+
+                    {/* Optional Extra Upper Tier for Custom Tier */}
+                    {weight.layers >= 4 && (
+                      <motion.rect
+                        initial={{ y: -18, opacity: 0 }}
+                        animate={{ y: 0, opacity: 1 }}
+                        x="110"
+                        y="76"
+                        width="140"
+                        height="34"
+                        rx="8"
+                        fill={sponge.crumb}
+                        stroke="#150D18"
+                        strokeWidth="2.5"
+                      />
+                    )}
+                  </motion.g>
+
+                  {/* Frosting Crown + Organic Drip */}
+                  <motion.path
+                    key={frosting.name}
+                    initial={{ scaleY: 0.6, opacity: 0.5 }}
+                    animate={{ scaleY: 1, opacity: 1 }}
+                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    style={{ transformOrigin: "180px 106px" }}
+                    d="M 76 116 C 76 104, 86 98, 98 98 H 262 C 274 98, 284 104, 284 116 V 138 C 272 156, 260 124, 246 142 C 232 162, 218 122, 202 146 C 188 166, 174 124, 158 144 C 142 160, 128 122, 114 140 C 100 156, 88 130, 76 138 Z"
+                    fill={frosting.color}
+                    stroke="#150D18"
+                    strokeWidth="2.5"
+                  />
+
+                  {/* Toppings Accents */}
+                  <g key={topping}>
+                    {topping === "Fresh Fruit & Cherries" && (
+                      <>
+                        <circle cx="116" cy="94" r="9" fill="#E1213A" />
+                        <circle cx="244" cy="94" r="9" fill="#E1213A" />
+                        <circle cx="154" cy="92" r="7" fill="#FFC23D" />
+                        <circle cx="208" cy="92" r="7" fill="#FFC23D" />
+                      </>
+                    )}
+                    {topping === "Chocolate Curls" && (
+                      <>
+                        <rect
+                          x="108"
+                          y="87"
+                          width="24"
+                          height="9"
+                          rx="4"
+                          fill="#2B1510"
+                          transform="rotate(-12 120 92)"
+                        />
+                        <rect
+                          x="224"
+                          y="87"
+                          width="24"
+                          height="9"
+                          rx="4"
+                          fill="#2B1510"
+                          transform="rotate(14 236 92)"
+                        />
+                        <rect
+                          x="166"
+                          y="86"
+                          width="26"
+                          height="9"
+                          rx="4"
+                          fill="#5B301F"
+                        />
+                      </>
+                    )}
+                    {topping === "Rose Petals & Vark" && (
+                      <>
+                        <ellipse
+                          cx="118"
+                          cy="93"
+                          rx="11"
+                          ry="5"
+                          fill="#E55381"
+                          transform="rotate(-15 118 93)"
+                        />
+                        <ellipse
+                          cx="242"
+                          cy="93"
+                          rx="11"
+                          ry="5"
+                          fill="#E55381"
+                          transform="rotate(18 242 93)"
+                        />
+                        <polygon
+                          points="178,86 186,91 180,96 172,92"
+                          fill="#E8EDF2"
+                        />
+                      </>
+                    )}
+                    {topping === "Velvet Crumbs" && (
+                      <>
+                        <circle cx="112" cy="94" r="4" fill="#9E1B2E" />
+                        <circle cx="126" cy="91" r="3.5" fill="#C4253B" />
+                        <circle cx="234" cy="93" r="4" fill="#9E1B2E" />
+                        <circle cx="248" cy="95" r="3" fill="#C4253B" />
+                        <circle cx="160" cy="92" r="3.5" fill="#9E1B2E" />
+                        <circle cx="204" cy="92" r="3.5" fill="#C4253B" />
+                      </>
+                    )}
+                    {topping === "Midnight Sprinkles" && (
+                      <>
+                        <rect
+                          x="110"
+                          y="90"
+                          width="12"
+                          height="4"
+                          rx="2"
+                          fill="#FFC23D"
+                          transform="rotate(-24 116 92)"
+                        />
+                        <rect
+                          x="146"
+                          y="89"
+                          width="12"
+                          height="4"
+                          rx="2"
+                          fill="#E1213A"
+                          transform="rotate(18 152 91)"
+                        />
+                        <rect
+                          x="208"
+                          y="89"
+                          width="12"
+                          height="4"
+                          rx="2"
+                          fill="#F4C9D2"
+                          transform="rotate(-16 214 91)"
+                        />
+                        <rect
+                          x="238"
+                          y="91"
+                          width="12"
+                          height="4"
+                          rx="2"
+                          fill="#B5D38E"
+                          transform="rotate(28 244 93)"
+                        />
+                      </>
+                    )}
+                  </g>
+                </svg>
+
+                {/* Live Piped Message Plaque in Caveat Brush */}
+                <div className="mt-2 w-full rounded-xl border border-[var(--halo)]/35 bg-[var(--night-elevated)] px-4 py-3 text-center">
+                  <p className="font-led text-[9px] tracking-[0.2em] text-[var(--halo)]/80 mb-1">
+                    PIPED ON TOP IN ICING
+                  </p>
+                  <p className="font-scribble text-2xl sm:text-3xl text-[var(--buttercream)] break-words">
+                    “{inscription.trim() || "Happy Birthday!"}”
+                  </p>
+                </div>
+              </div>
+
+              {/* Departure Mono Counter Slip Summary */}
+              <dl className="grid grid-cols-2 gap-y-2 border-t border-dashed border-[var(--line-dark)] pt-4 font-led text-[11px]">
+                <dt className="text-[var(--muted-on-dark)]">SPONGE</dt>
+                <dd className="text-right text-[var(--buttercream)]">
+                  {sponge.name.toUpperCase()}
+                </dd>
+
+                <dt className="text-[var(--muted-on-dark)]">FROSTING</dt>
+                <dd className="text-right text-[var(--buttercream)]">
+                  {frosting.name.toUpperCase()}
+                </dd>
+
+                <dt className="text-[var(--muted-on-dark)]">TOPPING</dt>
+                <dd className="text-right text-[var(--buttercream)] truncate">
+                  {topping.toUpperCase()}
+                </dd>
+
+                <dt className="text-[var(--muted-on-dark)]">PICKUP SLOT</dt>
+                <dd className="text-right text-[var(--halo)]">
+                  {date || "PICK DATE"} · {time || "ANYTIME"}
+                </dd>
+
+                <dt className="text-[var(--muted-on-dark)]">EST. PRICE</dt>
+                <dd className="text-right text-[var(--halo)]">
+                  {weight.estimate}
+                </dd>
+              </dl>
+            </div>
+          </div>
+
+          {/* ── RIGHT INTERACTIVE STUDIO CONTROLS ─────────────────────────── */}
+          <form
+            onSubmit={handleSubmit}
+            className="lg:col-span-7 rounded-2xl border border-[var(--line-light)] bg-[#FFFBF4] p-6 sm:p-8 md:p-10 space-y-7 shadow-xl shadow-[var(--night)]/5"
+          >
+            {/* 01 Sponge */}
+            <div>
+              <span className="block text-center sm:text-left font-led text-[11px] tracking-[0.16em] text-[var(--night)]/65 mb-2.5">
+                01 · CHOOSE SPONGE (100% EGGLESS)
+              </span>
+              <div className="flex flex-wrap justify-center sm:justify-start gap-2.5">
+                {SPONGES.map((s, idx) => {
+                  const active = idx === spongeIdx;
+                  return (
+                    <button
+                      key={s.name}
+                      type="button"
+                      onClick={() => {
+                        playPop();
+                        setSpongeIdx(idx);
+                        setSelectedWonderName(null);
+                      }}
+                      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-bold transition-all cursor-pointer ${
+                        active
+                          ? "border-[var(--night)] bg-[var(--night)] text-[var(--buttercream)]"
+                          : "border-[var(--line-light)] bg-[var(--buttercream)] text-[var(--night)] hover:border-[var(--night)]"
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        style={{ backgroundColor: s.color }}
+                        className="h-3.5 w-3.5 rounded-full border border-black/20"
+                      />
+                      {s.name}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 02 Frosting */}
+            <div>
+              <span className="block text-center sm:text-left font-led text-[11px] tracking-[0.16em] text-[var(--night)]/65 mb-2.5">
+                02 · CHOOSE FROSTING &amp; DRIP
+              </span>
+              <div className="flex flex-wrap justify-center sm:justify-start gap-2.5">
+                {FROSTINGS.map((f, idx) => {
+                  const active = idx === frostingIdx;
+                  return (
+                    <button
+                      key={f.name}
+                      type="button"
+                      onClick={() => {
+                        playPop();
+                        setFrostingIdx(idx);
+                      }}
+                      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-bold transition-all cursor-pointer ${
+                        active
+                          ? "border-[var(--night)] bg-[var(--night)] text-[var(--halo)]"
+                          : "border-[var(--line-light)] bg-[var(--buttercream)] text-[var(--night)] hover:border-[var(--night)]"
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        style={{ backgroundColor: f.color }}
+                        className="h-3.5 w-3.5 rounded-full border border-black/25"
+                      />
+                      {f.name}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 03 Topping */}
+            <div>
+              <span className="block text-center sm:text-left font-led text-[11px] tracking-[0.16em] text-[var(--night)]/65 mb-2.5">
+                03 · SIGNATURE TOPPING
+              </span>
+              <div className="flex flex-wrap justify-center sm:justify-start gap-2">
+                {TOPPINGS.map((t) => {
+                  const active = t === topping;
+                  return (
+                    <button
+                      key={t}
+                      type="button"
+                      onClick={() => {
+                        playPop();
+                        setTopping(t);
+                      }}
+                      className={`rounded-full border px-3.5 py-1.5 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                        active
+                          ? "border-[var(--night)] bg-[var(--night)] text-[var(--buttercream)]"
+                          : "border-[var(--line-light)] bg-white text-[var(--night)]/80 hover:border-[var(--night)]"
+                      }`}
+                    >
+                      {t}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 04 Weight */}
+            <div>
+              <span className="block text-center sm:text-left font-led text-[11px] tracking-[0.16em] text-[var(--night)]/65 mb-2.5">
+                04 · EXACT COUNTER WEIGHT
+              </span>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                {WEIGHTS.map((w, idx) => {
+                  const active = idx === weightIdx;
+                  return (
+                    <button
+                      key={w.label}
+                      type="button"
+                      onClick={() => {
+                        playPop();
+                        setWeightIdx(idx);
+                      }}
+                      className={`rounded-xl border p-3 text-center sm:text-left transition-all cursor-pointer ${
+                        active
+                          ? "border-[var(--night)] bg-[var(--night)] text-[var(--buttercream)]"
+                          : "border-[var(--line-light)] bg-[var(--buttercream)]/70 text-[var(--night)] hover:border-[var(--night)]"
+                      }`}
+                    >
+                      <span className="block font-shout text-xl leading-none">
+                        {w.label}
+                      </span>
+                      <span
+                        className={`mt-1 block font-led text-[10px] ${
+                          active
+                            ? "text-[var(--halo)]"
+                            : "text-[var(--muted-on-light)]"
+                        }`}
+                      >
+                        {w.estimate}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 05 Live Piped Message */}
+            <div className="space-y-2.5">
+              <label className="block">
+                <span className="block text-center sm:text-left font-led text-[11px] tracking-[0.16em] text-[var(--night)]/65 mb-2">
+                  05 · MESSAGE PIPED ON TOP
+                </span>
+                <input
+                  type="text"
+                  maxLength={48}
+                  value={inscription}
+                  onChange={(e) => setInscription(e.target.value)}
+                  placeholder="Happy 25th Riya!"
+                  className="w-full rounded-xl border border-[var(--line-light)] bg-[var(--buttercream)]/70 px-4 py-3 text-center sm:text-left font-scribble text-2xl text-[var(--night)] placeholder:text-[var(--night)]/35 focus:border-[var(--night)] focus:bg-white focus:outline-none"
+                />
+              </label>
+              <div className="flex flex-wrap justify-center sm:justify-start gap-2">
+                {QUICK_INSCRIPTIONS.map((q) => (
+                  <button
+                    key={q}
+                    type="button"
+                    onClick={() => {
+                      playPop();
+                      setInscription(q);
+                    }}
+                    className="rounded-full border border-[var(--line-light)] bg-white px-3 py-1 text-xs font-semibold text-[var(--night)]/75 hover:border-[var(--night)] hover:text-[var(--night)] cursor-pointer"
+                  >
+                    {q}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* 06 Contact & Pickup Details (Indian formatting) */}
+            <div className="space-y-4 pt-2 border-t border-[var(--line-light)]">
+              <span className="block text-center sm:text-left font-led text-[11px] tracking-[0.16em] text-[var(--night)]/65">
+                06 · COUNTER DETAILS
+              </span>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label className="block">
+                  <span className="block text-xs font-bold mb-1.5">
+                    Your name (required)
+                  </span>
+                  <input
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Aarav Sharma"
+                    className="w-full rounded-xl border border-[var(--line-light)] bg-[var(--buttercream)]/60 px-4 py-3 text-sm font-medium focus:border-[var(--night)] focus:bg-white focus:outline-none"
+                  />
+                </label>
+
+                <label className="block">
+                  <span className="block text-xs font-bold mb-1.5">
+                    WhatsApp / phone (required)
+                  </span>
+                  <input
+                    type="tel"
+                    required
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="+91 98390 00000"
+                    className="w-full rounded-xl border border-[var(--line-light)] bg-[var(--buttercream)]/60 px-4 py-3 text-sm font-medium focus:border-[var(--night)] focus:bg-white focus:outline-none"
+                  />
+                </label>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label className="block">
+                  <span className="block text-xs font-bold mb-1.5">
+                    Pickup / delivery date (required)
+                  </span>
+                  <input
+                    type="text"
+                    required
+                    value={date}
+                    onChange={(e) => setDate(e.target.value)}
+                    placeholder="dd/mm/yyyy"
+                    className="w-full rounded-xl border border-[var(--line-light)] bg-[var(--buttercream)]/60 px-4 py-3 font-led text-sm focus:border-[var(--night)] focus:bg-white focus:outline-none"
+                  />
+                </label>
+
+                <label className="block">
+                  <span className="block text-xs font-bold mb-1.5">
+                    Preferred time (10:00 AM – 12:00 AM)
+                  </span>
+                  <input
+                    type="text"
+                    value={time}
+                    onChange={(e) => setTime(e.target.value)}
+                    placeholder="09:00 PM"
+                    className="w-full rounded-xl border border-[var(--line-light)] bg-[var(--buttercream)]/60 px-4 py-3 font-led text-sm focus:border-[var(--night)] focus:bg-white focus:outline-none"
+                  />
+                </label>
+              </div>
+
+              <label className="block">
+                <span className="block text-xs font-bold mb-1.5">
+                  Theme, colour or allergy notes (optional)
+                </span>
+                <textarea
+                  rows={2}
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  placeholder="Less sweet cream, pastel florals, no nuts"
+                  className="w-full resize-none rounded-xl border border-[var(--line-light)] bg-[var(--buttercream)]/60 p-3.5 text-sm font-medium focus:border-[var(--night)] focus:bg-white focus:outline-none"
+                />
+              </label>
+            </div>
+
+            {/* Single Cherry Accent Submit */}
+            <div className="space-y-3 pt-1">
+              <IcingButton
+                type="submit"
+                variant="cherry"
+                className="w-full py-4 px-6 text-sm sm:text-base"
+              >
+                {candleLit ? (
+                  <>
+                    <Flame className="w-4 h-4" />
+                    <span>Sent to the kitchen · Open WhatsApp again</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Send to the kitchen (WhatsApp)</span>
+                    <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
+                  </>
+                )}
+              </IcingButton>
+
+              <p className="text-center sm:text-left text-xs text-[var(--muted-on-light)] leading-relaxed">
+                Confirms directly with our Civil Lines counter (
+                {siteConfig.contact.phoneInternational}) before baking starts.
+                Nothing is charged online.
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}

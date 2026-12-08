@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" role="img" aria-label="7ven Heaven Cafe Brand Mark">
+  <!-- Night squircle frame -->
+  <rect x="12" y="12" width="216" height="216" rx="44" fill="#150D18" stroke="#F6EAD7" stroke-width="3" stroke-opacity="0.22" />
+  <!-- Halo candle flame above the 7 -->
+  <path d="M 122 36 C 134 52 134 68 122 74 C 110 68 110 52 122 36 Z" fill="#FFC23D" />
+  <circle cx="122" cy="59" r="4" fill="#E1213A" />
+  <!-- Bold sculpted vector '7' -->
+  <path d="M 62 84 H 174 V 104 L 116 196 H 84 L 138 108 H 84 V 124 H 62 V 84 Z" fill="#F6EAD7" />
+  <!-- Descending B1 steps motif tucked cleanly under the diagonal -->
+  <path d="M 136 160 H 154 V 172 H 170 V 184 H 184" stroke="#FFC23D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 260" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Hand-drawn number 7 birthday candle">
+  <!-- Flame & glow rays -->
+  <g id="candle-flame">
+    <path d="M 92 18 C 106 38 106 58 92 64 C 78 58 78 38 92 18 Z" />
+    <path d="M 92 64 L 92 78" stroke-width="2.5" />
+    <path d="M 62 38 L 72 44 M 122 38 L 112 44 M 92 4 L 92 12" stroke-width="2" />
+  </g>
+  <!-- Hand-drawn number 7 wax body -->
+  <g id="candle-body">
+    <path d="M 44 92 C 74 86 112 88 142 90 C 122 134 102 182 88 232 C 84 236 70 236 68 228 C 80 182 98 140 116 106 C 90 106 66 108 44 108 C 38 104 38 96 44 92 Z" />
+    <!-- Decorative diagonal stripes inside candle -->
+    <path d="M 88 148 L 106 138 M 80 176 L 98 166 M 73 204 L 91 194" stroke-width="2" opacity="0.65" />
+    <!-- Cake stick peg -->
+    <path d="M 78 234 L 78 252" stroke-width="2.5" />
+  </g>
+</svg>

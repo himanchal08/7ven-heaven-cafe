@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Monoline skyline illustration of Jhansi Fort">
+  <!-- Rocky Bangira hill base + sweeping continuous fort rampart -->
+  <path id="fort-skyline-main" d="M 16 196 C 68 186 112 162 154 152 L 166 112 L 182 112 L 182 122 L 198 122 L 198 112 L 214 112 L 214 122 L 230 122 L 230 108 L 254 108 L 264 84 L 298 84 L 308 108 L 352 108 L 364 72 C 378 58 408 58 422 72 L 434 108 L 494 108 L 502 90 L 518 90 L 518 98 L 534 98 L 534 90 L 550 90 L 550 98 L 566 98 L 566 88 L 584 88 L 598 48 C 610 34 624 30 632 22 C 640 30 654 34 666 48 L 680 88 L 728 88 L 738 66 L 776 66 L 786 92 L 824 92 L 824 102 L 842 102 L 842 92 L 860 92 L 860 102 L 878 102 L 878 92 L 902 92 L 914 118 C 948 114 978 122 1002 146 L 1038 146 L 1048 164 C 1094 172 1138 184 1184 196" />
+  <!-- Bastion arches & Kadak Bijli silhouette accents -->
+  <path id="fort-details" stroke-width="1.6" opacity="0.65" d="M 380 108 L 380 88 C 380 78 406 78 406 88 L 406 108 M 614 88 L 614 66 C 614 56 650 56 650 66 L 650 88 M 748 92 L 748 78 C 748 72 766 72 766 78 L 766 92 M 154 152 C 340 138 780 132 1002 146" />
+</svg>
