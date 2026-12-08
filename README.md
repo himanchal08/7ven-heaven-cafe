@@ -8,7 +8,11 @@ Built around the **"Heaven is Downstairs"** semi-basement lift theme with an **A
 
 - **Address:** 1081, Semi Basement, Opposite Pramod Petrol Pump, Shivpuri Road, Civil Lines, Jhansi, UP 284001
 - **Hours:** Open daily, 10:00 AM - 12:00 AM IST
+<<<<<<< HEAD
 - **Phone / WhatsApp:** +91 12345 67898
+=======
+- **Phone / WhatsApp:** +91 123456789
+>>>>>>> f363c59e8f6691db93cc326fe6fce23a207c43a9
 - **Kitchen:** 100% eggless cakes, pastries, brownies, ice cream, cafe savouries, and shakes
 
 ## Key Features
