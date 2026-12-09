@@ -23,6 +23,7 @@ export default function HomePage() {
         <IcingDripDivider
           topColor="var(--night)"
           bottomColor="var(--buttercream)"
+          roleMode="hero-to-stairs"
           seed="home-hero-to-staircase"
         />
 
@@ -31,6 +32,7 @@ export default function HomePage() {
         <IcingDripDivider
           topColor="var(--buttercream)"
           bottomColor="var(--night)"
+          roleMode="stairs-to-wonders"
           seed="home-staircase-to-wonders"
         />
 

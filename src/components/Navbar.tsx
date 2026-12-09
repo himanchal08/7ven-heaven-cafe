@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Menu, Volume2, VolumeX } from "lucide-react";
+import { ArrowRight, Menu, Moon, Sun, TreePine, Volume2, VolumeX } from "lucide-react";
 import { assets } from "@/config/assets";
 import { LiftDisplay } from "./chrome/LiftDisplay";
 import { LiftMenuOverlay } from "./LiftMenuOverlay";
@@ -12,7 +12,12 @@ import {
   scrollToTarget,
   useLiftFloor,
 } from "@/lib/motion/MotionProvider";
-import { showToast } from "@/lib/motion/floorStore";
+import {
+  setSitePalette,
+  showToast,
+  useSitePalette,
+} from "@/lib/motion/floorStore";
+import { getPaletteSpec, type SitePaletteId } from "@/config/themes";
 import { useIstClock } from "@/lib/motion/useIstClock";
 import { playPop, toggleSound, useSoundEnabled } from "@/lib/motion/sound";
 
@@ -29,36 +34,57 @@ export function Navbar() {
   const soundOn = useSoundEnabled();
   const clock = useIstClock();
   const [scrolled, setScrolled] = useState(false);
+  const [overLightSection, setOverLightSection] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const paletteId = useSitePalette();
+  const isLightHero = getPaletteSpec(paletteId).isLightHero;
 
-  const overLight =
+  const isLightRoute =
     pathname === "/menu" ||
     pathname === "/policies" ||
-    pathname === "/legal";
+    pathname === "/legal" ||
+    (isLightHero && pathname === "/");
 
   useEffect(() => {
-    const onScroll = () => {
-      const next = window.scrollY > 60;
-      setScrolled((prev) => (prev === next ? prev : next));
+    const syncSurface = () => {
+      const nextScrolled = window.scrollY > 60;
+      setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
+
+      const lightSections = document.querySelectorAll<HTMLElement>(
+        "main .surface-light"
+      );
+      let hit = false;
+      for (const sec of lightSections) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= 38 && rect.bottom > 38) {
+          hit = true;
+          break;
+        }
+      }
+      setOverLightSection((prev) => (prev === hit ? prev : hit));
     };
 
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    syncSurface();
+    window.addEventListener("scroll", syncSurface, { passive: true });
+    window.addEventListener("resize", syncSurface, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", syncSurface);
+      window.removeEventListener("resize", syncSurface);
+    };
+  }, [pathname, paletteId]);
 
-  const isLightMode = overLight && !menuOpen;
+  const isLightMode = (overLightSection || (!scrolled && isLightRoute)) && !menuOpen;
 
   const headerSurface = !scrolled
     ? isLightMode
-      ? "bg-transparent border-b border-[var(--line-light)] text-[#150D18]"
+      ? "bg-transparent border-b border-[var(--line-light)] text-night"
       : "bg-transparent border-b border-transparent text-[var(--buttercream)]"
     : isLightMode
-      ? "backdrop-blur-md bg-[#F6EAD7]/92 border-b border-[var(--line-light)] text-[#150D18]"
-      : "backdrop-blur-md bg-[#150D18]/85 border-b border-[var(--line-dark)] text-[var(--buttercream)]";
+      ? "backdrop-blur-md bg-buttercream/92 border-b border-[var(--line-light)] text-night"
+      : "backdrop-blur-md bg-night/85 border-b border-[var(--line-dark)] text-[var(--buttercream)]";
 
   const iconBtnTone = isLightMode
-    ? "text-[#150D18]/80 hover:text-[#150D18] hover:bg-[#150D18]/8 border-transparent"
+    ? "text-night/80 hover:text-night hover:bg-night/8 border-transparent"
     : "text-[var(--buttercream)]/80 hover:text-[var(--halo)] hover:bg-white/[0.06] border-transparent";
 
   return (
@@ -107,10 +133,10 @@ export function Navbar() {
                     className={`link-nav ${
                       active
                         ? isLightMode
-                          ? "text-[var(--cherry)]"
+                          ? "text-[var(--accent-light)]"
                           : "text-[var(--halo)]"
                         : isLightMode
-                          ? "text-[#150D18]/85 hover:text-[#150D18]"
+                          ? "text-night/85 hover:text-night"
                           : "text-[var(--buttercream)]/88 hover:text-[var(--halo)]"
                     }`}
                   >
@@ -129,6 +155,51 @@ export function Navbar() {
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2.5 lg:gap-3">
+            <div
+              role="group"
+              aria-label="Theme mode"
+              className={`hidden md:inline-flex items-center rounded-md border p-0.5 transition-colors ${
+                isLightMode
+                  ? "border-[var(--line-light)] bg-night/[0.04]"
+                  : "border-[var(--line-dark)] bg-white/[0.03]"
+              }`}
+            >
+              {(
+                [
+                  { id: "light", label: "Light mode", toast: "Light Mode · Espresso & Pistachio", Icon: Sun },
+                  { id: "dark", label: "Dark mode", toast: "Dark Mode · Whipped Butter & Blueberry", Icon: Moon },
+                  { id: "christmas", label: "Christmas mode", toast: "Christmas Mode · Earl Grey & Fig", Icon: TreePine },
+                ] as const
+              ).map(({ id, label, toast, Icon }) => {
+                const active = paletteId === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => {
+                      playPop();
+                      setSitePalette(id as SitePaletteId, true);
+                      showToast(toast);
+                    }}
+                    aria-label={label}
+                    aria-pressed={active}
+                    title={label}
+                    className={`inline-flex h-7 w-7 items-center justify-center rounded transition-colors cursor-pointer ${
+                      active
+                        ? isLightMode
+                          ? "bg-night text-[var(--buttercream)]"
+                          : "bg-[var(--halo)] text-night"
+                        : isLightMode
+                          ? "text-night/70 hover:text-night"
+                          : "text-[var(--buttercream)]/75 hover:text-[var(--halo)]"
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                  </button>
+                );
+              })}
+            </div>
+
             <button
               type="button"
               onClick={() => {
@@ -146,7 +217,7 @@ export function Navbar() {
               {soundOn ? (
                 <Volume2
                   className={`w-[17px] h-[17px] ${
-                    isLightMode ? "text-[var(--cherry)]" : "text-[var(--halo)]"
+                    isLightMode ? "text-[var(--accent-light)]" : "text-[var(--halo)]"
                   }`}
                 />
               ) : (
@@ -157,7 +228,7 @@ export function Navbar() {
             <div
               className={`hidden xl:inline-flex items-center gap-2 rounded-[6px] border px-3 py-1.5 font-data text-[1.125rem] leading-none tracking-[0.06em] transition-colors ${
                 isLightMode
-                  ? "border-[var(--line-light)] bg-[#150D18]/[0.04] text-[#150D18]/88"
+                  ? "border-[var(--line-light)] bg-night/[0.04] text-night/88"
                   : "border-[var(--line-dark)] bg-white/[0.03] text-[var(--buttercream)]/90"
               }`}
             >
@@ -210,7 +281,7 @@ export function Navbar() {
               aria-label="Open lift menu"
               className={`inline-flex md:hidden h-9 w-9 items-center justify-center rounded-md border transition-colors cursor-pointer ${
                 isLightMode
-                  ? "border-[var(--line-light)] text-[#150D18]"
+                  ? "border-[var(--line-light)] text-night"
                   : "border-[var(--line-dark)] text-[var(--buttercream)]"
               }`}
             >

@@ -7,7 +7,7 @@ import { IcingDripDivider } from "@/components/ui/IcingDripDivider";
 
 export function PoliciesView() {
   return (
-    <div className="surface-light flex min-h-screen flex-col bg-[var(--buttercream)] text-[#150D18]">
+    <div className="surface-light flex min-h-screen flex-col bg-[var(--buttercream)] text-night">
       <Navbar />
 
       <main className="flex-1">
@@ -15,11 +15,11 @@ export function PoliciesView() {
           data-floor="P"
           data-floor-label="POLICIES & CARE"
           aria-label="Policies header"
-          className="bg-[var(--buttercream)] text-[#150D18] pt-28 md:pt-36 pb-12 md:pb-16 border-b border-[#150D18]/18"
+          className="bg-[var(--buttercream)] text-night pt-28 md:pt-36 pb-12 md:pb-16 border-b border-night/18"
         >
           <div className="mx-auto max-w-6xl px-5 sm:px-8 text-center space-y-3">
             <h1
-              className="font-display text-[#150D18] leading-[1.04]"
+              className="font-display text-night leading-[1.04]"
               style={{ fontSize: "clamp(2.4rem, 5.8vw, 4.9rem)" }}
             >
               THE FINE PRINT
@@ -38,19 +38,19 @@ export function PoliciesView() {
 
         <section
           aria-label="Policies"
-          className="bg-[var(--buttercream)] text-[#150D18]"
+          className="bg-[var(--buttercream)] text-night"
         >
-          <div className="mx-auto max-w-6xl px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 lg:divide-x divide-[#150D18]/18">
-            <div className="lg:col-span-4 xl:col-span-3 py-8 lg:py-14 lg:pr-8 border-b lg:border-b-0 border-[#150D18]/18">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 lg:divide-x divide-night/18">
+            <div className="lg:col-span-4 xl:col-span-3 py-8 lg:py-14 lg:pr-8 border-b lg:border-b-0 border-night/18">
               <LegalTabs />
             </div>
 
-            <div className="lg:col-span-8 xl:col-span-9 py-10 lg:py-14 lg:pl-12 divide-y divide-[#150D18]/18 text-center lg:text-left">
+            <div className="lg:col-span-8 xl:col-span-9 py-10 lg:py-14 lg:pl-12 divide-y divide-night/18 text-center lg:text-left">
               <article
                 id="privacy"
                 className="mx-auto lg:mx-0 max-w-prose pb-12 space-y-4 scroll-mt-24"
               >
-                <h2 className="font-display text-xl sm:text-2xl leading-[1.2] text-[#150D18]">
+                <h2 className="font-display text-xl sm:text-2xl leading-[1.2] text-night">
                   <span className="font-data text-2xl text-[var(--cherry)] mr-2">
                     01 /
                   </span>
@@ -58,7 +58,7 @@ export function PoliciesView() {
                 </h2>
 
                 <p className="text-prose-light leading-[1.76]">
-                  <strong className="font-bold text-[#150D18]">
+                  <strong className="font-bold text-night">
                     We respect your peace.
                   </strong>{" "}
                   In line with India&apos;s Digital Personal Data Protection
@@ -78,7 +78,7 @@ export function PoliciesView() {
                   deletion, message us on WhatsApp at{" "}
                   <a
                     href={siteConfig.contact.phoneHref}
-                    className="link-icing text-[#150D18]"
+                    className="link-icing text-night"
                   >
                     {siteConfig.contact.phoneInternational}
                   </a>
@@ -90,7 +90,7 @@ export function PoliciesView() {
                 id="terms"
                 className="mx-auto lg:mx-0 max-w-prose py-12 space-y-4 scroll-mt-24"
               >
-                <h2 className="font-display text-xl sm:text-2xl leading-[1.2] text-[#150D18]">
+                <h2 className="font-display text-xl sm:text-2xl leading-[1.2] text-night">
                   <span className="font-data text-2xl text-[var(--cherry)] mr-2">
                     02 /
                   </span>
@@ -98,7 +98,7 @@ export function PoliciesView() {
                 </h2>
 
                 <p className="text-prose-light leading-[1.76]">
-                  <strong className="font-bold text-[#150D18]">
+                  <strong className="font-bold text-night">
                     Honesty by the gram.
                   </strong>{" "}
                   Submitting an online form initiates a direct WhatsApp
@@ -126,7 +126,7 @@ export function PoliciesView() {
                 id="allergens"
                 className="mx-auto lg:mx-0 max-w-prose pt-12 space-y-4 scroll-mt-24"
               >
-                <h2 className="font-display text-xl sm:text-2xl leading-[1.2] text-[#150D18]">
+                <h2 className="font-display text-xl sm:text-2xl leading-[1.2] text-night">
                   <span className="font-data text-2xl text-[var(--cherry)] mr-2">
                     03 /
                   </span>
@@ -134,7 +134,7 @@ export function PoliciesView() {
                 </h2>
 
                 <p className="text-prose-light leading-[1.76]">
-                  <strong className="font-bold text-[#150D18]">
+                  <strong className="font-bold text-night">
                     100% Eggless &amp; Vegetarian.
                   </strong>{" "}
                   Every celebration cake, pastry, and brownie baked at 7ven
@@ -163,7 +163,7 @@ export function PoliciesView() {
                 Need clarity? Call or WhatsApp{" "}
                 <a
                   href={siteConfig.contact.phoneHref}
-                  className="link-icing text-[#150D18]"
+                  className="link-icing text-night"
                 >
                   {siteConfig.contact.phoneInternational}
                 </a>

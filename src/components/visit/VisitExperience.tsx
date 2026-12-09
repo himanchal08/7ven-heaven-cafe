@@ -742,15 +742,15 @@ export function VisitExperience() {
 
       <section
         aria-label="Gallery, amenities, and interactive map"
-        className="surface-light bg-[var(--buttercream)] text-[#150D18] py-20 md:py-28 overflow-x-clip"
+        className="surface-light bg-[var(--buttercream)] text-night py-20 md:py-28 overflow-x-clip"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-16 md:space-y-20">
           <div data-photo-strip className="space-y-6">
-            <div className="flex flex-col sm:flex-row items-center sm:items-end justify-between gap-2 border-b border-[#150D18]/16 pb-4 text-center sm:text-left">
-              <h2 className="font-display text-2xl sm:text-3xl leading-[1.12] text-[#150D18]">
+            <div className="flex flex-col sm:flex-row items-center sm:items-end justify-between gap-2 border-b border-night/16 pb-4 text-center sm:text-left">
+              <h2 className="font-display text-2xl sm:text-3xl leading-[1.12] text-night">
                 INSIDE FLOOR B1
               </h2>
-              <span className="font-data text-lg leading-none tracking-[0.08em] text-[#150D18]/65">
+              <span className="font-data text-lg leading-none tracking-[0.08em] text-night/65">
                 1081 · SHIVPURI ROAD · CIVIL LINES
               </span>
             </div>
@@ -760,9 +760,9 @@ export function VisitExperience() {
                 <figure
                   key={entry.tag}
                   data-photo-strip-item
-                  className="overflow-hidden border border-[#150D18]/16 bg-[#FAF0DE] will-change-transform"
+                  className="overflow-hidden border border-night/16 bg-[#FAF0DE] will-change-transform"
                 >
-                  <div className="aspect-[4/3] overflow-hidden bg-[#150D18]">
+                  <div className="aspect-[4/3] overflow-hidden bg-night">
                     <img
                       src={entry.photo.src}
                       alt={entry.photo.alt}
@@ -770,7 +770,7 @@ export function VisitExperience() {
                       className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                     />
                   </div>
-                  <figcaption className="px-3.5 py-2.5 font-data text-base leading-none tracking-[0.06em] text-[#150D18]/78 text-center sm:text-left">
+                  <figcaption className="px-3.5 py-2.5 font-data text-base leading-none tracking-[0.06em] text-night/78 text-center sm:text-left">
                     {entry.tag}
                   </figcaption>
                 </figure>
@@ -779,10 +779,10 @@ export function VisitExperience() {
           </div>
 
           <div className="space-y-6">
-            <h2 className="font-display text-2xl sm:text-3xl leading-[1.12] text-[#150D18] text-center sm:text-left">
+            <h2 className="font-display text-2xl sm:text-3xl leading-[1.12] text-night text-center sm:text-left">
               BEFORE YOU WALK IN
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-y border-[#150D18]/18 divide-y sm:divide-y-0 sm:divide-x divide-[#150D18]/18">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-y border-night/18 divide-y sm:divide-y-0 sm:divide-x divide-night/18">
               {AMENITIES.map((item) => (
                 <div
                   key={item.num}
@@ -791,7 +791,7 @@ export function VisitExperience() {
                   <span className="font-data text-2xl leading-none tracking-[0.06em] text-[var(--cherry)]">
                     {item.num}
                   </span>
-                  <h3 className="font-display text-xl leading-[1.2] text-[#150D18]">
+                  <h3 className="font-display text-xl leading-[1.2] text-night">
                     {item.title}
                   </h3>
                   <p className="text-sm sm:text-[15px] text-prose-light leading-[1.7]">
@@ -803,7 +803,7 @@ export function VisitExperience() {
           </div>
 
           <div className="space-y-6">
-            <div className="overflow-hidden border border-[#150D18]/20 bg-[#150D18] shadow-[0_24px_56px_-28px_rgba(21,13,24,0.35)]">
+            <div className="overflow-hidden border border-night/20 bg-night shadow-[0_24px_56px_-28px_rgba(21,13,24,0.35)]">
               <div className="flex flex-wrap items-center justify-center sm:justify-between gap-2 px-5 py-3.5 text-[var(--buttercream)] border-b border-[var(--line-dark)] text-center sm:text-left">
                 <span className="font-data text-lg leading-none tracking-[0.08em] text-[var(--halo)]">
                   GOOGLE MAPS · OPP. PRAMOD PETROL PUMP, SHIVPURI ROAD
@@ -838,7 +838,7 @@ export function VisitExperience() {
                 <a
                   href={siteConfig.contact.phoneHref}
                   onClick={() => playPop()}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#150D18]/25 bg-[#FAF0DE] px-5 py-2.5 font-body font-bold text-sm text-[#150D18] hover:border-[#150D18] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-night/25 bg-[#FAF0DE] px-5 py-2.5 font-body font-bold text-sm text-night hover:border-night transition-colors"
                 >
                   <Phone className="w-4 h-4 text-[var(--cherry)]" />
                   <span>Call Counter</span>
@@ -860,7 +860,7 @@ export function VisitExperience() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => playPop()}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#150D18]/25 bg-[#FAF0DE] px-5 py-2.5 font-body font-bold text-sm text-[#150D18] hover:border-[#150D18] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-night/25 bg-[#FAF0DE] px-5 py-2.5 font-body font-bold text-sm text-night hover:border-night transition-colors"
                 >
                   <span>Order on Swiggy →</span>
                 </a>

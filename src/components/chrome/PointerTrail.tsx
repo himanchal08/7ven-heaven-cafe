@@ -17,13 +17,13 @@ interface Sprinkle {
   kind: "capsule" | "pearl";
 }
 
-const SPRINKLE_COLORS = [
+let DEFAULT_COLORS = [
   "#FFC23D",
   "#E1213A",
   "#F6EAD7",
   "#F4C9D2",
   "#A6D47D",
-] as const;
+];
 
 export function PointerTrail() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -125,6 +125,24 @@ export function PointerTrail() {
       }
     };
 
+    let activePalette = [...DEFAULT_COLORS];
+    const refreshPalette = () => {
+      const cs = window.getComputedStyle(document.documentElement);
+      activePalette = [
+        cs.getPropertyValue("--halo").trim() || "#FFC23D",
+        cs.getPropertyValue("--cherry").trim() || "#E1213A",
+        cs.getPropertyValue("--buttercream").trim() || "#F6EAD7",
+        cs.getPropertyValue("--sugar").trim() || "#F4C9D2",
+        "#A6D47D",
+      ];
+    };
+    refreshPalette();
+    const themeObserver = new MutationObserver(refreshPalette);
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-palette", "data-theme"],
+    });
+
     const spawn = (x: number, y: number, dx: number, dy: number) => {
       sprinkles.push({
         x: x + (Math.random() - 0.5) * 10,
@@ -138,7 +156,7 @@ export function PointerTrail() {
         life: 0,
         maxLife: 32 + Math.random() * 18,
         color:
-          SPRINKLE_COLORS[Math.floor(Math.random() * SPRINKLE_COLORS.length)],
+          activePalette[Math.floor(Math.random() * activePalette.length)],
         kind: Math.random() > 0.3 ? "capsule" : "pearl",
       });
     };
@@ -170,6 +188,7 @@ export function PointerTrail() {
 
     window.addEventListener("mousemove", onMove, { passive: true });
     return () => {
+      themeObserver.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMove);
       if (rafId) window.cancelAnimationFrame(rafId);

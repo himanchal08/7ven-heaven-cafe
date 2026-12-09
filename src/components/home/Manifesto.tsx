@@ -82,7 +82,7 @@ export function Manifesto() {
       data-floor="05"
       data-floor-label="MIDNIGHT CLUB"
       aria-label="Midnight Manifesto"
-      className="relative min-h-[85svh] w-full bg-[#150D18] text-[var(--buttercream)] flex items-center py-24 md:py-36 overflow-hidden"
+      className="relative min-h-[85svh] w-full bg-night text-[var(--buttercream)] flex items-center py-24 md:py-36 overflow-hidden"
     >
       <img
         ref={bgRef}
@@ -94,7 +94,7 @@ export function Manifesto() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#150D18]/80 via-[#150D18]/55 to-[#150D18]/90"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-night/80 via-night/55 to-night/90"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8 md:px-12 space-y-10 sm:space-y-14 text-center md:text-left">

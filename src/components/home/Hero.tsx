@@ -9,6 +9,8 @@ import { CountdownChip } from "@/components/ui/CountdownChip";
 import { HeroSliceStage } from "@/components/three/HeroSliceStage";
 import { scrollToTarget } from "@/lib/motion/MotionProvider";
 import { playPop } from "@/lib/motion/sound";
+import { useSitePalette } from "@/lib/motion/floorStore";
+import { getPaletteSpec } from "@/config/themes";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,6 +19,8 @@ export function Hero() {
   const arrowCurveRef = useRef<SVGPathElement>(null);
   const arrowHeadRef = useRef<SVGPathElement>(null);
   const stageWrapRef = useRef<HTMLDivElement>(null);
+  const paletteId = useSitePalette();
+  const isLightHero = getPaletteSpec(paletteId).isLightHero;
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -108,7 +112,11 @@ export function Hero() {
       data-floor="G"
       data-floor-label="HERO"
       aria-label="7ven Heaven Cafe: Heaven is one floor downstairs"
-      className="relative min-h-[100svh] w-full bg-after-hours text-[var(--buttercream)] flex flex-col justify-between pt-20 sm:pt-24 pb-7 sm:pb-8 overflow-x-clip"
+      className={`relative min-h-[100svh] w-full flex flex-col justify-between pt-20 sm:pt-24 pb-7 sm:pb-8 overflow-x-clip transition-colors duration-400 ${
+        isLightHero
+          ? "surface-light bg-[var(--buttercream)] text-night"
+          : "bg-after-hours text-[var(--buttercream)]"
+      }`}
     >
       <div className="relative z-10 mx-auto w-full max-w-[1440px] flex-1 flex flex-col items-center justify-center px-4 sm:px-6 md:px-10 py-4 sm:py-6">
         <div className="relative w-full max-w-[1380px] flex flex-col lg:flex-row items-center justify-center">
@@ -119,7 +127,9 @@ export function Hero() {
               viewBox="0 0 108 68"
               fill="none"
               aria-hidden="true"
-              className="text-[var(--halo)] -mb-1 -mr-3"
+              className={`-mb-1 -mr-3 ${
+                isLightHero ? "text-[var(--accent-light)]" : "text-[var(--halo)]"
+              }`}
             >
               <path
                 ref={arrowCurveRef}
@@ -138,7 +148,11 @@ export function Hero() {
               />
             </svg>
 
-            <p className="font-scribble text-2xl xl:text-[1.65rem] leading-[1.22] text-center text-[var(--halo)] -rotate-[6deg] pr-4">
+            <p
+              className={`font-scribble text-2xl xl:text-[1.65rem] leading-[1.22] text-center -rotate-[6deg] pr-4 ${
+                isLightHero ? "text-[var(--accent-light)]" : "text-[var(--halo)]"
+              }`}
+            >
               yes, it is a
               <br />
               basement.
@@ -148,12 +162,17 @@ export function Hero() {
           <div className="relative z-20 w-full flex flex-col items-center lg:pr-[120px] xl:pr-[150px]">
             <PipedHeroHeadline
               showSprinkles
+              surface={isLightHero ? "light" : "dark"}
               animate="both"
               startDelay={0.05}
               className="w-full max-w-[440px] sm:max-w-[660px] md:max-w-[800px] lg:max-w-[880px] xl:max-w-[1000px]"
             />
 
-            <p className="mt-4 lg:hidden font-scribble text-2xl sm:text-3xl text-[var(--halo)] -rotate-[4deg]">
+            <p
+              className={`mt-4 lg:hidden font-scribble text-2xl sm:text-3xl -rotate-[4deg] ${
+                isLightHero ? "text-[var(--accent-light)]" : "text-[var(--halo)]"
+              }`}
+            >
               yes, it is a basement.
             </p>
           </div>
@@ -178,12 +197,20 @@ export function Hero() {
             playPop();
             scrollToTarget("#the-stairs");
           }}
-          className="order-1 md:order-2 group inline-flex items-center gap-2.5 font-body font-bold text-sm sm:text-base text-[var(--buttercream)]/85 hover:text-[var(--halo)] transition-colors cursor-pointer"
+          className={`order-1 md:order-2 group inline-flex items-center gap-2.5 font-body font-bold text-sm sm:text-base transition-colors cursor-pointer ${
+            isLightHero
+              ? "text-night/85 hover:text-[var(--accent-light)]"
+              : "text-[var(--buttercream)]/85 hover:text-[var(--halo)]"
+          }`}
         >
           <svg
             viewBox="0 0 28 24"
             fill="none"
-            className="w-5 h-5 text-[var(--buttercream)]/75 group-hover:text-[var(--halo)] transition-transform duration-300 group-hover:translate-y-1"
+            className={`w-5 h-5 transition-transform duration-300 group-hover:translate-y-1 ${
+              isLightHero
+                ? "text-night/75 group-hover:text-[var(--accent-light)]"
+                : "text-[var(--buttercream)]/75 group-hover:text-[var(--halo)]"
+            }`}
             aria-hidden="true"
           >
             <path
@@ -197,7 +224,11 @@ export function Hero() {
           <span className="link-icing pb-1">take the stairs ↓</span>
         </button>
 
-        <div className="order-3 font-data text-base sm:text-lg leading-[1.2] tracking-[0.08em] text-[var(--buttercream)]/65 text-center md:text-right">
+        <div
+          className={`order-3 font-data text-base sm:text-lg leading-[1.2] tracking-[0.08em] text-center md:text-right ${
+            isLightHero ? "text-night/70" : "text-[var(--buttercream)]/65"
+          }`}
+        >
           <p className="font-data text-base sm:text-lg leading-[1.2]">
             JHANSI · EST. {siteConfig.established}
           </p>

@@ -88,7 +88,7 @@ export function NotFoundStage() {
       ref={sectionRef}
       data-floor="B7?!"
       data-floor-label="WRONG FLOOR"
-      className="relative flex-1 min-h-[calc(100vh-72px)] flex flex-col justify-between bg-[#150D18] text-[var(--buttercream)] pt-[64px] md:pt-[72px] overflow-hidden"
+      className="relative flex-1 min-h-[calc(100vh-72px)] flex flex-col justify-between bg-night text-[var(--buttercream)] pt-[64px] md:pt-[72px] overflow-hidden"
     >
       <div className="relative flex-1 flex flex-col items-center justify-center px-5 sm:px-8 py-12">
         <svg
@@ -145,7 +145,7 @@ export function NotFoundStage() {
         </svg>
 
         <div className="relative z-10 mx-auto max-w-3xl text-center flex flex-col items-center">
-          <div className="mb-8 inline-flex items-center gap-3 rounded-md border border-[var(--halo)]/40 bg-[#0B060D] px-5 py-2.5 shadow-[inset_0_2px_10px_rgba(0,0,0,0.85),0_0_28px_rgba(255,194,61,0.2)]">
+          <div className="mb-8 inline-flex items-center gap-3 rounded-md border border-[var(--halo)]/40 bg-night-deep px-5 py-2.5 shadow-[inset_0_2px_10px_rgba(0,0,0,0.85),0_0_28px_rgba(255,194,61,0.2)]">
             <span className="led-flicker font-data text-4xl sm:text-5xl leading-none tracking-[0.08em] text-[var(--halo)] [text-shadow:0_0_16px_rgba(255,194,61,0.55)]">
               {ledCode}
             </span>

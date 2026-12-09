@@ -65,8 +65,8 @@ export function LegalTabs() {
               aria-current={isActive ? "location" : undefined}
               className={`group inline-flex items-center gap-2.5 font-data text-lg leading-none tracking-[0.06em] transition-colors ${
                 isActive
-                  ? "text-[#150D18]"
-                  : "text-[#6B5852] hover:text-[#150D18]"
+                  ? "text-night"
+                  : "text-[#6B5852] hover:text-night"
               }`}
             >
               <span
@@ -74,7 +74,7 @@ export function LegalTabs() {
                 className={`h-2 w-2 rounded-full transition-colors shrink-0 ${
                   isActive
                     ? "bg-[var(--cherry)]"
-                    : "bg-[#150D18]/30 group-hover:bg-[#150D18]"
+                    : "bg-night/30 group-hover:bg-night"
                 }`}
               />
               <span className="text-[var(--cherry)]">{item.num}</span>
@@ -84,7 +84,7 @@ export function LegalTabs() {
         })}
       </nav>
 
-      <div className="hidden lg:block border-t border-[#150D18]/14 pt-5 space-y-1.5 text-caption">
+      <div className="hidden lg:block border-t border-night/14 pt-5 space-y-1.5 text-caption">
         <p className="font-data text-base leading-none tracking-[0.08em] text-[#6B5852]">
           NEED CLARITY?
         </p>
@@ -92,7 +92,7 @@ export function LegalTabs() {
           Call or WhatsApp{" "}
           <a
             href={siteConfig.contact.phoneHref}
-            className="link-icing text-[#150D18]"
+            className="link-icing text-night"
           >
             {siteConfig.contact.phoneInternational}
           </a>

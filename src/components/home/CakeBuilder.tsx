@@ -234,8 +234,8 @@ export function CakeBuilder() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          <div className="lg:col-span-5 cake-sticky-media rounded-3xl bg-[#F4C9D2]/65 border border-[#150D18]/12 p-3 sm:p-4 space-y-5">
-            <div className="relative overflow-hidden rounded-2xl border border-[var(--night)]/15 bg-[#150D18] p-6 sm:p-8 text-[var(--buttercream)] shadow-2xl shadow-[var(--night)]/20">
+          <div className="lg:col-span-5 cake-sticky-media rounded-3xl bg-sugar/65 border border-night/12 p-3 sm:p-4 space-y-5">
+            <div className="relative overflow-hidden rounded-2xl border border-[var(--night)]/15 bg-night p-6 sm:p-8 text-[var(--buttercream)] shadow-2xl shadow-[var(--night)]/20">
               <div className="flex items-center justify-between gap-2 pb-4 border-b border-[var(--line-dark)]">
                 <span className="font-data text-lg leading-none tracking-[0.06em] text-[var(--halo)]">
                   LIVE CAKE PREVIEW · {weight.label.toUpperCase()}

@@ -96,7 +96,7 @@ export function Footer({ showGame = true }: FooterProps) {
                   ARRIVED.
                 </h2>
 
-                <div className="inline-flex flex-col items-center justify-center rounded-lg border border-[var(--halo)]/35 bg-[#0B060D] px-4 py-2.5 shadow-[inset_0_2px_8px_rgba(0,0,0,0.85),0_0_24px_rgba(255,194,61,0.2)]">
+                <div className="inline-flex flex-col items-center justify-center rounded-lg border border-[var(--halo)]/35 bg-night-deep px-4 py-2.5 shadow-[inset_0_2px_8px_rgba(0,0,0,0.85),0_0_24px_rgba(255,194,61,0.2)]">
                   <span className="font-data text-sm leading-none tracking-[0.12em] text-[var(--buttercream)]/65">
                     FLOOR
                   </span>

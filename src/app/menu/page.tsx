@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 
 export default function MenuPage() {
   return (
-    <div className="surface-light flex min-h-screen flex-col bg-[var(--buttercream)] text-[#150D18]">
+    <div className="surface-light flex min-h-screen flex-col bg-[var(--buttercream)] text-night">
       <Navbar />
 
       <main className="flex-1">
@@ -47,7 +47,7 @@ export default function MenuPage() {
           data-floor="04"
           data-floor-label="THE COUNTER"
           aria-label="The Counter Menu Header"
-          className="relative bg-[var(--buttercream)] text-[#150D18] pt-24 md:pt-28 pb-6 md:pb-8"
+          className="relative bg-[var(--buttercream)] text-night pt-24 md:pt-28 pb-6 md:pb-8"
         >
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-4">
             <div className="flex flex-col lg:flex-row items-center lg:items-end justify-between gap-3 lg:gap-6 text-center lg:text-left">
@@ -66,7 +66,7 @@ export default function MenuPage() {
               </p>
             </div>
 
-            <div className="flex items-center justify-center lg:justify-start gap-2 pt-1 lg:pl-10 text-[#150D18]">
+            <div className="flex items-center justify-center lg:justify-start gap-2 pt-1 lg:pl-10 text-night">
               <svg
                 width="30"
                 height="24"
@@ -89,7 +89,7 @@ export default function MenuPage() {
                   strokeLinejoin="round"
                 />
               </svg>
-              <span className="font-scribble text-xl sm:text-2xl -rotate-2 text-[#150D18]/85">
+              <span className="font-scribble text-xl sm:text-2xl -rotate-2 text-night/85">
                 All eggless, always fresh
               </span>
             </div>
@@ -106,7 +106,7 @@ export default function MenuPage() {
 
         <section
           aria-label="Custom cake studio callout"
-          className="bg-[#150D18] text-[var(--buttercream)] py-12 md:py-16"
+          className="bg-night text-[var(--buttercream)] py-12 md:py-16"
         >
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
             <div className="space-y-2">

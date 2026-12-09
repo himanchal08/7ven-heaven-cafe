@@ -119,9 +119,9 @@ export function MenuCatalog() {
   return (
     <section
       aria-label="7ven Heaven Price Board"
-      className="relative bg-[var(--buttercream)] text-[#150D18] pb-20 md:pb-28"
+      className="relative bg-[var(--buttercream)] text-night pb-20 md:pb-28"
     >
-      <div className="sticky top-[64px] md:top-[72px] z-30 bg-[var(--buttercream)]/95 backdrop-blur-md border-y border-dashed border-[#150D18]/22">
+      <div className="sticky top-[64px] md:top-[72px] z-30 bg-[var(--buttercream)]/95 backdrop-blur-md border-y border-dashed border-night/22">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
           <div
             role="tablist"
@@ -142,8 +142,8 @@ export function MenuCatalog() {
                     }}
                     className={`relative shrink-0 px-2.5 py-2 font-data text-lg leading-none tracking-[0.06em] transition-colors cursor-pointer ${
                       isActive
-                        ? "text-[#150D18]"
-                        : "text-[#150D18]/60 hover:text-[#150D18]"
+                        ? "text-night"
+                        : "text-night/60 hover:text-night"
                     }`}
                   >
                     {TAB_LABELS[category]}
@@ -165,7 +165,7 @@ export function MenuCatalog() {
                   {idx < MENU_CATEGORIES.length - 1 && (
                     <span
                       aria-hidden="true"
-                      className="text-[#150D18]/30 select-none text-xs"
+                      className="text-night/30 select-none text-xs"
                     >
                       ·
                     </span>
@@ -177,7 +177,7 @@ export function MenuCatalog() {
 
           <div className="relative w-full lg:w-64 xl:w-72 shrink-0">
             <Search
-              className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#150D18]/50"
+              className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-night/50"
               strokeWidth={2}
             />
             <input
@@ -186,14 +186,14 @@ export function MenuCatalog() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filter flavours or bites..."
               aria-label="Filter flavours or bites"
-              className="w-full border-b border-[#150D18]/30 bg-transparent pl-6 pr-7 py-1.5 font-body text-sm font-semibold text-[#150D18] placeholder:text-[#150D18]/45 focus:border-[var(--cherry)] focus:outline-none transition-colors"
+              className="w-full border-b border-night/30 bg-transparent pl-6 pr-7 py-1.5 font-body text-sm font-semibold text-night placeholder:text-night/45 focus:border-[var(--cherry)] focus:outline-none transition-colors"
             />
             {query && (
               <button
                 type="button"
                 aria-label="Clear search"
                 onClick={() => setQuery("")}
-                className="absolute right-0 top-1/2 -translate-y-1/2 p-1 text-[#150D18]/55 hover:text-[#150D18] cursor-pointer"
+                className="absolute right-0 top-1/2 -translate-y-1/2 p-1 text-night/55 hover:text-night cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -204,8 +204,8 @@ export function MenuCatalog() {
 
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 pt-10 md:pt-14">
         {visibleSections.length === 0 ? (
-          <div className="mx-auto max-w-md border border-[#150D18]/20 bg-[#FFFBF4] rounded-xl p-10 text-center space-y-4">
-            <p className="font-display text-2xl sm:text-3xl leading-[1.15] text-[#150D18]">
+          <div className="mx-auto max-w-md border border-night/20 bg-[#FFFBF4] rounded-xl p-10 text-center space-y-4">
+            <p className="font-display text-2xl sm:text-3xl leading-[1.15] text-night">
               NO MATCHES FOR “{query}”
             </p>
             <p className="text-sm text-prose-light">
@@ -227,11 +227,11 @@ export function MenuCatalog() {
             <div className="lg:col-span-7 space-y-12">
               {visibleSections.map(({ category, note, items }) => (
                 <div key={category} className="space-y-2">
-                  <div className="flex flex-col sm:flex-row items-center sm:items-baseline justify-between gap-1 pb-3 border-b border-[#150D18]/25 text-center sm:text-left">
-                    <h2 className="font-display text-2xl sm:text-3xl leading-[1.12] text-[#150D18]">
+                  <div className="flex flex-col sm:flex-row items-center sm:items-baseline justify-between gap-1 pb-3 border-b border-night/25 text-center sm:text-left">
+                    <h2 className="font-display text-2xl sm:text-3xl leading-[1.12] text-night">
                       {category}
                     </h2>
-                    <span className="font-data text-lg leading-none tracking-[0.08em] text-[#150D18]/60">
+                    <span className="font-data text-lg leading-none tracking-[0.08em] text-night/60">
                       {note}
                     </span>
                   </div>
@@ -274,25 +274,25 @@ export function MenuCatalog() {
                                 className={`menu-row-title text-base sm:text-lg leading-[1.28] ${
                                   isSelected
                                     ? "text-[var(--cherry)]"
-                                    : "text-[#150D18]"
+                                    : "text-night"
                                 }`}
                               >
                                 {item.name}
                               </span>
                               {item.weightOrSize && (
-                                <span className="hidden sm:inline font-data text-base leading-none tracking-[0.05em] text-[#150D18]/55 shrink-0">
+                                <span className="hidden sm:inline font-data text-base leading-none tracking-[0.05em] text-night/55 shrink-0">
                                   {item.weightOrSize}
                                 </span>
                               )}
 
                               <span
                                 aria-hidden="true"
-                                className="hidden sm:block flex-1 border-b border-dotted border-[#150D18]/38 mx-2 mb-1"
+                                className="hidden sm:block flex-1 border-b border-dotted border-night/38 mx-2 mb-1"
                               />
                             </button>
 
                             <div className="flex items-center gap-3 shrink-0">
-                              <span className="menu-row-price-wrap font-data text-[1.6rem] leading-none text-[#150D18] tabular-nums">
+                              <span className="menu-row-price-wrap font-data text-[1.6rem] leading-none text-night tabular-nums">
                                 {cake ? (
                                   <span className="menu-row-price-flip">
                                     <span className="menu-row-price-face">
@@ -331,7 +331,7 @@ export function MenuCatalog() {
                                     prev === item.id ? null : item.id
                                   );
                                 }}
-                                className="lg:hidden p-1 text-[#150D18]/60"
+                                className="lg:hidden p-1 text-night/60"
                               >
                                 <ChevronDown
                                   className={`w-4 h-4 transition-transform duration-200 ${
@@ -371,7 +371,7 @@ export function MenuCatalog() {
                                       className={`h-full w-full ${
                                         rowPreview.isCutout
                                           ? "object-contain"
-                                          : "object-cover rounded-xl border border-[#150D18]/15"
+                                          : "object-cover rounded-xl border border-night/15"
                                       }`}
                                     />
                                   </div>
@@ -380,7 +380,7 @@ export function MenuCatalog() {
                                   </p>
                                   <div className="flex items-center gap-3">
                                     {item.weightOrSize && (
-                                      <span className="font-data text-base leading-none tracking-[0.06em] text-[#150D18]/65">
+                                      <span className="font-data text-base leading-none tracking-[0.06em] text-night/65">
                                         {item.weightOrSize.toUpperCase()}
                                       </span>
                                     )}
@@ -413,9 +413,9 @@ export function MenuCatalog() {
             >
               <div
                 data-cursor="taste →"
-                className="overflow-hidden border border-[#150D18]/18 bg-[#FAF0DE] shadow-[0_24px_56px_-30px_rgba(21,13,24,0.32)]"
+                className="overflow-hidden border border-night/18 bg-[#FAF0DE] shadow-[0_24px_56px_-30px_rgba(21,13,24,0.32)]"
               >
-                <div className="flex items-center justify-between border-b border-[#150D18]/14 px-5 py-3 font-data text-base leading-none tracking-[0.08em] text-[#150D18]/70">
+                <div className="flex items-center justify-between border-b border-night/14 px-5 py-3 font-data text-base leading-none tracking-[0.08em] text-night/70">
                   <span>{activeItem.category.toUpperCase()}</span>
                   <span>
                     {(activeItem.weightOrSize || "PREPARED FRESH").toUpperCase()}
@@ -476,12 +476,12 @@ export function MenuCatalog() {
                   </AnimatePresence>
                 </div>
 
-                <div className="border-t border-[#150D18]/14 p-6 space-y-4">
+                <div className="border-t border-night/14 p-6 space-y-4">
                   <div className="flex items-baseline justify-between gap-4">
-                    <h3 className="font-display text-2xl leading-[1.18] text-[#150D18]">
+                    <h3 className="font-display text-2xl leading-[1.18] text-night">
                       {activeItem.name}
                     </h3>
-                    <span className="font-data text-[1.75rem] leading-none text-[#150D18] shrink-0 tabular-nums">
+                    <span className="font-data text-[1.75rem] leading-none text-night shrink-0 tabular-nums">
                       {formatInrPrice(activeItem)}
                     </span>
                   </div>
@@ -490,8 +490,8 @@ export function MenuCatalog() {
                     {activeItem.description}
                   </p>
 
-                  <div className="flex items-center justify-between gap-3 pt-4 border-t border-dashed border-[#150D18]/18">
-                    <span className="inline-flex items-center gap-1.5 font-data text-base leading-none tracking-[0.08em] text-[#150D18]/65">
+                  <div className="flex items-center justify-between gap-3 pt-4 border-t border-dashed border-night/18">
+                    <span className="inline-flex items-center gap-1.5 font-data text-base leading-none tracking-[0.08em] text-night/65">
                       <img
                         src="/assets/svgs/icon-eggless-veg.svg"
                         alt="100% Eggless"

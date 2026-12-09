@@ -9,6 +9,8 @@ import { PriceFlip } from "@/components/ui/PriceFlip";
 import { IcingButton } from "@/components/ui/IcingButton";
 import { scrollToTarget } from "@/lib/motion/MotionProvider";
 import { playPop } from "@/lib/motion/sound";
+import { useSitePalette } from "@/lib/motion/floorStore";
+import { getPaletteSpec } from "@/config/themes";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -115,7 +117,7 @@ export const SEVEN_WONDERS: readonly WonderSpec[] = [
       "Cloud-soft vanilla sponge soaked in golden pineapple compote, glazed with tropical drip, whipped rosettes, and glacé cherries.",
     image: assets.wonders.pineapple.src,
     alt: assets.wonders.pineapple.alt,
-    bgColor: "#F6EAD7",
+    bgColor: "var(--buttercream)",
     isLight: true,
     glow: "radial-gradient(circle, rgba(255,194,61,0.38) 0%, rgba(246,234,215,0) 70%)",
     garnishes: [assets.garnish.cherry, assets.garnish.mangoCube, assets.garnish.sprinkles],
@@ -182,7 +184,7 @@ export const SEVEN_WONDERS: readonly WonderSpec[] = [
       "Feather-light dark cocoa sponge wrapped in snow-white cream, generous hand-shaved dark chocolate bark, and long-stem crimson cherries.",
     image: assets.wonders.blackForest.src,
     alt: assets.wonders.blackForest.alt,
-    bgColor: "#150D18",
+    bgColor: "var(--night)",
     glow: "radial-gradient(circle, rgba(225,33,58,0.28) 0%, rgba(21,13,24,0) 70%)",
     garnishes: [assets.garnish.cherry, assets.garnish.chocoCurl, assets.garnish.redVelvetCrumbs],
     builderPreset: {
@@ -198,6 +200,8 @@ export function SevenWonders() {
   const trackRef = useRef<HTMLDivElement>(null);
   const mobileTrackRef = useRef<HTMLDivElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
+  const paletteId = useSitePalette();
+  const paletteSpec = getPaletteSpec(paletteId);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -290,6 +294,7 @@ export function SevenWonders() {
   };
 
   const currentWonder = SEVEN_WONDERS[activeIdx] ?? SEVEN_WONDERS[0];
+  const currentBgColor = paletteSpec.wondersBg[activeIdx] ?? currentWonder.bgColor;
   const isLightStage = Boolean(currentWonder.isLight);
 
   return (
@@ -299,9 +304,9 @@ export function SevenWonders() {
       data-floor="06"
       data-floor-label="7 WONDERS"
       aria-label="The 7 Wonders: Seven signature cakes"
-      style={{ backgroundColor: currentWonder.bgColor }}
+      style={{ backgroundColor: currentBgColor }}
       className={`relative w-full overflow-hidden transition-colors duration-500 ${
-        isLightStage ? "surface-light text-[#150D18]" : "text-[var(--buttercream)]"
+        isLightStage ? "surface-light text-night" : "text-[var(--buttercream)]"
       }`}
     >
       <div className="hidden lg:flex h-[100svh] flex-col justify-between pt-[76px] pb-5">
@@ -320,7 +325,7 @@ export function SevenWonders() {
             </span>
             <span
               className={`font-scribble text-2xl ${
-                isLightStage ? "text-[#150D18]/75" : "text-[var(--buttercream)]/75"
+                isLightStage ? "text-night/75" : "text-[var(--buttercream)]/75"
               }`}
             >
               ask for them by name at B1
@@ -329,14 +334,14 @@ export function SevenWonders() {
           <div className="flex items-center gap-4">
             <span
               className={`font-data text-xl leading-none tracking-[0.08em] ${
-                isLightStage ? "text-[#150D18]/85" : "text-[var(--buttercream)]/85"
+                isLightStage ? "text-night/85" : "text-[var(--buttercream)]/85"
               }`}
             >
               NO. {currentWonder.num} / 07
             </span>
             <div
               className={`h-1 w-28 overflow-hidden rounded-full ${
-                isLightStage ? "bg-[#150D18]/15" : "bg-[var(--line-dark)]"
+                isLightStage ? "bg-night/15" : "bg-[var(--line-dark)]"
               }`}
             >
               <div
@@ -359,13 +364,13 @@ export function SevenWonders() {
                 <article
                   key={wonder.id}
                   className={`relative w-screen shrink-0 px-8 xl:px-12 flex items-center justify-center ${
-                    light ? "text-[#150D18]" : "text-[var(--buttercream)]"
+                    light ? "text-night" : "text-[var(--buttercream)]"
                   }`}
                 >
                   <span
                     aria-hidden="true"
                     className={`pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-display whitespace-nowrap select-none leading-none ${
-                      light ? "text-[#150D18]/[0.055]" : "text-[var(--buttercream)]/[0.045]"
+                      light ? "text-night/[0.055]" : "text-[var(--buttercream)]/[0.045]"
                     }`}
                     style={{ fontSize: "clamp(5.2rem, 12vw, 13rem)" }}
                   >
@@ -401,7 +406,7 @@ export function SevenWonders() {
 
                       <p
                         className={`font-scribble text-2xl xl:text-[1.65rem] leading-[1.28] -rotate-1 ${
-                          light ? "text-[#150D18]/82" : "text-[#F4C9D2]"
+                          light ? "text-night/82" : "text-sugar"
                         }`}
                       >
                         “{wonder.note}”
@@ -516,7 +521,7 @@ export function SevenWonders() {
                       ? "text-[var(--cherry)]"
                       : "text-[var(--halo)]"
                     : isLightStage
-                      ? "text-[#150D18]/42"
+                      ? "text-night/42"
                       : "text-[var(--buttercream)]/38"
                 }`}
               >
@@ -526,7 +531,7 @@ export function SevenWonders() {
           </div>
           <span
             className={`font-data text-base leading-none tracking-[0.08em] ${
-              isLightStage ? "text-[#150D18]/70" : "text-[var(--muted-on-dark)]"
+              isLightStage ? "text-night/70" : "text-[var(--muted-on-dark)]"
             }`}
           >
             HOVER PRICE FOR SLICES · SCROLL →
@@ -582,7 +587,7 @@ export function SevenWonders() {
                 style={{ backgroundColor: wonder.bgColor }}
                 className={`snap-center sm:snap-start shrink-0 w-[86vw] sm:w-[400px] md:w-[440px] rounded-2xl border p-5 sm:p-6 flex flex-col justify-between gap-5 text-center sm:text-left ${
                   light
-                    ? "border-[var(--line-light)] text-[#150D18]"
+                    ? "border-[var(--line-light)] text-night"
                     : "border-[var(--line-dark)] text-[var(--buttercream)]"
                 }`}
               >

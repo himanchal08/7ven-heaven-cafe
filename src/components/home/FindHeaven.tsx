@@ -238,7 +238,7 @@ export function FindHeaven() {
                     }`}
                   />
                 ))}
-                <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#150D18]/92 via-[#150D18]/45 to-transparent p-4 pt-12 flex flex-col sm:flex-row items-center sm:items-end justify-between gap-3 text-center sm:text-left">
+                <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-night/92 via-night/45 to-transparent p-4 pt-12 flex flex-col sm:flex-row items-center sm:items-end justify-between gap-3 text-center sm:text-left">
                   <p className="font-scribble text-lg text-[var(--buttercream)]">
                     {activePhoto.caption}
                   </p>
@@ -353,7 +353,7 @@ export function FindHeaven() {
 
                 <a
                   href={siteConfig.contact.phoneHref}
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--line-dark)] bg-[#150D18] px-4 py-2.5 font-data text-lg leading-none text-[var(--buttercream)] hover:border-[var(--halo)] hover:text-[var(--halo)] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--line-dark)] bg-night px-4 py-2.5 font-data text-lg leading-none text-[var(--buttercream)] hover:border-[var(--halo)] hover:text-[var(--halo)] transition-colors"
                 >
                   <Phone className="w-3.5 h-3.5 text-[var(--halo)]" />
                   CALL

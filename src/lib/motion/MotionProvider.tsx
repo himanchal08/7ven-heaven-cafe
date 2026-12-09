@@ -7,9 +7,11 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   type FloorState,
+  getSavedPalette,
   getSavedThemePreference,
   setCurrentFloor,
   setMidnightState,
+  setSitePalette,
   useFloorState,
 } from "./floorStore";
 import { useIstClock } from "./useIstClock";
@@ -132,6 +134,10 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
       lenisInstance = null;
     };
   }, [pathname]);
+
+  useEffect(() => {
+    setSitePalette(getSavedPalette(), false);
+  }, []);
 
   useEffect(() => {
     if (!clock.mounted) return;

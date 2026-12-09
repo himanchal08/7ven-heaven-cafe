@@ -93,16 +93,16 @@ export function LiftDoors() {
     >
       <div
         ref={leftDoorRef}
-        className="absolute inset-y-0 left-0 w-1/2 bg-[var(--buttercream)] border-r border-[#150D18]/20 flex items-center justify-end will-change-transform"
+        className="absolute inset-y-0 left-0 w-1/2 bg-[var(--buttercream)] border-r border-night/20 flex items-center justify-end will-change-transform"
       >
-        <div className="h-28 w-[3px] rounded-l-full bg-[#150D18]/25 mr-3" />
+        <div className="h-28 w-[3px] rounded-l-full bg-night/25 mr-3" />
       </div>
 
       <div
         ref={rightDoorRef}
-        className="absolute inset-y-0 right-0 w-1/2 bg-[var(--buttercream)] border-l border-[#150D18]/20 flex items-center justify-start will-change-transform"
+        className="absolute inset-y-0 right-0 w-1/2 bg-[var(--buttercream)] border-l border-night/20 flex items-center justify-start will-change-transform"
       >
-        <div className="h-28 w-[3px] rounded-r-full bg-[#150D18]/25 ml-3" />
+        <div className="h-28 w-[3px] rounded-r-full bg-night/25 ml-3" />
       </div>
 
       <AnimatePresence>
@@ -112,7 +112,7 @@ export function LiftDoors() {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.92 }}
             transition={{ duration: 0.22 }}
-            className="relative z-10 flex flex-col items-center gap-3.5 px-8 py-7 rounded-xl border border-[var(--halo)]/40 bg-[#150D18] shadow-[0_24px_70px_rgba(21,13,24,0.45)]"
+            className="relative z-10 flex flex-col items-center gap-3.5 px-8 py-7 rounded-xl border border-[var(--halo)]/40 bg-night shadow-[0_24px_70px_rgba(21,13,24,0.45)]"
           >
             <span className="font-data text-base leading-none tracking-[0.1em] text-[var(--buttercream)]/70">
               GOING DOWN · CIVIL LINES

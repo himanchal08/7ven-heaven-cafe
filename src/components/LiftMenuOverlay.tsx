@@ -4,9 +4,14 @@ import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Volume2, VolumeX, X } from "lucide-react";
+import { Moon, Sun, TreePine, Volume2, VolumeX, X } from "lucide-react";
 import { setScrollLock } from "@/lib/motion/MotionProvider";
-import { showToast } from "@/lib/motion/floorStore";
+import {
+  setSitePalette,
+  showToast,
+  useSitePalette,
+} from "@/lib/motion/floorStore";
+import type { SitePaletteId } from "@/config/themes";
 import {
   playLiftDing,
   playPop,
@@ -38,6 +43,7 @@ export function LiftMenuOverlay({
 }: LiftMenuOverlayProps) {
   const pathname = usePathname();
   const soundOn = useSoundEnabled();
+  const paletteId = useSitePalette();
   const dialogRef = useRef<HTMLDivElement>(null);
   const prevOpenRef = useRef(false);
 
@@ -121,7 +127,7 @@ export function LiftMenuOverlay({
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose();
           }}
-          className="fixed inset-0 z-[90] flex flex-col items-center justify-center bg-[#150D18]/92 px-4 py-20 backdrop-blur-xl overflow-y-auto"
+          className="fixed inset-0 z-[90] flex flex-col items-center justify-center bg-night/92 px-4 py-20 backdrop-blur-xl overflow-y-auto"
         >
           <button
             type="button"
@@ -130,7 +136,7 @@ export function LiftMenuOverlay({
               onClose();
             }}
             aria-label="Close lift floor directory"
-            className="fixed top-4 right-4 sm:top-5 sm:right-8 inline-flex items-center gap-2 rounded-md border border-[var(--line-dark)] bg-[#150D18]/90 px-3.5 py-1.5 font-data text-lg leading-none tracking-[0.08em] text-[var(--buttercream)]/85 hover:border-[var(--halo)] hover:text-[var(--halo)] transition-colors cursor-pointer"
+            className="fixed top-4 right-4 sm:top-5 sm:right-8 inline-flex items-center gap-2 rounded-md border border-[var(--line-dark)] bg-night/90 px-3.5 py-1.5 font-data text-lg leading-none tracking-[0.08em] text-[var(--buttercream)]/85 hover:border-[var(--halo)] hover:text-[var(--halo)] transition-colors cursor-pointer"
           >
             <span>ESC</span>
             <X className="w-3.5 h-3.5" />
@@ -141,7 +147,7 @@ export function LiftMenuOverlay({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 8 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-[640px] border border-[var(--line-dark)] bg-[#150D18]/80 p-2.5 sm:p-3.5 shadow-[0_32px_90px_rgba(0,0,0,0.65)]"
+            className="relative w-full max-w-[640px] border border-[var(--line-dark)] bg-night/80 p-2.5 sm:p-3.5 shadow-[0_32px_90px_rgba(0,0,0,0.65)]"
           >
             <span aria-hidden="true" className="pointer-events-none absolute -top-[1px] -left-[1px] h-3.5 w-3.5 border-r border-b border-[var(--line-dark)]" />
             <span aria-hidden="true" className="pointer-events-none absolute -top-[1px] -right-[1px] h-3.5 w-3.5 border-l border-b border-[var(--line-dark)]" />
@@ -246,13 +252,49 @@ export function LiftMenuOverlay({
           </motion.div>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3 md:hidden">
+            <div
+              role="group"
+              aria-label="Theme mode"
+              className="inline-flex items-center rounded-full border border-[var(--line-dark)] bg-night/90 p-1"
+            >
+              {(
+                [
+                  { id: "light", label: "LIGHT", toast: "Light Mode · Espresso & Pistachio", Icon: Sun },
+                  { id: "dark", label: "DARK", toast: "Dark Mode · Whipped Butter & Blueberry", Icon: Moon },
+                  { id: "christmas", label: "XMAS", toast: "Christmas Mode · Earl Grey & Fig", Icon: TreePine },
+                ] as const
+              ).map(({ id, label, toast, Icon }) => {
+                const active = paletteId === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => {
+                      playPop();
+                      setSitePalette(id as SitePaletteId, true);
+                      showToast(toast);
+                    }}
+                    aria-pressed={active}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-data text-base leading-none tracking-[0.06em] transition-colors cursor-pointer ${
+                      active
+                        ? "bg-[var(--halo)] text-night"
+                        : "text-[var(--buttercream)]/75 hover:text-[var(--buttercream)]"
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    <span>{label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
             <button
               type="button"
               onClick={() => {
                 const next = toggleSound();
                 showToast(next ? "Sound ON · Lift chimes active" : "Sound muted");
               }}
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--line-dark)] bg-[#150D18]/90 px-4 py-2 font-data text-lg leading-none tracking-[0.08em] text-[var(--buttercream)] hover:border-[var(--halo)] cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--line-dark)] bg-night/90 px-4 py-2 font-data text-lg leading-none tracking-[0.08em] text-[var(--buttercream)] hover:border-[var(--halo)] cursor-pointer"
             >
               {soundOn ? (
                 <>

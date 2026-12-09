@@ -34,7 +34,7 @@ const itemVariants: Variants = {
 };
 
 const secondaryPillClass =
-  "flex min-h-[54px] w-full items-center justify-center rounded-full border border-[#F6EAD7]/45 bg-[#150D18] px-6 text-center font-body text-[0.98rem] font-bold tracking-[0.01em] text-[#F6EAD7] transition-[border-color,transform,color,background-color] duration-200 hover:border-[#FFC23D] hover:text-[#FFC23D] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC23D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#150D18]";
+  "flex min-h-[54px] w-full items-center justify-center rounded-full border border-buttercream/45 bg-night px-6 text-center font-body text-[0.98rem] font-bold tracking-[0.01em] text-buttercream transition-[border-color,transform,color,background-color] duration-200 hover:border-halo hover:text-halo active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-halo focus-visible:ring-offset-2 focus-visible:ring-offset-night";
 
 export function BioLinksHub() {
   const prefersReducedMotion = useReducedMotion();
@@ -65,7 +65,7 @@ export function BioLinksHub() {
 
         <motion.h1
           variants={itemVariants}
-          className="font-display text-[2.75rem] font-bold leading-[0.9] tracking-[-0.01em] text-[#F6EAD7] [text-shadow:0_2px_0_rgba(255,255,255,0.25),0_6px_0_#261420,0_12px_24px_rgba(0,0,0,0.42)]"
+          className="font-display text-[2.75rem] font-bold leading-[0.9] tracking-[-0.01em] text-buttercream [text-shadow:0_2px_0_rgba(255,255,255,0.25),0_6px_0_#261420,0_12px_24px_rgba(0,0,0,0.42)]"
         >
           <span className="block">7VEN</span>
           <span className="block">HEAVEN</span>
@@ -79,7 +79,7 @@ export function BioLinksHub() {
           variants={itemVariants}
           className="mt-3 flex flex-col items-center"
         >
-          <p className="font-scribble text-[1.35rem] leading-tight text-[#FFC23D] -rotate-1">
+          <p className="font-scribble text-[1.35rem] leading-tight text-halo -rotate-1">
             Heaven is one floor down ↓
           </p>
           <svg
@@ -88,7 +88,7 @@ export function BioLinksHub() {
             viewBox="0 0 28 34"
             fill="none"
             aria-hidden="true"
-            className="mt-1 text-[#FFC23D]"
+            className="mt-1 text-halo"
           >
             <path
               d="M15 2C18 6 19 11 14 14C9.5 16.5 7 11.5 11.5 10C16 8.5 18 17 14 29"
@@ -114,7 +114,7 @@ export function BioLinksHub() {
             href={WHATSAPP_ORDER_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-cherry-icing flex min-h-[54px] w-full items-center justify-center gap-2 px-6 text-center font-display text-[1rem] font-semibold text-[#F6EAD7]"
+            className="btn-cherry-icing flex min-h-[54px] w-full items-center justify-center gap-2 px-6 text-center font-display text-[1rem] font-semibold text-buttercream"
           >
             <span>Order a Custom Cake on WhatsApp</span>
             <span className="btn-arrow" aria-hidden="true">
@@ -166,7 +166,7 @@ export function BioLinksHub() {
         <BioLinksCopyPhone />
         <Link
           href="/"
-          className="link-footer font-data text-[1.25rem] leading-none text-[#F6EAD7]/90 hover:text-[#FFC23D]"
+          className="link-footer font-data text-[1.25rem] leading-none text-buttercream/90 hover:text-halo"
         >
           7venheavencafe.in →
         </Link>

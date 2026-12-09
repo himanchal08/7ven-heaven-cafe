@@ -71,16 +71,16 @@ export function CateringInquiryForm() {
   };
 
   const inputUnderline =
-    "w-full border-b border-[#150D18]/30 bg-transparent px-0 py-3 text-sm sm:text-base font-medium text-[#150D18] placeholder:text-[#150D18]/40 focus:border-[var(--cherry)] focus:outline-none transition-colors";
+    "w-full border-b border-night/30 bg-transparent px-0 py-3 text-sm sm:text-base font-medium text-night placeholder:text-night/40 focus:border-[var(--cherry)] focus:outline-none transition-colors";
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="border-t border-[#150D18]/18 pt-8 sm:pt-10 space-y-8 text-[#150D18]"
+      className="border-t border-night/18 pt-8 sm:pt-10 space-y-8 text-night"
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
         <label className="block">
-          <span className="block font-data text-lg leading-none tracking-[0.06em] text-[#150D18]/70 uppercase">
+          <span className="block font-data text-lg leading-none tracking-[0.06em] text-night/70 uppercase">
             01 · Your Name (required)
           </span>
           <input
@@ -94,7 +94,7 @@ export function CateringInquiryForm() {
         </label>
 
         <label className="block">
-          <span className="block font-data text-lg leading-none tracking-[0.06em] text-[#150D18]/70 uppercase">
+          <span className="block font-data text-lg leading-none tracking-[0.06em] text-night/70 uppercase">
             02 · WhatsApp Number +91 (required)
           </span>
           <input
@@ -110,7 +110,7 @@ export function CateringInquiryForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
         <label className="block">
-          <span className="block font-data text-lg leading-none tracking-[0.06em] text-[#150D18]/70 uppercase">
+          <span className="block font-data text-lg leading-none tracking-[0.06em] text-night/70 uppercase">
             03 · Occasion
           </span>
           <select
@@ -119,7 +119,7 @@ export function CateringInquiryForm() {
             className={`${inputUnderline} cursor-pointer`}
           >
             {OCCASIONS.map((opt) => (
-              <option key={opt} value={opt} className="bg-[#F6EAD7] text-[#150D18]">
+              <option key={opt} value={opt} className="bg-buttercream text-night">
                 {opt}
               </option>
             ))}
@@ -127,7 +127,7 @@ export function CateringInquiryForm() {
         </label>
 
         <label className="block">
-          <span className="block font-data text-lg leading-none tracking-[0.06em] text-[#150D18]/70 uppercase">
+          <span className="block font-data text-lg leading-none tracking-[0.06em] text-night/70 uppercase">
             04 · Event Date (required)
           </span>
           <input
@@ -142,7 +142,7 @@ export function CateringInquiryForm() {
       </div>
 
       <div className="space-y-3">
-        <span className="block text-center sm:text-left font-data text-lg leading-none tracking-[0.06em] text-[#150D18]/70 uppercase">
+        <span className="block text-center sm:text-left font-data text-lg leading-none tracking-[0.06em] text-night/70 uppercase">
           05 · Estimated Guest Count
         </span>
         <div className="flex flex-wrap justify-center sm:justify-start gap-2.5">
@@ -158,8 +158,8 @@ export function CateringInquiryForm() {
                 }}
                 className={`rounded-full border px-5 py-2 font-data text-xl leading-none tracking-[0.06em] transition-all cursor-pointer ${
                   active
-                    ? "border-[#150D18] bg-[#150D18] text-[var(--halo)]"
-                    : "border-[#150D18]/25 bg-transparent text-[#150D18] hover:border-[#150D18]"
+                    ? "border-night bg-night text-[var(--halo)]"
+                    : "border-night/25 bg-transparent text-night hover:border-night"
                 }`}
               >
                 {count}
@@ -171,7 +171,7 @@ export function CateringInquiryForm() {
 
       <div className="grid grid-cols-1 gap-8">
         <label className="block">
-          <span className="block font-data text-lg leading-none tracking-[0.06em] text-[#150D18]/70 uppercase">
+          <span className="block font-data text-lg leading-none tracking-[0.06em] text-night/70 uppercase">
             06 · Jhansi Venue Area
           </span>
           <input
@@ -184,7 +184,7 @@ export function CateringInquiryForm() {
         </label>
 
         <label className="block">
-          <span className="block font-data text-lg leading-none tracking-[0.06em] text-[#150D18]/70 uppercase">
+          <span className="block font-data text-lg leading-none tracking-[0.06em] text-night/70 uppercase">
             07 · Notes &amp; Table Requirements
           </span>
           <textarea
@@ -225,7 +225,7 @@ export function CateringInquiryForm() {
           Prefer talking it through? Call{" "}
           <a
             href={siteConfig.contact.phoneHref}
-            className="link-icing text-[#150D18]"
+            className="link-icing text-night"
           >
             {siteConfig.contact.phoneInternational}
           </a>{" "}

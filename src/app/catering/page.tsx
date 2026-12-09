@@ -52,7 +52,7 @@ export default function CateringPage() {
         <section
           id="catering-form"
           aria-label="Catering inquiry form"
-          className="surface-light bg-[var(--buttercream)] text-[#150D18] py-20 md:py-28 scroll-mt-16"
+          className="surface-light bg-[var(--buttercream)] text-night py-20 md:py-28 scroll-mt-16"
         >
           <div className="mx-auto max-w-4xl px-5 sm:px-8 space-y-8">
             <div className="text-center md:text-left space-y-3">
@@ -60,7 +60,7 @@ export default function CateringPage() {
                 EVENT DESK · CIVIL LINES, JHANSI
               </span>
               <h2
-                className="font-display text-[#150D18] leading-[1.08]"
+                className="font-display text-night leading-[1.08]"
                 style={{ fontSize: "clamp(2rem, 4.2vw, 3.6rem)" }}
               >
                 TELL US ABOUT YOUR <span className="accent-word">event.</span>

@@ -5,7 +5,8 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { assets } from "@/config/assets";
-import { setCurrentFloor } from "@/lib/motion/floorStore";
+import { setCurrentFloor, useSitePalette } from "@/lib/motion/floorStore";
+import { getPaletteSpec } from "@/config/themes";
 import { playPop } from "@/lib/motion/sound";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -86,6 +87,8 @@ export function Staircase() {
   const handrailRef = useRef<SVGPathElement>(null);
   const doorwayRef = useRef<SVGPathElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
+  const paletteId = useSitePalette();
+  const isDarkSurface = getPaletteSpec(paletteId).isLightHero;
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -261,14 +264,30 @@ export function Staircase() {
       data-floor="07"
       data-floor-label="THE STAIRS"
       aria-label="Seven steps down to 7ven Heaven"
-      className="surface-light relative min-h-[100svh] w-full bg-[var(--buttercream)] text-[#150D18] flex items-center pt-[74px] pb-6 lg:py-12 overflow-hidden"
+      className={`relative min-h-[100svh] w-full flex items-center pt-[74px] pb-6 lg:py-12 overflow-hidden transition-colors duration-400 ${
+        isDarkSurface
+          ? "bg-[var(--night)] text-[var(--buttercream)]"
+          : "surface-light bg-[var(--buttercream)] text-night"
+      }`}
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-12">
-        <div className="flex flex-col sm:flex-row items-center sm:justify-between gap-1.5 sm:gap-4 border-b border-[#150D18]/15 pb-3 lg:pb-4 mb-4 lg:mb-10 text-center sm:text-left">
-          <span className="font-data text-lg sm:text-xl leading-none tracking-[0.08em] text-[#150D18]/75">
+        <div
+          className={`flex flex-col sm:flex-row items-center sm:justify-between gap-1.5 sm:gap-4 border-b pb-3 lg:pb-4 mb-4 lg:mb-10 text-center sm:text-left ${
+            isDarkSurface ? "border-[var(--line-dark)]" : "border-night/15"
+          }`}
+        >
+          <span
+            className={`font-data text-lg sm:text-xl leading-none tracking-[0.08em] ${
+              isDarkSurface ? "text-[var(--buttercream)]/75" : "text-night/75"
+            }`}
+          >
             THE DESCENT · SEVEN STEPS TO B1
           </span>
-          <div className="inline-flex items-center gap-1.5 font-data text-lg sm:text-xl leading-none tracking-[0.08em] text-[var(--cherry)]">
+          <div
+            className={`inline-flex items-center gap-1.5 font-data text-lg sm:text-xl leading-none tracking-[0.08em] ${
+              isDarkSurface ? "text-[var(--halo)]" : "text-[var(--accent-light)]"
+            }`}
+          >
             <span>STEP</span>
             <span className="relative inline-flex h-5 w-[2ch] overflow-hidden justify-center items-center">
               <AnimatePresence mode="wait" initial={false}>
@@ -295,11 +314,13 @@ export function Staircase() {
               fill="none"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="w-full max-h-[190px] sm:max-h-[240px] lg:max-h-none h-auto text-[#150D18]"
+              className={`w-full max-h-[190px] sm:max-h-[240px] lg:max-h-none h-auto ${
+                isDarkSurface ? "text-[var(--buttercream)]" : "text-night"
+              }`}
               role="img"
               aria-label="Architectural 7-step staircase going down to B1"
             >
-              <g stroke="currentColor" strokeOpacity="0.16" strokeWidth="2">
+              <g stroke="currentColor" strokeOpacity="0.18" strokeWidth="2">
                 <path d="M 32 77 L 148 77" />
                 {STEP_PATHS.map((d, i) => (
                   <path key={`ghost-${i}`} d={d} />
@@ -322,7 +343,7 @@ export function Staircase() {
                     pathRefs.current[i] = el;
                   }}
                   d={d}
-                  stroke="#150D18"
+                  stroke="currentColor"
                   strokeWidth="2.8"
                 />
               ))}
@@ -331,7 +352,7 @@ export function Staircase() {
                 id="handrail"
                 ref={handrailRef}
                 d="M 164 42 L 644 326"
-                stroke="#150D18"
+                stroke="currentColor"
                 strokeWidth="2"
                 strokeOpacity="0.7"
               />
@@ -339,7 +360,7 @@ export function Staircase() {
               <path
                 ref={doorwayRef}
                 d="M 692 426 L 692 318 L 762 318 L 762 426"
-                stroke="#E1213A"
+                stroke={isDarkSurface ? "var(--halo)" : "var(--cherry)"}
                 strokeWidth="2.8"
               />
 
@@ -347,7 +368,7 @@ export function Staircase() {
                 x="727"
                 y="376"
                 textAnchor="middle"
-                fill="#E1213A"
+                fill={isDarkSurface ? "var(--halo)" : "var(--cherry)"}
                 stroke="none"
                 fontSize="14"
                 fontWeight="600"
@@ -375,8 +396,8 @@ export function Staircase() {
                         cx={s.dot.cx}
                         cy={s.dot.cy}
                         r="13"
-                        fill="#E1213A"
-                        fillOpacity="0.16"
+                        fill={isDarkSurface ? "var(--halo)" : "var(--cherry)"}
+                        fillOpacity="0.18"
                       />
                     )}
                     <circle
@@ -385,12 +406,16 @@ export function Staircase() {
                       r={isActive ? "6.5" : "4"}
                       fill={
                         isActive
-                          ? "#E1213A"
+                          ? isDarkSurface
+                            ? "var(--halo)"
+                            : "var(--cherry)"
                           : isPassed
-                            ? "#150D18"
-                            : "#F6EAD7"
+                            ? "currentColor"
+                            : isDarkSurface
+                              ? "var(--night)"
+                              : "var(--buttercream)"
                       }
-                      stroke="#150D18"
+                      stroke="currentColor"
                       strokeWidth="1.8"
                     />
                   </g>
@@ -398,7 +423,7 @@ export function Staircase() {
               })}
             </svg>
 
-            <div className="mt-2 lg:mt-0 lg:absolute lg:bottom-2 lg:left-2 mx-auto lg:mx-0 w-full max-w-[210px] sm:max-w-[260px] lg:w-60 xl:w-64 overflow-hidden rounded-xl border border-[#150D18]/18 bg-[#150D18] shadow-[0_18px_38px_-14px_rgba(21,13,24,0.35)]">
+            <div className="mt-2 lg:mt-0 lg:absolute lg:bottom-2 lg:left-2 mx-auto lg:mx-0 w-full max-w-[210px] sm:max-w-[260px] lg:w-60 xl:w-64 overflow-hidden rounded-xl border border-night/18 bg-night shadow-[0_18px_38px_-14px_rgba(21,13,24,0.35)]">
               <div className="relative aspect-[16/9] lg:aspect-[16/10]">
                 <img
                   src={assets.photos.entranceStairs.src}
@@ -406,7 +431,7 @@ export function Staircase() {
                   loading="lazy"
                   className="h-full w-full object-cover"
                 />
-                <span className="absolute bottom-2 left-2 rounded bg-[#150D18]/88 px-2.5 py-0.5 font-data text-base leading-none tracking-[0.06em] text-[var(--halo)]">
+                <span className="absolute bottom-2 left-2 rounded bg-night/88 px-2.5 py-0.5 font-data text-base leading-none tracking-[0.06em] text-[var(--halo)]">
                   B1 · SHIVPURI RD
                 </span>
               </div>
@@ -416,7 +441,11 @@ export function Staircase() {
           <div className="lg:col-span-5 flex flex-col justify-between gap-4 lg:gap-8 text-center lg:text-left items-center lg:items-start">
             <div className="w-full space-y-2.5 lg:space-y-4">
               <div className="inline-flex items-center gap-3">
-                <span className="relative inline-flex h-7 overflow-hidden items-center font-data text-2xl leading-none tracking-[0.08em] text-[var(--cherry)]">
+                <span
+                  className={`relative inline-flex h-7 overflow-hidden items-center font-data text-2xl leading-none tracking-[0.08em] ${
+                    isDarkSurface ? "text-[var(--halo)]" : "text-[var(--accent-light)]"
+                  }`}
+                >
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.span
                       key={current.floor}
@@ -430,8 +459,17 @@ export function Staircase() {
                     </motion.span>
                   </AnimatePresence>
                 </span>
-                <span aria-hidden="true" className="h-px w-6 bg-[#150D18]/25" />
-                <span className="font-data text-lg leading-none uppercase tracking-[0.08em] text-[#150D18]/65">
+                <span
+                  aria-hidden="true"
+                  className={`h-px w-6 ${
+                    isDarkSurface ? "bg-[var(--buttercream)]/25" : "bg-night/25"
+                  }`}
+                />
+                <span
+                  className={`font-data text-lg leading-none uppercase tracking-[0.08em] ${
+                    isDarkSurface ? "text-[var(--buttercream)]/70" : "text-night/65"
+                  }`}
+                >
                   {current.note}
                 </span>
               </div>
@@ -446,26 +484,44 @@ export function Staircase() {
                   className="space-y-3.5"
                 >
                   <h2
-                    className="font-display text-[#150D18] leading-[1.08]"
+                    className={`font-display leading-[1.08] ${
+                      isDarkSurface ? "text-[var(--buttercream)]" : "text-night"
+                    }`}
                     style={{ fontSize: "clamp(1.85rem, 3.9vw, 3.4rem)" }}
                   >
                     {current.stat}
                   </h2>
 
-                  <h3 className="font-display text-lg sm:text-2xl font-medium leading-[1.24] text-[var(--cherry)]">
+                  <h3
+                    className={`font-display text-lg sm:text-2xl font-medium leading-[1.24] ${
+                      isDarkSurface ? "text-[var(--halo)]" : "text-[var(--accent-light)]"
+                    }`}
+                  >
                     {current.title}
                   </h3>
 
-                  <p className="text-sm sm:text-base text-prose-light leading-[1.72] max-w-md mx-auto lg:mx-0">
+                  <p
+                    className={`text-sm sm:text-base leading-[1.72] max-w-md mx-auto lg:mx-0 ${
+                      isDarkSurface ? "text-prose-dark" : "text-prose-light"
+                    }`}
+                  >
                     {current.body}
                   </p>
                 </motion.div>
               </AnimatePresence>
             </div>
 
-            <div className="w-full pt-3 lg:pt-5 border-t border-[#150D18]/15">
+            <div
+              className={`w-full pt-3 lg:pt-5 border-t ${
+                isDarkSurface ? "border-[var(--line-dark)]" : "border-night/15"
+              }`}
+            >
               <div className="flex items-center justify-center lg:justify-between mb-2 lg:mb-3">
-                <p className="font-data text-base leading-none tracking-[0.08em] text-[#150D18]/55">
+                <p
+                  className={`font-data text-base leading-none tracking-[0.08em] ${
+                    isDarkSurface ? "text-[var(--buttercream)]/60" : "text-night/55"
+                  }`}
+                >
                   SELECT STEP OR SCROLL ↓
                 </p>
               </div>
@@ -483,8 +539,12 @@ export function Staircase() {
                       }}
                       className={`h-9 min-w-[44px] border-b-2 px-2 font-data text-xl leading-none tracking-[0.06em] transition-all cursor-pointer ${
                         active
-                          ? "border-[var(--cherry)] text-[#150D18]"
-                          : "border-transparent text-[#150D18]/45 hover:border-[#150D18]/30 hover:text-[#150D18]"
+                          ? isDarkSurface
+                            ? "border-[var(--halo)] text-[var(--buttercream)]"
+                            : "border-[var(--accent-light)] text-night"
+                          : isDarkSurface
+                            ? "border-transparent text-[var(--buttercream)]/45 hover:border-[var(--buttercream)]/30 hover:text-[var(--buttercream)]"
+                            : "border-transparent text-night/45 hover:border-night/30 hover:text-night"
                       }`}
                     >
                       {step.floor}

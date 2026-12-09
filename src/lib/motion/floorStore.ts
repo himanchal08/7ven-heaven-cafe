@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { SITE_PALETTES, type SitePaletteId } from "@/config/themes";
 
 export interface FloorState {
   code: string;
@@ -142,4 +143,49 @@ export function useMidnightMode(): {
     () => false
   );
   return { isMidnight: active, preference: themePreference };
+}
+
+const DEFAULT_PALETTE: SitePaletteId = "light";
+let currentPaletteId: SitePaletteId = DEFAULT_PALETTE;
+const paletteListeners = new Set<() => void>();
+
+export function setSitePalette(id: SitePaletteId, persist = true) {
+  if (currentPaletteId !== id) {
+    currentPaletteId = id;
+  }
+  if (typeof document !== "undefined") {
+    document.documentElement.setAttribute("data-palette", id);
+  }
+  if (persist && typeof window !== "undefined") {
+    try {
+      window.localStorage.setItem("7h_palette_id", id);
+    } catch {
+    }
+  }
+  paletteListeners.forEach((l) => l());
+}
+
+export function getSavedPalette(): SitePaletteId {
+  if (typeof window === "undefined") return DEFAULT_PALETTE;
+  try {
+    const saved = window.localStorage.getItem("7h_palette_id") as SitePaletteId | null;
+    if (saved && SITE_PALETTES.some((p) => p.id === saved)) {
+      return saved;
+    }
+  } catch {
+  }
+  return DEFAULT_PALETTE;
+}
+
+const subscribePalette = (cb: () => void) => {
+  paletteListeners.add(cb);
+  return () => paletteListeners.delete(cb);
+};
+
+export function useSitePalette(): SitePaletteId {
+  return useSyncExternalStore(
+    subscribePalette,
+    () => currentPaletteId,
+    () => DEFAULT_PALETTE
+  );
 }

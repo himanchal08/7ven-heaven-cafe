@@ -44,9 +44,9 @@ export function BioLinksCopyPhone() {
     >
       <span>{copied ? "Copied! 😉" : siteConfig.contact.phoneInternational}</span>
       {copied ? (
-        <Check className="w-4 h-4 text-[#FFC23D]" aria-hidden="true" />
+        <Check className="w-4 h-4 text-halo" aria-hidden="true" />
       ) : (
-        <Copy className="link-copy-icon w-4 h-4 text-[#FFC23D]" aria-hidden="true" />
+        <Copy className="link-copy-icon w-4 h-4 text-halo" aria-hidden="true" />
       )}
     </button>
   );

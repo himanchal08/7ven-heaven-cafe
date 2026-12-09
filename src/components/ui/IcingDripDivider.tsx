@@ -1,10 +1,15 @@
+"use client";
+
 import React, { useId, useMemo } from "react";
+import { useSitePalette } from "@/lib/motion/floorStore";
+import { getPaletteSpec } from "@/config/themes";
 
 interface IcingDripDividerProps {
   topColor: string;
   bottomColor: string;
   rimColor?: string;
   seed?: string | number;
+  roleMode?: "hero-to-stairs" | "stairs-to-wonders";
 }
 
 function hashSeed(str: string): number {
@@ -198,11 +203,25 @@ export function IcingDripDivider({
   topColor,
   bottomColor,
   seed,
+  roleMode,
 }: IcingDripDividerProps) {
   const reactId = useId();
   const uid = reactId.replace(/:/g, "");
+  const paletteId = useSitePalette();
+  const isLightHero = getPaletteSpec(paletteId).isLightHero;
+
+  let resolvedTop = topColor;
+  let resolvedBottom = bottomColor;
+  if (roleMode === "hero-to-stairs") {
+    resolvedTop = isLightHero ? "var(--buttercream)" : "var(--night)";
+    resolvedBottom = isLightHero ? "var(--night)" : "var(--buttercream)";
+  } else if (roleMode === "stairs-to-wonders") {
+    resolvedTop = isLightHero ? "var(--night)" : "var(--buttercream)";
+    resolvedBottom = getPaletteSpec(paletteId).wondersBg[0] ?? "var(--night)";
+  }
+
   const seedBase =
-    seed !== undefined ? String(seed) : `${topColor}-${bottomColor}-${uid}`;
+    seed !== undefined ? String(seed) : `${resolvedTop}-${resolvedBottom}-${uid}`;
 
   const { mobileFill, desktopFill } = useMemo(
     () => ({
@@ -215,7 +234,7 @@ export function IcingDripDivider({
   return (
     <div
       aria-hidden="true"
-      style={{ backgroundColor: bottomColor }}
+      style={{ backgroundColor: resolvedBottom }}
       className="relative z-20 w-full leading-none overflow-hidden -mt-px select-none"
     >
       <svg
@@ -223,7 +242,7 @@ export function IcingDripDivider({
         preserveAspectRatio="none"
         className="block sm:hidden w-full h-[58px]"
       >
-        <path d={mobileFill} fill={topColor} />
+        <path d={mobileFill} fill={resolvedTop} />
       </svg>
 
       <svg
@@ -231,7 +250,7 @@ export function IcingDripDivider({
         preserveAspectRatio="none"
         className="hidden sm:block w-full h-[72px] md:h-[90px] lg:h-[104px]"
       >
-        <path d={desktopFill} fill={topColor} />
+        <path d={desktopFill} fill={resolvedTop} />
       </svg>
     </div>
   );

@@ -30,7 +30,7 @@ export default function GlobalError({
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-[#150D18] text-[var(--buttercream)]">
+    <div className="min-h-screen flex flex-col justify-between bg-night text-[var(--buttercream)]">
       <header className="w-full border-b border-[var(--line-dark)] px-5 sm:px-8 lg:px-12 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 font-data text-base sm:text-lg leading-none tracking-[0.08em] text-[var(--buttercream)]/75 text-center sm:text-left">
         <span>7VEN HEAVEN CAFE · CIVIL LINES, JHANSI</span>
         <span className="text-[var(--buttercream)]/65">

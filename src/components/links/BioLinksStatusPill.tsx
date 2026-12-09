@@ -15,14 +15,14 @@ export function BioLinksStatusPill() {
         : "OPENS AT 10 AM · CIVIL LINES";
 
   return (
-    <div className="inline-flex items-center justify-center gap-2 rounded-full border border-[#FFC23D]/40 bg-[#0B060D] px-4 py-1.5 font-data text-lg leading-none tracking-[0.08em] text-[#FFC23D] shadow-[0_0_24px_rgba(255,194,61,0.18)]">
+    <div className="inline-flex items-center justify-center gap-2 rounded-full border border-halo/40 bg-night-deep px-4 py-1.5 font-data text-lg leading-none tracking-[0.08em] text-halo shadow-[0_0_24px_rgba(255,194,61,0.18)]">
       {!clock.isLastCall && (
         <span
           aria-hidden="true"
           className={
             !clock.mounted || clock.isOpen
               ? "status-dot-live"
-              : "inline-block h-2 w-2 rounded-full bg-[#FFC23D]"
+              : "inline-block h-2 w-2 rounded-full bg-halo"
           }
         />
       )}

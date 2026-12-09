@@ -31,7 +31,7 @@ export const LiftDisplay = forwardRef<HTMLButtonElement, LiftDisplayProps>(
         aria-controls={controlsId}
         aria-label={`Current floor ${floor.code} ${floor.label}. Open lift floor directory`}
         title={`Floor ${floor.code} (${floor.label}) - Open lift directory`}
-        className={`group relative inline-flex h-10 min-w-[48px] items-center justify-center rounded-md border border-[var(--halo)]/35 bg-[#0B060D] px-2.5 shadow-[inset_0_2px_8px_rgba(0,0,0,0.85),0_0_20px_rgba(255,194,61,0.18)] transition-all duration-200 hover:border-[var(--halo)]/80 hover:shadow-[inset_0_2px_8px_rgba(0,0,0,0.85),0_0_26px_rgba(255,194,61,0.34)] active:scale-95 cursor-pointer ${className}`}
+        className={`group relative inline-flex h-10 min-w-[48px] items-center justify-center rounded-md border border-[var(--halo)]/35 bg-night-deep px-2.5 shadow-[inset_0_2px_8px_rgba(0,0,0,0.85),0_0_20px_rgba(255,194,61,0.18)] transition-all duration-200 hover:border-[var(--halo)]/80 hover:shadow-[inset_0_2px_8px_rgba(0,0,0,0.85),0_0_26px_rgba(255,194,61,0.34)] active:scale-95 cursor-pointer ${className}`}
       >
         <span
           aria-hidden="true"

@@ -131,9 +131,9 @@ export function CakesLookbook() {
 
       <section
         aria-label="Filterable Custom Cake Gallery"
-        className="surface-light relative bg-[var(--buttercream)] text-[#150D18]"
+        className="surface-light relative bg-[var(--buttercream)] text-night"
       >
-        <div className="sticky top-[64px] md:top-[72px] z-30 backdrop-blur-md bg-[#F6EAD7]/92 border-b border-[var(--line-light)]">
+        <div className="sticky top-[64px] md:top-[72px] z-30 backdrop-blur-md bg-buttercream/92 border-b border-[var(--line-light)]">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-3 flex items-center justify-start sm:justify-center">
             <div
               role="tablist"
@@ -154,8 +154,8 @@ export function CakesLookbook() {
                       }}
                       className={`relative shrink-0 px-2 py-2 font-data text-lg sm:text-xl leading-none tracking-[0.06em] transition-colors cursor-pointer ${
                         isActive
-                          ? "text-[#150D18]"
-                          : "text-[#150D18]/58 hover:text-[#150D18]"
+                          ? "text-night"
+                          : "text-night/58 hover:text-night"
                       }`}
                     >
                       {LOOKBOOK_TAB_LABELS[category]}
@@ -174,7 +174,7 @@ export function CakesLookbook() {
                     {idx < LOOKBOOK_CATEGORIES.length - 1 && (
                       <span
                         aria-hidden="true"
-                        className="text-[#150D18]/30 select-none text-xs"
+                        className="text-night/30 select-none text-xs"
                       >
                         ·
                       </span>
@@ -218,14 +218,14 @@ export function CakesLookbook() {
                       className={`transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2 group-hover:scale-[1.04] ${
                         design.isCutout
                           ? "h-64 w-auto max-w-full object-contain [filter:drop-shadow(0_16px_26px_rgba(21,13,24,0.22))]"
-                          : "h-56 w-full max-w-[340px] object-cover border border-[#150D18]/18"
+                          : "h-56 w-full max-w-[340px] object-cover border border-night/18"
                       }`}
                     />
                   </div>
 
                   <div className="space-y-2">
                     <h2
-                      className="font-display font-semibold text-[#150D18] leading-[1.15]"
+                      className="font-display font-semibold text-night leading-[1.15]"
                       style={{ fontSize: "1.45rem" }}
                     >
                       {design.title}
@@ -257,7 +257,7 @@ export function CakesLookbook() {
                     <Link
                       href={`/?flavour=${design.flavourParam}#order-cake`}
                       onClick={() => playPop()}
-                      className="link-icing text-sm text-[#150D18]"
+                      className="link-icing text-sm text-night"
                     >
                       Customize in Studio →
                     </Link>
@@ -267,7 +267,7 @@ export function CakesLookbook() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => playPop()}
-                      className="inline-flex items-center justify-center gap-2 rounded-full border border-[#150D18]/25 bg-transparent px-5 py-2.5 font-display font-semibold text-xs sm:text-sm text-[#150D18] transition-all duration-200 group-hover:bg-[var(--cherry)] group-hover:border-[var(--cherry)] group-hover:text-[var(--buttercream)] group-hover:shadow-[0_4px_0_var(--cherry-deep)] group-focus-within:bg-[var(--cherry)] group-focus-within:border-[var(--cherry)] group-focus-within:text-[var(--buttercream)] group-focus-within:shadow-[0_4px_0_var(--cherry-deep)] hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-night/25 bg-transparent px-5 py-2.5 font-display font-semibold text-xs sm:text-sm text-night transition-all duration-200 group-hover:bg-[var(--cherry)] group-hover:border-[var(--cherry)] group-hover:text-[var(--buttercream)] group-hover:shadow-[0_4px_0_var(--cherry-deep)] group-focus-within:bg-[var(--cherry)] group-focus-within:border-[var(--cherry)] group-focus-within:text-[var(--buttercream)] group-focus-within:shadow-[0_4px_0_var(--cherry-deep)] hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95"
                     >
                       <span>Order this on WhatsApp</span>
                       <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.5} />
