@@ -203,7 +203,7 @@ export function Footer({ showGame = true }: FooterProps) {
                 <button
                   type="button"
                   onClick={handleCopyPhone}
-                  className="link-copy"
+                  className="link-copy text-[var(--buttercream)]"
                 >
                   <span>{siteConfig.contact.phoneInternational}</span>
                   <Copy className="link-copy-icon w-4 h-4 text-[var(--halo)]" />

@@ -39,10 +39,10 @@ export const metadata: Metadata = {
 
 export default function MenuPage() {
   return (
-    <div className="surface-light flex min-h-screen flex-col bg-[var(--buttercream)] text-night">
+    <div className="flex min-h-screen flex-col bg-[var(--buttercream)] text-night">
       <Navbar />
 
-      <main className="flex-1">
+      <main className="surface-light flex-1">
         <section
           data-floor="03"
           data-floor-label="THE COUNTER"

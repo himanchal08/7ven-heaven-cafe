@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronDown, Search, X } from "lucide-react";
 import {
@@ -11,6 +11,7 @@ import {
   type MenuItem,
 } from "@/config/siteConfig";
 import { assets } from "@/config/assets";
+import { getDishHoverTheme } from "@/lib/dishHoverTheme";
 import { playPop } from "@/lib/motion/sound";
 
 const TAB_LABELS: Record<"All" | MenuCategory, string> = {
@@ -110,6 +111,26 @@ export function MenuCatalog() {
     siteConfig.menu[0];
 
   const activePreview = getPreviewAsset(activeItem);
+  const previewTheme = getDishHoverTheme(
+    `${activeItem.id} ${activeItem.name} ${activeItem.category} ${activeItem.description}`
+  );
+  const stageTiltRef = useRef<HTMLDivElement>(null);
+
+  const handlePreviewMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (prefersReduced || !stageTiltRef.current) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    const rx = (-py * 16).toFixed(2);
+    const ry = (px * 18).toFixed(2);
+    stageTiltRef.current.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(18px) scale(1.06)`;
+  };
+
+  const handlePreviewMouseLeave = () => {
+    if (!stageTiltRef.current) return;
+    stageTiltRef.current.style.transform =
+      "perspective(900px) rotateX(0deg) rotateY(0deg) translateZ(0px) scale(1)";
+  };
 
   const buildOrderUrl = (item: MenuItem) =>
     siteConfig.contact.whatsappPrefill(
@@ -413,7 +434,7 @@ export function MenuCatalog() {
             >
               <div
                 data-cursor="taste →"
-                className="overflow-hidden border border-night/18 bg-[#FAF0DE] shadow-[0_24px_56px_-30px_rgba(21,13,24,0.32)]"
+                className="group overflow-hidden border border-night/18 bg-[#FAF0DE] transition-colors duration-500 hover:border-[var(--halo)] shadow-[0_24px_56px_-30px_rgba(21,13,24,0.32)]"
               >
                 <div className="flex items-center justify-between border-b border-night/14 px-5 py-3 font-data text-base leading-none tracking-[0.08em] text-night/70">
                   <span>{activeItem.category.toUpperCase()}</span>
@@ -423,13 +444,49 @@ export function MenuCatalog() {
                 </div>
 
                 <div
-                  className="relative aspect-[4/3] w-full overflow-hidden flex items-center justify-center"
+                  onMouseMove={handlePreviewMouseMove}
+                  onMouseLeave={handlePreviewMouseLeave}
+                  className="relative aspect-[4/3] w-full overflow-hidden flex items-center justify-center [perspective:950px]"
                   style={{
                     background: activePreview.isCutout
                       ? "radial-gradient(circle at 50% 54%, #FFFBF2 0%, #EFE0C6 70%, #E6D3B3 100%)"
                       : "#150D18",
                   }}
                 >
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100"
+                    style={{ background: previewTheme.hoverGradient }}
+                  />
+
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-90"
+                    style={{ background: previewTheme.spotGlow }}
+                  />
+
+                  <img
+                    src={previewTheme.garnishes[0]}
+                    alt=""
+                    aria-hidden="true"
+                    draggable={false}
+                    className="pointer-events-none absolute top-4 left-5 z-20 w-14 h-14 object-contain opacity-0 scale-50 -rotate-12 transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:-rotate-6 drop-shadow-[0_12px_18px_rgba(0,0,0,0.45)]"
+                  />
+                  <img
+                    src={previewTheme.garnishes[1]}
+                    alt=""
+                    aria-hidden="true"
+                    draggable={false}
+                    className="pointer-events-none absolute top-5 right-5 z-20 w-12 h-12 object-contain opacity-0 scale-50 rotate-12 transition-all duration-500 delay-75 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:rotate-12 drop-shadow-[0_12px_18px_rgba(0,0,0,0.45)]"
+                  />
+                  <img
+                    src={previewTheme.garnishes[2]}
+                    alt=""
+                    aria-hidden="true"
+                    draggable={false}
+                    className="pointer-events-none absolute bottom-4 right-6 z-20 w-14 h-14 object-contain opacity-0 scale-50 rotate-6 transition-all duration-500 delay-100 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:translate-x-1 group-hover:translate-y-1 group-hover:rotate-12 drop-shadow-[0_12px_18px_rgba(0,0,0,0.45)]"
+                  />
+
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={activeItem.id}
@@ -445,33 +502,38 @@ export function MenuCatalog() {
                           : { opacity: 0, scale: 0.98 }
                       }
                       transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                      className="relative h-full w-full flex items-center justify-center"
+                      className="relative z-10 h-full w-full flex items-center justify-center"
                     >
-                      {activePreview.isCutout ? (
-                        <>
-                          <div
-                            aria-hidden="true"
-                            className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 h-8 w-56 rounded-full"
-                            style={{
-                              background:
-                                "radial-gradient(ellipse, rgba(21,13,24,0.24) 0%, transparent 72%)",
-                            }}
-                          />
+                      <div
+                        ref={stageTiltRef}
+                        className="relative h-full w-full flex items-center justify-center transition-transform duration-200 ease-out will-change-transform [transform-style:preserve-3d]"
+                      >
+                        {activePreview.isCutout ? (
+                          <>
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 h-8 w-56 rounded-full transition-transform duration-300 group-hover:scale-110"
+                              style={{
+                                background:
+                                  "radial-gradient(ellipse, rgba(21,13,24,0.34) 0%, transparent 72%)",
+                              }}
+                            />
+                            <img
+                              src={activePreview.src}
+                              alt={activeItem.name}
+                              draggable={false}
+                              className="relative z-10 h-[84%] w-[84%] object-contain drop-shadow-[0_16px_26px_rgba(0,0,0,0.32)]"
+                            />
+                          </>
+                        ) : (
                           <img
                             src={activePreview.src}
                             alt={activeItem.name}
                             draggable={false}
-                            className="relative z-10 h-[84%] w-[84%] object-contain"
+                            className="h-full w-full object-cover"
                           />
-                        </>
-                      ) : (
-                        <img
-                          src={activePreview.src}
-                          alt={activeItem.name}
-                          draggable={false}
-                          className="h-full w-full object-cover"
-                        />
-                      )}
+                        )}
+                      </div>
                     </motion.div>
                   </AnimatePresence>
                 </div>

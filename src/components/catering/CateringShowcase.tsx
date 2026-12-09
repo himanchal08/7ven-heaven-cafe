@@ -239,10 +239,10 @@ export function CateringShowcase() {
                 <button
                   type="button"
                   onClick={() => handleSelectPackage(panel.occasion, panel.guests)}
-                  className="link-icing group inline-flex items-center gap-2 text-sm text-[var(--buttercream)] cursor-pointer"
+                  className="link-icing group inline-flex items-center gap-2 whitespace-nowrap text-sm text-[var(--buttercream)] cursor-pointer"
                 >
                   <span>Select this spread</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform group-hover:translate-x-1" />
                 </button>
               </div>
             </article>

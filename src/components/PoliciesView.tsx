@@ -7,10 +7,10 @@ import { IcingDripDivider } from "@/components/ui/IcingDripDivider";
 
 export function PoliciesView() {
   return (
-    <div className="surface-light flex min-h-screen flex-col bg-[var(--buttercream)] text-night">
+    <div className="flex min-h-screen flex-col bg-[var(--buttercream)] text-night">
       <Navbar />
 
-      <main className="flex-1">
+      <main className="surface-light flex-1">
         <section
           data-floor="P"
           data-floor-label="POLICIES & CARE"

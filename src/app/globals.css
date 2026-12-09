@@ -467,14 +467,19 @@ html[data-theme="midnight"] .candle-glow-text {
   }
 }
 
-.link-icing {
-  font-family: var(--font-body), "Quicksand", system-ui, sans-serif;
-  font-weight: 700;
-  text-decoration: none;
-  position: relative;
-  display: inline-block;
-  padding-bottom: 6px;
-  transition: color 220ms ease;
+@layer components {
+  .link-icing {
+    font-family: var(--font-body), "Quicksand", system-ui, sans-serif;
+    font-weight: 700;
+    text-decoration: none;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    white-space: nowrap;
+    padding-bottom: 6px;
+    transition: color 220ms ease;
+  }
 }
 
 .link-icing::after {
@@ -695,6 +700,29 @@ html[data-theme="midnight"] .candle-glow-text {
 .surface-light .link-copy:hover,
 .surface-light .link-copy:focus-visible {
   color: var(--accent-light, var(--cherry));
+}
+
+footer .link-copy {
+  color: var(--buttercream);
+  border-bottom-color: var(--halo);
+}
+
+footer .link-copy:hover,
+footer .link-copy:focus-visible {
+  color: var(--halo);
+  border-bottom-color: var(--cherry);
+}
+
+footer .link-icing {
+  color: var(--buttercream);
+}
+
+footer .link-icing::after {
+  background-color: var(--halo);
+}
+
+footer .text-caption {
+  color: var(--muted-on-dark);
 }
 
 .link-copy-icon {

@@ -120,28 +120,26 @@ export function Hero() {
     >
       <div className="relative z-10 mx-auto w-full max-w-[1440px] flex-1 flex flex-col items-center justify-center px-4 sm:px-6 md:px-10 py-4 sm:py-6">
         <div className="relative w-full max-w-[1380px] flex flex-col lg:flex-row items-center justify-center">
-          <div className="hidden lg:flex flex-col items-end absolute left-[0%] xl:left-[1%] top-[28%] z-30 pointer-events-none select-none">
+          <div className="hidden lg:flex flex-col items-end absolute left-[0%] xl:left-[1%] bottom-[8%] xl:bottom-[10%] z-30 pointer-events-none select-none">
             <svg
               width="98"
-              height="64"
+              height="62"
               viewBox="0 0 108 68"
               fill="none"
               aria-hidden="true"
-              className={`-mb-1 -mr-3 ${
-                isLightHero ? "text-[var(--accent-light)]" : "text-[var(--halo)]"
-              }`}
+              className="-mb-2 -mr-4"
             >
               <path
                 ref={arrowCurveRef}
-                d="M 10 62 C 8 30, 34 16, 56 26 C 68 32, 60 44, 48 40 C 38 36, 46 14, 98 16"
-                stroke="currentColor"
+                d="M 10 60 C 12 28, 38 14, 58 26 C 68 32, 60 44, 48 39 C 38 35, 50 14, 98 16"
+                stroke={isLightHero ? "var(--accent-light)" : "var(--halo)"}
                 strokeWidth="2.5"
                 strokeLinecap="round"
               />
               <path
                 ref={arrowHeadRef}
                 d="M 86 8 L 100 16 L 87 25"
-                stroke="currentColor"
+                stroke={isLightHero ? "var(--accent-light)" : "var(--halo)"}
                 strokeWidth="2.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -149,7 +147,7 @@ export function Hero() {
             </svg>
 
             <p
-              className={`font-scribble text-2xl xl:text-[1.65rem] leading-[1.22] text-center -rotate-[6deg] pr-4 ${
+              className={`font-scribble text-2xl xl:text-[1.7rem] leading-[1.15] text-center -rotate-[4deg] pr-5 ${
                 isLightHero ? "text-[var(--accent-light)]" : "text-[var(--halo)]"
               }`}
             >
@@ -165,7 +163,7 @@ export function Hero() {
               surface={isLightHero ? "light" : "dark"}
               animate="both"
               startDelay={0.05}
-              className="w-full max-w-[440px] sm:max-w-[660px] md:max-w-[760px] lg:max-w-[780px] xl:max-w-[880px]"
+              className="w-full max-w-[460px] sm:max-w-[700px] md:max-w-[820px] lg:max-w-[880px] xl:max-w-[980px]"
             />
 
             <p
@@ -177,10 +175,10 @@ export function Hero() {
             </p>
           </div>
 
-          <div className="mt-6 sm:mt-8 w-full flex justify-center lg:mt-0 lg:w-auto lg:pointer-events-none lg:absolute lg:right-[-2%] xl:right-[0%] lg:top-[14%] xl:top-[12%] z-30">
+          <div className="mt-6 sm:mt-8 w-full flex justify-center lg:mt-0 lg:w-auto lg:pointer-events-none lg:absolute lg:right-[-2.5%] xl:right-[-1%] lg:top-[15%] xl:top-[13%] z-30">
             <div
               ref={stageWrapRef}
-              className="pointer-events-auto w-full lg:w-[320px] xl:w-[390px] will-change-transform [perspective:1100px]"
+              className="pointer-events-auto w-full lg:w-[300px] xl:w-[360px] will-change-transform [perspective:1100px]"
             >
               <HeroSliceStage />
             </div>

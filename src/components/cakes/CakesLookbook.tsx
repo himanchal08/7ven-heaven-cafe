@@ -16,7 +16,161 @@ import { siteConfig } from "@/config/siteConfig";
 import { PipedPageHeadline } from "@/components/PipedPageHeadline";
 import { IcingButton } from "@/components/ui/IcingButton";
 import { IcingDripDivider } from "@/components/ui/IcingDripDivider";
+import { getDishHoverTheme } from "@/lib/dishHoverTheme";
 import { playPop } from "@/lib/motion/sound";
+
+interface LookbookCardProps {
+  design: LookbookDesign;
+  prefersReduced: boolean;
+  whatsAppHref: string;
+}
+
+function LookbookCard({
+  design,
+  prefersReduced,
+  whatsAppHref,
+}: LookbookCardProps) {
+  const tiltRef = useRef<HTMLDivElement>(null);
+  const hoverTheme = getDishHoverTheme(
+    `${design.id} ${design.title} ${design.studioPreset.sponge} ${design.studioPreset.frosting} ${design.studioPreset.topping}`
+  );
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (prefersReduced || !tiltRef.current) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    const rx = (-py * 15).toFixed(2);
+    const ry = (px * 17).toFixed(2);
+    tiltRef.current.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(18px) scale(1.06)`;
+  };
+
+  const handleMouseLeave = () => {
+    if (!tiltRef.current) return;
+    tiltRef.current.style.transform =
+      "perspective(900px) rotateX(0deg) rotateY(0deg) translateZ(0px) scale(1)";
+  };
+
+  return (
+    <motion.article
+      layout={!prefersReduced}
+      initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={prefersReduced ? undefined : { opacity: 0, scale: 0.96 }}
+      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+      className="group relative flex flex-col items-center justify-between gap-5 px-6 sm:px-8 py-10 sm:py-12 border-b border-[var(--line-light)] md:border-r md:[&:nth-child(2n)]:border-r-0 lg:[&:nth-child(2n)]:border-r lg:[&:nth-child(3n)]:border-r-0 text-center"
+    >
+      <div
+        data-cursor="taste →"
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        className="relative flex h-64 w-full items-center justify-center overflow-hidden rounded-xl transition-colors duration-500 [perspective:900px]"
+      >
+        {/* Ingredient-matched flavour background fade-in inside the image stage only */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 group-focus-within:opacity-100"
+          style={{ background: hoverTheme.hoverGradient }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-90 group-focus-within:opacity-90"
+          style={{ background: hoverTheme.spotGlow }}
+        />
+
+        <img
+          src={hoverTheme.garnishes[0]}
+          alt=""
+          aria-hidden="true"
+          draggable={false}
+          className="pointer-events-none absolute top-3 left-4 z-20 w-13 h-13 object-contain opacity-0 scale-50 -rotate-12 transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:-rotate-6 drop-shadow-[0_12px_18px_rgba(0,0,0,0.45)]"
+        />
+        <img
+          src={hoverTheme.garnishes[1]}
+          alt=""
+          aria-hidden="true"
+          draggable={false}
+          className="pointer-events-none absolute top-3 right-4 z-20 w-12 h-12 object-contain opacity-0 scale-50 rotate-12 transition-all duration-500 delay-75 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:rotate-12 drop-shadow-[0_12px_18px_rgba(0,0,0,0.45)]"
+        />
+        <img
+          src={hoverTheme.garnishes[2]}
+          alt=""
+          aria-hidden="true"
+          draggable={false}
+          className="pointer-events-none absolute bottom-2 right-5 z-20 w-13 h-13 object-contain opacity-0 scale-50 rotate-6 transition-all duration-500 delay-100 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:translate-x-1 group-hover:translate-y-1 group-hover:rotate-12 drop-shadow-[0_12px_18px_rgba(0,0,0,0.45)]"
+        />
+
+        <div
+          ref={tiltRef}
+          className="relative z-10 flex h-full w-full items-center justify-center transition-transform duration-200 ease-out will-change-transform [transform-style:preserve-3d]"
+        >
+          <img
+            src={design.image}
+            alt={design.alt}
+            loading="lazy"
+            draggable={false}
+            className={
+              design.isCutout
+                ? "h-60 w-auto max-w-full object-contain [filter:drop-shadow(0_16px_26px_rgba(21,13,24,0.28))] group-hover:[filter:drop-shadow(0_24px_34px_rgba(0,0,0,0.55))]"
+                : "h-56 w-full max-w-[340px] object-cover border border-night/18 group-hover:border-[var(--halo)]/50"
+            }
+          />
+        </div>
+      </div>
+
+      <div className="space-y-2">
+        <h2
+          className="font-display font-semibold text-night leading-[1.15]"
+          style={{ fontSize: "1.45rem" }}
+        >
+          {design.title}
+        </h2>
+
+        <div
+          style={{ perspective: "560px" }}
+          className="h-6 overflow-hidden flex items-center justify-center"
+        >
+          <div className="relative grid transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] [transform-style:preserve-3d] group-hover:[transform:rotateX(180deg)] group-focus-within:[transform:rotateX(180deg)]">
+            <span className="col-start-1 row-start-1 font-data text-lg sm:text-xl leading-none tracking-[0.06em] text-[#6B5852] [backface-visibility:hidden] whitespace-nowrap">
+              {design.priceLabel}
+            </span>
+            <span
+              aria-hidden="true"
+              className="col-start-1 row-start-1 font-data text-base sm:text-lg leading-none tracking-[0.06em] text-[var(--cherry)] [backface-visibility:hidden] [transform:rotateX(180deg)] whitespace-nowrap"
+            >
+              {design.flipLabel}
+            </span>
+          </div>
+        </div>
+
+        <p className="font-scribble text-lg leading-[1.25] text-[#6B5852]">
+          &ldquo;{design.note}&rdquo;
+        </p>
+      </div>
+
+      <div className="flex flex-col items-center gap-3 pt-1">
+        <Link
+          href={`/?flavour=${design.flavourParam}#order-cake`}
+          onClick={() => playPop()}
+          className="link-icing text-sm text-night"
+        >
+          Customize in Studio →
+        </Link>
+
+        <a
+          href={whatsAppHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => playPop()}
+          className="inline-flex items-center justify-center gap-2 rounded-full border border-night/25 bg-transparent px-5 py-2.5 font-display font-semibold text-xs sm:text-sm text-night transition-all duration-200 group-hover:bg-[var(--cherry)] group-hover:border-[var(--cherry)] group-hover:text-[var(--buttercream)] group-hover:shadow-[0_4px_0_var(--cherry-deep)] group-focus-within:bg-[var(--cherry)] group-focus-within:border-[var(--cherry)] group-focus-within:text-[var(--buttercream)] group-focus-within:shadow-[0_4px_0_var(--cherry-deep)] hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95"
+        >
+          <span>Order this on WhatsApp</span>
+          <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.5} />
+        </a>
+      </div>
+    </motion.article>
+  );
+}
 
 export function CakesLookbook() {
   const prefersReduced = useReducedMotion();
@@ -193,87 +347,12 @@ export function CakesLookbook() {
           >
             <AnimatePresence mode="popLayout">
               {visibleDesigns.map((design) => (
-                <motion.article
+                <LookbookCard
                   key={design.id}
-                  layout={!prefersReduced}
-                  initial={prefersReduced ? false : { opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={
-                    prefersReduced
-                      ? undefined
-                      : { opacity: 0, scale: 0.96 }
-                  }
-                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                  className="group flex flex-col items-center justify-between gap-5 px-6 sm:px-8 py-10 sm:py-12 border-b border-[var(--line-light)] md:border-r md:[&:nth-child(2n)]:border-r-0 lg:[&:nth-child(2n)]:border-r lg:[&:nth-child(3n)]:border-r-0 text-center"
-                >
-                  <div
-                    data-cursor="taste →"
-                    className="relative flex h-64 w-full items-center justify-center overflow-hidden"
-                  >
-                    <img
-                      src={design.image}
-                      alt={design.alt}
-                      loading="lazy"
-                      draggable={false}
-                      className={`transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2 group-hover:scale-[1.04] ${
-                        design.isCutout
-                          ? "h-64 w-auto max-w-full object-contain [filter:drop-shadow(0_16px_26px_rgba(21,13,24,0.22))]"
-                          : "h-56 w-full max-w-[340px] object-cover border border-night/18"
-                      }`}
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <h2
-                      className="font-display font-semibold text-night leading-[1.15]"
-                      style={{ fontSize: "1.45rem" }}
-                    >
-                      {design.title}
-                    </h2>
-
-                    <div
-                      style={{ perspective: "560px" }}
-                      className="h-6 overflow-hidden flex items-center justify-center"
-                    >
-                      <div className="relative grid transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] [transform-style:preserve-3d] group-hover:[transform:rotateX(180deg)] group-focus-within:[transform:rotateX(180deg)]">
-                        <span className="col-start-1 row-start-1 font-data text-lg sm:text-xl leading-none tracking-[0.06em] text-[#6B5852] [backface-visibility:hidden] whitespace-nowrap">
-                          {design.priceLabel}
-                        </span>
-                        <span
-                          aria-hidden="true"
-                          className="col-start-1 row-start-1 font-data text-base sm:text-lg leading-none tracking-[0.06em] text-[var(--cherry)] [backface-visibility:hidden] [transform:rotateX(180deg)] whitespace-nowrap"
-                        >
-                          {design.flipLabel}
-                        </span>
-                      </div>
-                    </div>
-
-                    <p className="font-scribble text-lg leading-[1.25] text-[#6B5852]">
-                      &ldquo;{design.note}&rdquo;
-                    </p>
-                  </div>
-
-                  <div className="flex flex-col items-center gap-3 pt-1">
-                    <Link
-                      href={`/?flavour=${design.flavourParam}#order-cake`}
-                      onClick={() => playPop()}
-                      className="link-icing text-sm text-night"
-                    >
-                      Customize in Studio →
-                    </Link>
-
-                    <a
-                      href={buildWhatsAppOrder(design)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => playPop()}
-                      className="inline-flex items-center justify-center gap-2 rounded-full border border-night/25 bg-transparent px-5 py-2.5 font-display font-semibold text-xs sm:text-sm text-night transition-all duration-200 group-hover:bg-[var(--cherry)] group-hover:border-[var(--cherry)] group-hover:text-[var(--buttercream)] group-hover:shadow-[0_4px_0_var(--cherry-deep)] group-focus-within:bg-[var(--cherry)] group-focus-within:border-[var(--cherry)] group-focus-within:text-[var(--buttercream)] group-focus-within:shadow-[0_4px_0_var(--cherry-deep)] hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95"
-                    >
-                      <span>Order this on WhatsApp</span>
-                      <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.5} />
-                    </a>
-                  </div>
-                </motion.article>
+                  design={design}
+                  prefersReduced={Boolean(prefersReduced)}
+                  whatsAppHref={buildWhatsAppOrder(design)}
+                />
               ))}
             </AnimatePresence>
           </motion.div>
