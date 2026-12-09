@@ -61,9 +61,9 @@ export function scrollToTarget(
 
 const ROUTE_FLOORS: Record<string, { code: string; label: string }> = {
   "/": { code: "G", label: "HERO" },
-  "/menu": { code: "04", label: "THE COUNTER" },
-  "/cakes": { code: "03", label: "THE LOOKBOOK" },
-  "/catering": { code: "02", label: "BIG DAYS" },
+  "/menu": { code: "03", label: "THE COUNTER" },
+  "/cakes": { code: "02", label: "THE LOOKBOOK" },
+  "/catering": { code: "01", label: "BIG DAYS" },
   "/visit": { code: "B1", label: "FIND HEAVEN" },
   "/links": { code: "B1", label: "BIO LINKS" },
   "/policies": { code: "P", label: "POLICIES & CARE" },

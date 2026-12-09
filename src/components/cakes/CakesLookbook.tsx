@@ -69,7 +69,7 @@ export function CakesLookbook() {
   return (
     <>
       <section
-        data-floor="03"
+        data-floor="02"
         data-floor-label="THE LOOKBOOK"
         aria-label="Custom Cake Lookbook Hero"
         className="relative bg-after-hours text-[var(--buttercream)] pt-28 md:pt-36 pb-14 md:pb-18 overflow-x-clip"

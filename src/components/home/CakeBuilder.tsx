@@ -208,7 +208,7 @@ export function CakeBuilder() {
   return (
     <section
       id="order-cake"
-      data-floor="03"
+      data-floor="04"
       data-floor-label="CAKE STUDIO"
       aria-label="Build-a-Cake Studio"
       className="surface-light relative bg-[var(--buttercream)] text-[var(--night)] py-20 md:py-28 scroll-mt-16"

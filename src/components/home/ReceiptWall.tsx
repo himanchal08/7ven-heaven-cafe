@@ -71,7 +71,7 @@ export function ReceiptWall() {
     <section
       ref={sectionRef}
       id="reviews"
-      data-floor="02"
+      data-floor="03"
       data-floor-label="RECEIPT WALL"
       aria-label="Reviews from Jhansi"
       className="surface-light relative bg-[var(--buttercream)] text-night py-16 md:py-28 border-t border-[var(--line-light)] overflow-x-clip"

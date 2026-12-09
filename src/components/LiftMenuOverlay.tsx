@@ -27,9 +27,9 @@ export interface LiftMenuOverlayProps {
 
 const FLOORS = [
   { code: "G", label: "HERO", href: "/" },
-  { code: "04", label: "THE COUNTER", href: "/menu" },
-  { code: "03", label: "THE LOOKBOOK", href: "/cakes" },
-  { code: "02", label: "BIG DAYS", href: "/catering" },
+  { code: "03", label: "THE COUNTER", href: "/menu" },
+  { code: "02", label: "THE LOOKBOOK", href: "/cakes" },
+  { code: "01", label: "BIG DAYS", href: "/catering" },
   { code: "B1", label: "FIND HEAVEN", href: "/visit" },
 ] as const;
 

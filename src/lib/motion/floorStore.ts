@@ -27,7 +27,7 @@ const EMPTY_TOASTS: ToastItem[] = [];
 let floorState: FloorState = SERVER_FLOOR;
 const floorListeners = new Set<() => void>();
 
-const FLOOR_ORDER = ["G", "07", "06", "05", "04", "03", "02", "01", "B1", "L"];
+const FLOOR_ORDER = ["G", "07", "06", "05", "04", "03", "02", "01", "B1", "P"];
 
 export function setCurrentFloor(code: string, label: string) {
   if (floorState.code === code && floorState.label === label) return;

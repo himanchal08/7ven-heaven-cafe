@@ -34,9 +34,9 @@ const NAV_LINKS = [
 
 const ASCEND_SEQUENCE = [
   { code: "B1", label: "BASEMENT ONE" },
-  { code: "02", label: "BIG DAYS" },
-  { code: "03", label: "THE LOOKBOOK" },
-  { code: "04", label: "THE COUNTER" },
+  { code: "01", label: "BIG DAYS" },
+  { code: "02", label: "THE LOOKBOOK" },
+  { code: "03", label: "THE COUNTER" },
   { code: "G", label: "HERO" },
 ] as const;
 

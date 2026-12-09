@@ -181,7 +181,7 @@ export function FindHeaven() {
     <section
       ref={sectionRef}
       id="visit-us"
-      data-floor="01"
+      data-floor="02"
       data-floor-label="FIND HEAVEN"
       aria-label="How to find 7ven Heaven Cafe"
       className="relative bg-after-hours text-[var(--buttercream)] py-20 md:py-28 overflow-x-clip"

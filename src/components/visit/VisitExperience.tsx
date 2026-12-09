@@ -213,7 +213,7 @@ export function VisitExperience() {
           <div className="flex flex-col justify-between px-5 sm:px-8 lg:px-12 py-10 lg:py-12 gap-7">
             <div className="space-y-3 text-center lg:text-left">
               <span className="inline-block font-data text-lg leading-none tracking-[0.08em] text-[var(--muted-on-dark)]">
-                04 / THE DESCENT · VISIT US
+                B1 / THE DESCENT · VISIT US
               </span>
               <PipedPageHeadline
                 lines={["FIND HEAVEN"]}
