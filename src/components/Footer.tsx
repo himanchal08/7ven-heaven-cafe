@@ -8,6 +8,7 @@ import { ArrowUp, Copy } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
 import { assets } from "@/config/assets";
 import { StackACakeGame } from "@/components/StackACakeGame";
+import { PipedFooterWordmark } from "@/components/PipedFooterWordmark";
 import { IcingButton } from "@/components/ui/IcingButton";
 import { scrollToTarget } from "@/lib/motion/MotionProvider";
 import { playLiftDing, playPop } from "@/lib/motion/sound";
@@ -24,8 +25,6 @@ interface FooterProps {
   ctaButtonLabel?: string;
   ctaButtonHref?: string;
 }
-
-const WORDMARK_CHARS = "7VEN HEAVEN".split("");
 
 const NAV_LINKS = [
   { label: "HOME", href: "/" },
@@ -46,13 +45,10 @@ const ASCEND_SEQUENCE = [
 
 export function Footer({ showGame = true }: FooterProps) {
   const footerRef = useRef<HTMLElement>(null);
-  const wordmarkWrapRef = useRef<HTMLDivElement>(null);
-  const charRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const ascendTimersRef = useRef<number[]>([]);
 
   useEffect(() => {
     const footer = footerRef.current;
-    const wordmarkWrap = wordmarkWrapRef.current;
     if (!footer) return;
 
     const ctx = gsap.context(() => {
@@ -62,97 +58,11 @@ export function Footer({ showGame = true }: FooterProps) {
         onEnter: () => setCurrentFloor("B1", "BASEMENT ONE"),
         onEnterBack: () => setCurrentFloor("B1", "BASEMENT ONE"),
       });
-
-      if (
-        wordmarkWrap &&
-        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ) {
-        const chars = charRefs.current.filter(Boolean) as HTMLSpanElement[];
-        gsap.from(chars, {
-          yPercent: 115,
-          opacity: 0,
-          duration: 0.85,
-          stagger: 0.04,
-          ease: "expo.out",
-          clearProps: "opacity",
-          scrollTrigger: {
-            trigger: wordmarkWrap,
-            start: "top 92%",
-            once: true,
-          },
-        });
-      }
     }, footer);
 
     return () => {
       ctx.revert();
       ascendTimersRef.current.forEach((id) => window.clearTimeout(id));
-    };
-  }, []);
-
-  useEffect(() => {
-    const wrap = wordmarkWrapRef.current;
-    if (!wrap) return;
-    if (!window.matchMedia("(pointer: fine)").matches) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const dodged = new Set<number>();
-
-    const onMouseMove = (e: MouseEvent) => {
-      const mx = e.clientX;
-      const my = e.clientY;
-
-      charRefs.current.forEach((el, idx) => {
-        if (!el || WORDMARK_CHARS[idx] === " ") return;
-        const rect = el.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        const dx = mx - cx;
-        const dy = my - cy;
-        const dist = Math.hypot(dx, dy);
-
-        if (dist < 90) {
-          dodged.add(idx);
-          const rot = dx >= 0 ? -4 : 4;
-          gsap.to(el, {
-            y: -14,
-            rotate: rot,
-            duration: 0.24,
-            ease: "power2.out",
-            overwrite: "auto",
-          });
-        } else if (dodged.has(idx)) {
-          dodged.delete(idx);
-          gsap.to(el, {
-            y: 0,
-            rotate: 0,
-            duration: 0.72,
-            ease: "elastic.out(1, 0.45)",
-            overwrite: "auto",
-          });
-        }
-      });
-    };
-
-    const onMouseLeave = () => {
-      dodged.clear();
-      charRefs.current.forEach((el) => {
-        if (!el) return;
-        gsap.to(el, {
-          y: 0,
-          rotate: 0,
-          duration: 0.65,
-          ease: "elastic.out(1, 0.45)",
-          overwrite: "auto",
-        });
-      });
-    };
-
-    wrap.addEventListener("mousemove", onMouseMove, { passive: true });
-    wrap.addEventListener("mouseleave", onMouseLeave);
-    return () => {
-      wrap.removeEventListener("mousemove", onMouseMove);
-      wrap.removeEventListener("mouseleave", onMouseLeave);
     };
   }, []);
 
@@ -372,31 +282,18 @@ export function Footer({ showGame = true }: FooterProps) {
           </div>
         </div>
 
-        <div
-          ref={wordmarkWrapRef}
-          className="w-full px-3 sm:px-6 pt-8 pb-6 sm:pt-10 sm:pb-8 flex items-center justify-center select-none overflow-x-clip"
-        >
+        <div className="w-full px-3 sm:px-6 pt-6 pb-4 sm:pt-8 sm:pb-6 flex items-center justify-center select-none overflow-x-clip">
           <Link
             href="/"
             aria-label="7ven Heaven Cafe"
-            className="inline-flex w-[96vw] max-w-[1380px] items-center justify-center font-display candle-glow-text text-[var(--buttercream)] leading-[1.04] tracking-[-0.01em]"
-            style={{ fontSize: "clamp(2.3rem, 10.2vw, 9.4rem)" }}
+            className="block w-[96vw] max-w-[1380px]"
           >
-            {WORDMARK_CHARS.map((ch, idx) => (
-              <span
-                key={`${ch}-${idx}`}
-                className="inline-block overflow-hidden pt-5 pb-2 -mt-5 -mb-2"
-              >
-                <span
-                  ref={(el) => {
-                    charRefs.current[idx] = el;
-                  }}
-                  className="inline-block will-change-transform"
-                >
-                  {ch === " " ? "\u00A0" : ch}
-                </span>
-              </span>
-            ))}
+            <PipedFooterWordmark
+              showSprinkles
+              showCherryDot
+              enableCursorDodge
+              className="w-full"
+            />
           </Link>
         </div>
       </div>
