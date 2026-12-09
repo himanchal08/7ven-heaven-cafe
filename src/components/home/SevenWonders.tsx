@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight } from "lucide-react";
@@ -195,22 +195,26 @@ export const SEVEN_WONDERS: readonly WonderSpec[] = [
   },
 ];
 
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
 export function SevenWonders() {
   const wrapRef = useRef<HTMLElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const wonderStRef = useRef<ScrollTrigger | null>(null);
   const [activeIdx, setActiveIdx] = useState(0);
   const paletteId = useSitePalette();
   const paletteSpec = getPaletteSpec(paletteId);
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const wrap = wrapRef.current;
+    const pinEl = pinRef.current;
     const track = trackRef.current;
-    if (!wrap || !track) return;
+    if (!wrap || !pinEl || !track) return;
 
+    const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const totalPanels = SEVEN_WONDERS.length;
         let lastIdx = 0;
@@ -219,10 +223,10 @@ export function SevenWonders() {
           xPercent: -100 * (totalPanels - 1),
           ease: "none",
           scrollTrigger: {
-            trigger: wrap,
+            trigger: pinEl,
             start: "top top",
             end: () => `+=${Math.max(1750, window.innerWidth * 2.35)}`,
-            pin: true,
+            pin: pinEl,
             scrub: 0.65,
             anticipatePin: 1,
             invalidateOnRefresh: true,
@@ -245,6 +249,7 @@ export function SevenWonders() {
 
     return () => {
       wonderStRef.current = null;
+      mm.revert();
       ctx.revert();
     };
   }, []);
@@ -286,7 +291,11 @@ export function SevenWonders() {
         isLightStage ? "surface-light text-night" : "text-[var(--buttercream)]"
       }`}
     >
-      <div className="flex h-[100svh] flex-col justify-between pt-[68px] md:pt-[76px] pb-3.5 sm:pb-5">
+      <div className="w-full">
+        <div
+          ref={pinRef}
+          className="flex h-[100svh] flex-col justify-between pt-[68px] md:pt-[76px] pb-3.5 sm:pb-5"
+        >
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12 flex items-center sm:items-end justify-between gap-2 pb-1 sm:pb-2 shrink-0">
           <div className="flex items-baseline gap-3 sm:gap-4">
             <span
@@ -527,6 +536,7 @@ export function SevenWonders() {
           >
             HOVER PRICE FOR SLICES · SCROLL →
           </span>
+        </div>
         </div>
       </div>
     </section>
