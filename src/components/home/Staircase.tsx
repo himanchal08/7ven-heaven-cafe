@@ -8,6 +8,7 @@ import { assets } from "@/config/assets";
 import { setCurrentFloor, useSitePalette } from "@/lib/motion/floorStore";
 import { getPaletteSpec } from "@/config/themes";
 import { playPop } from "@/lib/motion/sound";
+import { scrollToTarget } from "@/lib/motion/MotionProvider";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -95,6 +96,7 @@ export function Staircase() {
   const pathRefs = useRef<(SVGPathElement | null)[]>([]);
   const handrailRef = useRef<SVGPathElement>(null);
   const doorwayRef = useRef<SVGPathElement>(null);
+  const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const [activeIdx, setActiveIdx] = useState(0);
   const paletteId = useSitePalette();
   const isDarkSurface = getPaletteSpec(paletteId).isLightHero;
@@ -180,24 +182,51 @@ export function Staircase() {
           tl.to(
             doorwayRef.current,
             { strokeDashoffset: 0, duration: 1.2, ease: "none" },
-            5.8,
+            5.8
           );
         }
+
+        timelineRef.current = tl;
       };
 
       mm.add(
         "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
-        () => setupStairTimeline("+=2800", 0.8),
+        () => setupStairTimeline("+=2800", 0.8)
       );
 
       mm.add(
         "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
-        () => setupStairTimeline("+=1400", 0.6),
+        () => setupStairTimeline("+=1400", 0.6)
       );
     }, section);
 
-    return () => ctx.revert();
+    return () => {
+      timelineRef.current = null;
+      ctx.revert();
+    };
   }, []);
+
+  const handleSelectStep = (idx: number) => {
+    playPop();
+    const step = DESCENT_STEPS[idx];
+    setActiveIdx(idx);
+    setCurrentFloor(step.floor, step.stat);
+
+    const tl = timelineRef.current;
+    const st = tl?.scrollTrigger;
+    if (tl && st) {
+      const duration = tl.duration() || 7;
+      const targetTime =
+        idx === 0
+          ? 0.02
+          : idx === DESCENT_STEPS.length - 1
+            ? duration * 0.99
+            : idx - 1 + 0.85;
+      const progress = Math.max(0, Math.min(1, targetTime / duration));
+      const targetY = st.start + (st.end - st.start) * progress;
+      scrollToTarget(targetY, 0);
+    }
+  };
 
   const current = DESCENT_STEPS[activeIdx] ?? DESCENT_STEPS[0];
 
@@ -342,11 +371,7 @@ export function Staircase() {
                 return (
                   <g
                     key={s.floor}
-                    onClick={() => {
-                      playPop();
-                      setActiveIdx(idx);
-                      setCurrentFloor(s.floor, s.stat);
-                    }}
+                    onClick={() => handleSelectStep(idx)}
                     className="cursor-pointer"
                   >
                     <text
@@ -484,11 +509,7 @@ export function Staircase() {
                     <button
                       key={step.floor}
                       type="button"
-                      onClick={() => {
-                        playPop();
-                        setActiveIdx(idx);
-                        setCurrentFloor(step.floor, step.stat);
-                      }}
+                      onClick={() => handleSelectStep(idx)}
                       className={`h-9 min-w-[44px] border-b-2 px-2 font-data text-xl leading-none tracking-[0.06em] transition-all cursor-pointer ${
                         active
                           ? isDarkSurface

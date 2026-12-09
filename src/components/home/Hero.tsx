@@ -159,13 +159,13 @@ export function Hero() {
             </p>
           </div>
 
-          <div className="relative z-20 w-full flex flex-col items-center lg:pr-[120px] xl:pr-[150px]">
+          <div className="relative z-20 w-full flex flex-col items-center">
             <PipedHeroHeadline
               showSprinkles
               surface={isLightHero ? "light" : "dark"}
               animate="both"
               startDelay={0.05}
-              className="w-full max-w-[440px] sm:max-w-[660px] md:max-w-[800px] lg:max-w-[880px] xl:max-w-[1000px]"
+              className="w-full max-w-[440px] sm:max-w-[660px] md:max-w-[760px] lg:max-w-[780px] xl:max-w-[880px]"
             />
 
             <p
@@ -177,10 +177,10 @@ export function Hero() {
             </p>
           </div>
 
-          <div className="mt-6 sm:mt-8 w-full flex justify-center lg:mt-0 lg:w-auto lg:pointer-events-none lg:absolute lg:right-[-2%] xl:right-[0%] lg:top-[11%] xl:top-[9%] z-30">
+          <div className="mt-6 sm:mt-8 w-full flex justify-center lg:mt-0 lg:w-auto lg:pointer-events-none lg:absolute lg:right-[-2%] xl:right-[0%] lg:top-[14%] xl:top-[12%] z-30">
             <div
               ref={stageWrapRef}
-              className="pointer-events-auto w-full lg:w-auto will-change-transform [perspective:1100px]"
+              className="pointer-events-auto w-full lg:w-[320px] xl:w-[390px] will-change-transform [perspective:1100px]"
             >
               <HeroSliceStage />
             </div>

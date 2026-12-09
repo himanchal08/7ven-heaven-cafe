@@ -98,7 +98,6 @@ export function StackACakeGame() {
         bestRef.current = saved;
         setBest(saved);
       }
-      if (saved >= 7) setUnlockedCode(true);
     } catch {
     }
     return () => {
@@ -165,6 +164,7 @@ export function StackACakeGame() {
     s.status = "playing";
 
     setScore(0);
+    setUnlockedCode(false);
     setFailReason("");
     setStatus("playing");
     startLoopRef.current();

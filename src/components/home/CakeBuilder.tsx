@@ -9,6 +9,14 @@ import { assets } from "@/config/assets";
 import { IcingButton } from "@/components/ui/IcingButton";
 import { playCandleWhoosh, playPop } from "@/lib/motion/sound";
 import { showToast } from "@/lib/motion/floorStore";
+import {
+  formatIsoDateShort,
+  getIstNow,
+  isPastIstDate,
+  isSlotUnavailable,
+  STORE_TIME_SLOTS,
+  validateIndianPhone,
+} from "@/lib/formValidation";
 import type { WonderSpec } from "./SevenWonders";
 
 const SPONGES = [
@@ -115,6 +123,21 @@ export function CakeBuilder() {
   const [notes, setNotes] = useState("");
   const [candleLit, setCandleLit] = useState(false);
   const [openingWa, setOpeningWa] = useState(false);
+  const [minDate, setMinDate] = useState("");
+  const [istMinutesNow, setIstMinutesNow] = useState(0);
+  const [phoneTouched, setPhoneTouched] = useState(false);
+  const [dateError, setDateError] = useState("");
+
+  useEffect(() => {
+    const syncIst = () => {
+      const { todayIso, minutesNow } = getIstNow();
+      setMinDate(todayIso);
+      setIstMinutesNow(minutesNow);
+    };
+    syncIst();
+    const id = window.setInterval(syncIst, 60000);
+    return () => window.clearInterval(id);
+  }, []);
 
   // Sync from Lookbook (?flavour=<slug> or ?design=<id>) query param on mount
   useEffect(() => {
@@ -174,9 +197,69 @@ export function CakeBuilder() {
   const sponge = SPONGES[spongeIdx];
   const frosting = FROSTINGS[frostingIdx];
   const weight = WEIGHTS[weightIdx];
+  const phoneCheck = validateIndianPhone(phone);
+  const availableSlots = STORE_TIME_SLOTS.filter(
+    (s) => !isSlotUnavailable(s.minutes, date, minDate, istMinutesNow)
+  );
+  const selectedSlotInvalid =
+    Boolean(date) &&
+    date === minDate &&
+    !availableSlots.some((s) => s.label === time);
+
+  const handleDateChange = (nextDate: string) => {
+    setDate(nextDate);
+    const { todayIso, minutesNow } = getIstNow();
+    setMinDate(todayIso);
+    setIstMinutesNow(minutesNow);
+
+    if (nextDate && isPastIstDate(nextDate, todayIso)) {
+      setDateError("Pickup date cannot be in the past.");
+      return;
+    }
+
+    setDateError("");
+    if (nextDate === todayIso) {
+      const nextAvailable = STORE_TIME_SLOTS.find(
+        (s) => !isSlotUnavailable(s.minutes, nextDate, todayIso, minutesNow)
+      );
+      const currentSlot = STORE_TIME_SLOTS.find((s) => s.label === time);
+      if (
+        (!currentSlot ||
+          isSlotUnavailable(currentSlot.minutes, nextDate, todayIso, minutesNow)) &&
+        nextAvailable
+      ) {
+        setTime(nextAvailable.label);
+      }
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setPhoneTouched(true);
+
+    if (!phoneCheck.valid) {
+      showToast(phoneCheck.error);
+      return;
+    }
+
+    const { todayIso, minutesNow } = getIstNow();
+    if (!date || isPastIstDate(date, todayIso)) {
+      const msg = "Please choose today or an upcoming pickup date.";
+      setDateError(msg);
+      showToast(msg);
+      return;
+    }
+
+    const pickedSlot = STORE_TIME_SLOTS.find((s) => s.label === time);
+    if (
+      !pickedSlot ||
+      isSlotUnavailable(pickedSlot.minutes, date, todayIso, minutesNow)
+    ) {
+      showToast("That time slot has passed for today. Please choose another date or time.");
+      return;
+    }
+
+    setDateError("");
     setCandleLit(true);
     setOpeningWa(true);
     playCandleWhoosh();
@@ -191,8 +274,8 @@ export function CakeBuilder() {
       `• Topping: ${topping}`,
       `• Piped Message: "${inscription.trim() || "None"}"`,
       `• Name: ${name}`,
-      `• Phone / WhatsApp: ${phone}`,
-      `• Date & Time: ${date || "Flexible"} at ${time || "Flexible"}`,
+      `• Phone / WhatsApp: ${phoneCheck.formatted}`,
+      `• Date & Time: ${formatIsoDateShort(date)} at ${time}`,
       notes ? `• Theme / Allergy Notes: ${notes}` : null,
     ]
       .filter(Boolean)
@@ -427,7 +510,8 @@ export function CakeBuilder() {
 
                 <dt className="text-[var(--muted-on-dark)]">PICKUP SLOT</dt>
                 <dd className="text-right text-[var(--halo)]">
-                  {date || "PICK DATE"} · {time || "ANYTIME"}
+                  {date ? formatIsoDateShort(date) : "PICK DATE"} ·{" "}
+                  {time || "ANYTIME"}
                 </dd>
 
                 <dt className="text-[var(--muted-on-dark)]">EST. PRICE</dt>
@@ -653,12 +737,29 @@ export function CakeBuilder() {
                   </span>
                   <input
                     type="tel"
+                    inputMode="tel"
+                    maxLength={16}
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+91 12345 67898"
-                    className="w-full rounded-xl border border-[var(--line-light)] bg-[var(--buttercream)]/60 px-4 py-3 text-sm font-medium focus:border-[var(--night)] focus:bg-white focus:outline-none"
+                    onBlur={() => setPhoneTouched(true)}
+                    aria-invalid={phoneTouched && !phoneCheck.valid}
+                    placeholder="+91 98765 43210"
+                    className={`w-full rounded-xl border bg-[var(--buttercream)]/60 px-4 py-3 text-sm font-medium focus:bg-white focus:outline-none ${
+                      phoneTouched && !phoneCheck.valid
+                        ? "border-[var(--cherry)] focus:border-[var(--cherry)]"
+                        : "border-[var(--line-light)] focus:border-[var(--night)]"
+                    }`}
                   />
+                  {phoneTouched && !phoneCheck.valid ? (
+                    <span className="mt-1.5 block text-xs font-semibold text-[var(--cherry)]">
+                      {phoneCheck.error}
+                    </span>
+                  ) : phoneCheck.valid ? (
+                    <span className="mt-1.5 block font-data text-sm leading-none text-emerald-700">
+                      ✓ {phoneCheck.formatted}
+                    </span>
+                  ) : null}
                 </label>
               </div>
 
@@ -668,26 +769,58 @@ export function CakeBuilder() {
                     Pickup / delivery date (required)
                   </span>
                   <input
-                    type="text"
+                    type="date"
                     required
+                    min={minDate || undefined}
                     value={date}
-                    onChange={(e) => setDate(e.target.value)}
-                    placeholder="dd/mm/yyyy"
-                    className="w-full rounded-xl border border-[var(--line-light)] bg-[var(--buttercream)]/60 px-4 py-2.5 font-data text-xl leading-snug focus:border-[var(--night)] focus:bg-white focus:outline-none"
+                    onChange={(e) => handleDateChange(e.target.value)}
+                    aria-invalid={Boolean(dateError)}
+                    className={`w-full rounded-xl border bg-[var(--buttercream)]/60 px-4 py-2.5 font-data text-xl leading-snug text-[var(--night)] [color-scheme:light] focus:bg-white focus:outline-none cursor-pointer ${
+                      dateError
+                        ? "border-[var(--cherry)] focus:border-[var(--cherry)]"
+                        : "border-[var(--line-light)] focus:border-[var(--night)]"
+                    }`}
                   />
+                  {dateError && (
+                    <span className="mt-1.5 block text-xs font-semibold text-[var(--cherry)]">
+                      {dateError}
+                    </span>
+                  )}
                 </label>
 
                 <label className="block">
                   <span className="block text-xs font-bold mb-1.5">
                     Preferred time (10:00 AM - 12:00 AM)
                   </span>
-                  <input
-                    type="text"
+                  <select
                     value={time}
                     onChange={(e) => setTime(e.target.value)}
-                    placeholder="09:00 PM"
-                    className="w-full rounded-xl border border-[var(--line-light)] bg-[var(--buttercream)]/60 px-4 py-2.5 font-data text-xl leading-snug focus:border-[var(--night)] focus:bg-white focus:outline-none"
-                  />
+                    className="w-full rounded-xl border border-[var(--line-light)] bg-[var(--buttercream)]/60 px-4 py-2.5 font-data text-xl leading-snug focus:border-[var(--night)] focus:bg-white focus:outline-none cursor-pointer"
+                  >
+                    {STORE_TIME_SLOTS.map((slot) => {
+                      const disabled = isSlotUnavailable(
+                        slot.minutes,
+                        date,
+                        minDate,
+                        istMinutesNow
+                      );
+                      return (
+                        <option
+                          key={slot.label}
+                          value={slot.label}
+                          disabled={disabled}
+                        >
+                          {slot.label}
+                          {disabled ? " (passed)" : ""}
+                        </option>
+                      );
+                    })}
+                  </select>
+                  {selectedSlotInvalid && (
+                    <span className="mt-1.5 block text-xs font-semibold text-[var(--cherry)]">
+                      No slots left today; choose tomorrow&apos;s date.
+                    </span>
+                  )}
                 </label>
               </div>
 

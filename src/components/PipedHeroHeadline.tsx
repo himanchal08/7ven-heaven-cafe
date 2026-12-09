@@ -401,7 +401,6 @@ export function PipedHeroHeadline({
         <g
           strokeLinecap="round"
           strokeLinejoin="round"
-          transform={`rotate(-1.8 ${CANVAS_W / 2} ${CANVAS_H / 2})`}
         >
           {layout.renderedLines.map((line) => {
             const clipAttr =

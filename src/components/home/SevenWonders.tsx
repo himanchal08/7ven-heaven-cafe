@@ -389,7 +389,9 @@ export function SevenWonders() {
 
                       <div className="space-y-1.5">
                         <h2
-                          className="font-display candle-glow-text leading-[1.06]"
+                          className={`font-display leading-[1.06] ${
+                            !light ? "candle-glow-text" : ""
+                          }`}
                           style={{ fontSize: "clamp(2.2rem, 4.1vw, 4.1rem)" }}
                         >
                           {wonder.name}

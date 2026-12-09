@@ -11,6 +11,7 @@
   --cherry-deep: #8a2e1b;
   --cherry-ink: #fbf3e4;
   --accent-light: #c84b31;
+  --accent-dark: #f06d51;
   --sugar: #eae0ce;
   --status-open: #36c46d;
 
@@ -37,6 +38,7 @@ html[data-palette="light"] {
   --cherry-deep: #8a2e1b;
   --cherry-ink: #fbf3e4;
   --accent-light: #c84b31;
+  --accent-dark: #f06d51;
   --sugar: #eae0ce;
   --line-dark: rgba(251, 243, 228, 0.16);
   --line-light: rgba(35, 23, 18, 0.14);
@@ -57,6 +59,7 @@ html[data-palette="dark"] {
   --cherry-deep: #253a70;
   --cherry-ink: #fdf3d7;
   --accent-light: #2b427a;
+  --accent-dark: #8eb0ff;
   --sugar: #f7e8c8;
   --line-dark: rgba(253, 243, 215, 0.16);
   --line-light: rgba(27, 36, 59, 0.16);
@@ -75,7 +78,8 @@ html[data-palette="dark"][data-theme="midnight"] {
   --halo: #e69f45;
   --cherry: #4663a8;
   --cherry-deep: #253a70;
-  --sugar: #222e4a;
+  --accent-dark: #99b8ff;
+  --sugar: #efe2be;
   --line-dark: rgba(230, 159, 69, 0.22);
 }
 
@@ -90,6 +94,7 @@ html[data-palette="christmas"] {
   --cherry-deep: #5c172d;
   --cherry-ink: #f7f1e5;
   --accent-light: #8e2949;
+  --accent-dark: #e87a9c;
   --sugar: #e9e2d3;
   --line-dark: rgba(247, 241, 229, 0.16);
   --line-light: rgba(36, 51, 44, 0.14);
@@ -108,7 +113,8 @@ html[data-palette="christmas"][data-theme="midnight"] {
   --halo: #e5ac67;
   --cherry: #a63558;
   --cherry-deep: #691b34;
-  --sugar: #2a3b33;
+  --accent-dark: #f089a9;
+  --sugar: #e3dac9;
   --line-dark: rgba(217, 155, 82, 0.22);
 }
 
@@ -223,6 +229,19 @@ html[data-palette="christmas"][data-theme="midnight"] {
     outline-offset: 3px;
   }
 
+  .surface-light input,
+  .surface-light select,
+  .surface-light textarea {
+    color-scheme: light;
+    color: var(--night);
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.88;
+    filter: none;
+  }
+
   .surface-light a:focus-visible,
   .surface-light button:focus-visible,
   .surface-light input:focus-visible,
@@ -271,7 +290,7 @@ body.no-scroll {
 
 @media (min-width: 1024px) {
   .display-hero-tilt {
-    transform: rotate(-1.5deg);
+    transform: none;
   }
 }
 
@@ -292,7 +311,6 @@ body.no-scroll {
 
 .accent-word {
   display: inline-block;
-  transform: rotate(-2deg);
   color: var(--halo);
 }
 

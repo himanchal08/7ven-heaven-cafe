@@ -27,16 +27,16 @@ export function SlotWord({
 
   return (
     <span
-      className={`relative inline-flex items-center justify-center overflow-hidden rounded-xl border border-[var(--cherry)]/40 bg-[var(--cherry)]/14 px-4 sm:px-6 py-1.5 sm:py-2 text-[var(--cherry)] align-baseline ${className}`}
+      className={`relative grid w-full overflow-hidden text-[var(--accent-dark)] min-h-[1.35em] place-items-center md:place-items-start ${className}`}
     >
-      <AnimatePresence mode="wait" initial={false}>
+      <AnimatePresence mode="sync" initial={false}>
         <motion.span
           key={words[idx]}
-          initial={prefersReduced ? false : { y: "95%", opacity: 0 }}
+          initial={prefersReduced ? false : { y: "75%", opacity: 0 }}
           animate={{ y: "0%", opacity: 1 }}
-          exit={prefersReduced ? undefined : { y: "-95%", opacity: 0 }}
-          transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
-          className="font-display inline-block whitespace-nowrap leading-[1.12]"
+          exit={prefersReduced ? undefined : { y: "-75%", opacity: 0 }}
+          transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
+          className="col-start-1 row-start-1 font-display inline-block whitespace-nowrap leading-[1.2]"
         >
           {words[idx]}
         </motion.span>

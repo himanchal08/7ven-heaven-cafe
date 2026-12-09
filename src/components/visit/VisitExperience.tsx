@@ -269,10 +269,10 @@ export function VisitExperience() {
                 <span className="text-[var(--buttercream)]/92">
                   MON - SUN · 10:00 AM - 12:00 AM
                 </span>
-                <span className="inline-flex items-center gap-2 text-[var(--cherry)]">
+                <span className="inline-flex items-center gap-2 text-[var(--accent-dark)]">
                   <span
                     aria-hidden="true"
-                    className="h-2 w-2 rounded-full bg-[var(--cherry)]"
+                    className="h-2 w-2 rounded-full bg-[var(--accent-dark)]"
                   />
                   <span>
                     TODAY{clock.mounted && clock.weekday ? ` · ${clock.weekday.toUpperCase()}` : ""}

@@ -378,7 +378,6 @@ export function PipedPageHeadline({
         <g
           strokeLinecap="round"
           strokeLinejoin="round"
-          transform={`rotate(-1.5 ${layout.canvasW / 2} ${layout.canvasH / 2})`}
         >
           {layout.renderedLines.map((line) => (
             <g key={line.lineNum} className="piped-line" data-line={line.lineNum}>

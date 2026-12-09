@@ -6,6 +6,12 @@ import { siteConfig } from "@/config/siteConfig";
 import { IcingButton } from "@/components/ui/IcingButton";
 import { playCandleWhoosh, playPop } from "@/lib/motion/sound";
 import { showToast } from "@/lib/motion/floorStore";
+import {
+  formatIsoDateShort,
+  getIstNow,
+  isPastIstDate,
+  validateIndianPhone,
+} from "@/lib/formValidation";
 
 const OCCASIONS = [
   "Birthday",
@@ -27,6 +33,13 @@ export function CateringInquiryForm() {
   const [details, setDetails] = useState("");
   const [openingWa, setOpeningWa] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [minDate, setMinDate] = useState("");
+  const [phoneTouched, setPhoneTouched] = useState(false);
+  const [dateError, setDateError] = useState("");
+
+  useEffect(() => {
+    setMinDate(getIstNow().todayIso);
+  }, []);
 
   useEffect(() => {
     const onSelectCatering = (e: Event) => {
@@ -43,8 +56,26 @@ export function CateringInquiryForm() {
       window.removeEventListener("7h:select-catering", onSelectCatering);
   }, []);
 
+  const phoneCheck = validateIndianPhone(phone);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setPhoneTouched(true);
+
+    if (!phoneCheck.valid) {
+      showToast(phoneCheck.error);
+      return;
+    }
+
+    const { todayIso } = getIstNow();
+    if (!eventDate || isPastIstDate(eventDate, todayIso)) {
+      const msg = "Please pick today or an upcoming event date.";
+      setDateError(msg);
+      showToast(msg);
+      return;
+    }
+
+    setDateError("");
     playCandleWhoosh();
     setOpeningWa(true);
     setSubmitted(true);
@@ -53,9 +84,9 @@ export function CateringInquiryForm() {
     const message = [
       `Hi 7ven Heaven Cafe! I'd like a catering / bulk dessert quote in Jhansi:`,
       `• Name: ${name}`,
-      `• WhatsApp / Phone: ${phone}`,
+      `• WhatsApp / Phone: ${phoneCheck.formatted}`,
       `• Occasion: ${occasion}`,
-      `• Event Date: ${eventDate}`,
+      `• Event Date: ${formatIsoDateShort(eventDate)}`,
       `• Estimated Guests: ${guestCount}`,
       venueArea ? `• Venue Area: ${venueArea}` : null,
       details ? `• Table Requirements: ${details}` : null,
@@ -99,12 +130,25 @@ export function CateringInquiryForm() {
           </span>
           <input
             type="tel"
+            inputMode="tel"
+            maxLength={16}
             required
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="+91 12345 67898"
+            onBlur={() => setPhoneTouched(true)}
+            aria-invalid={phoneTouched && !phoneCheck.valid}
+            placeholder="+91 98765 43210"
             className={inputUnderline}
           />
+          {phoneTouched && !phoneCheck.valid ? (
+            <span className="mt-1.5 block text-xs font-semibold text-[var(--cherry)]">
+              {phoneCheck.error}
+            </span>
+          ) : phoneCheck.valid ? (
+            <span className="mt-1.5 block font-data text-sm leading-none text-emerald-700">
+              ✓ {phoneCheck.formatted}
+            </span>
+          ) : null}
         </label>
       </div>
 
@@ -131,13 +175,28 @@ export function CateringInquiryForm() {
             04 · Event Date (required)
           </span>
           <input
-            type="text"
+            type="date"
             required
+            min={minDate || undefined}
             value={eventDate}
-            onChange={(e) => setEventDate(e.target.value)}
-            placeholder="dd/mm/yyyy"
-            className={`${inputUnderline} font-data text-xl`}
+            onChange={(e) => {
+              const val = e.target.value;
+              setEventDate(val);
+              const { todayIso } = getIstNow();
+              setDateError(
+                val && isPastIstDate(val, todayIso)
+                  ? "Event date cannot be in the past."
+                  : ""
+              );
+            }}
+            aria-invalid={Boolean(dateError)}
+            className={`${inputUnderline} font-data text-xl text-[var(--night)] [color-scheme:light] cursor-pointer`}
           />
+          {dateError && (
+            <span className="mt-1.5 block text-xs font-semibold text-[var(--cherry)]">
+              {dateError}
+            </span>
+          )}
         </label>
       </div>
 

@@ -84,7 +84,7 @@ export function CakesLookbook() {
 
           <div className="relative flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
             <p
-              className="font-display font-semibold text-[var(--halo)] -rotate-2 leading-[1.15]"
+              className="font-display font-semibold text-[var(--halo)] leading-[1.15]"
               style={{ fontSize: "clamp(1.45rem, 3vw, 2.35rem)" }}
             >
               100% eggless, custom built.

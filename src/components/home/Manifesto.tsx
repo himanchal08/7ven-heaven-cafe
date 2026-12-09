@@ -116,23 +116,19 @@ export function Manifesto() {
           Whatever it is,
         </p>
 
-        <div className="flex flex-col items-center md:items-start gap-4 pt-2">
-          <SlotWord
-            words={OCCASION_SLOTS}
-            intervalMs={2200}
-            className="text-2xl sm:text-4xl md:text-5xl"
-          />
+        <div
+          className="flex flex-col items-center md:items-start gap-2 pt-2"
+          style={{ fontSize: "clamp(1.85rem, 4.1vw, 3.55rem)" }}
+        >
+          <SlotWord words={OCCASION_SLOTS} intervalMs={2200} />
 
-          <span
-            className="relative inline-block font-display text-[var(--halo)] leading-[1.12]"
-            style={{ fontSize: "clamp(2rem, 4.4vw, 3.75rem)" }}
-          >
+          <span className="relative inline-block font-display text-[var(--halo)] leading-[1.15]">
             …deserves cake.
             <svg
               viewBox="0 0 260 22"
               fill="none"
               aria-hidden="true"
-              className="w-full h-4 mt-1 text-[var(--halo)]"
+              className="w-full h-3.5 sm:h-4 mt-1 text-[var(--halo)]"
             >
               <path
                 ref={swipePathRef}
