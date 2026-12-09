@@ -8,6 +8,7 @@ import { siteConfig } from "@/config/siteConfig";
 import { assets } from "@/config/assets";
 import { useIstClock } from "@/lib/motion/useIstClock";
 import { IcingButton } from "@/components/ui/IcingButton";
+import { IcingDripDivider } from "@/components/ui/IcingDripDivider";
 import { showToast } from "@/lib/motion/floorStore";
 import { PipedPageHeadline } from "@/components/PipedPageHeadline";
 import { playPop } from "@/lib/motion/sound";
@@ -544,7 +545,7 @@ export function VisitExperience() {
 
       <section
         aria-label="Best times to visit"
-        className="bg-[var(--night)] text-[var(--buttercream)] py-20 md:py-28 border-b border-[var(--line-dark)]"
+        className="bg-[var(--night)] text-[var(--buttercream)] py-20 md:py-28"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-5 flex flex-col items-center">
@@ -732,6 +733,12 @@ export function VisitExperience() {
           </div>
         </div>
       </section>
+
+      <IcingDripDivider
+        topColor="var(--night)"
+        bottomColor="var(--buttercream)"
+        seed="visit-clock-to-gallery"
+      />
 
       <section
         aria-label="Gallery, amenities, and interactive map"

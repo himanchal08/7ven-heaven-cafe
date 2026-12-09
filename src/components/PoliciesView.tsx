@@ -3,6 +3,7 @@ import { siteConfig } from "@/config/siteConfig";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { LegalTabs } from "@/components/LegalTabs";
+import { IcingDripDivider } from "@/components/ui/IcingDripDivider";
 
 export function PoliciesView() {
   return (
@@ -172,6 +173,12 @@ export function PoliciesView() {
           </div>
         </section>
       </main>
+
+      <IcingDripDivider
+        topColor="var(--buttercream)"
+        bottomColor="var(--night)"
+        seed="policies-to-footer"
+      />
 
       <Footer showGame={false} />
     </div>

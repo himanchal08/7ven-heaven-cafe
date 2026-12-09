@@ -23,6 +23,7 @@ export default function HomePage() {
         <IcingDripDivider
           topColor="var(--night)"
           bottomColor="var(--buttercream)"
+          seed="home-hero-to-staircase"
         />
 
         <Staircase />
@@ -30,6 +31,7 @@ export default function HomePage() {
         <IcingDripDivider
           topColor="var(--buttercream)"
           bottomColor="var(--night)"
+          seed="home-staircase-to-wonders"
         />
 
         <SevenWonders />
@@ -39,6 +41,7 @@ export default function HomePage() {
         <IcingDripDivider
           topColor="var(--night)"
           bottomColor="var(--buttercream)"
+          seed="home-manifesto-to-builder"
         />
 
         <CakeBuilder />
@@ -48,6 +51,7 @@ export default function HomePage() {
         <IcingDripDivider
           topColor="var(--buttercream)"
           bottomColor="var(--night)"
+          seed="home-receipts-to-visit"
         />
 
         <FindHeaven />
@@ -55,6 +59,7 @@ export default function HomePage() {
         <IcingDripDivider
           topColor="var(--night)"
           bottomColor="var(--buttercream)"
+          seed="home-visit-to-faq"
         />
 
         <section
@@ -90,6 +95,7 @@ export default function HomePage() {
         <IcingDripDivider
           topColor="var(--buttercream)"
           bottomColor="var(--night)"
+          seed="home-faq-to-footer"
         />
       </main>
 

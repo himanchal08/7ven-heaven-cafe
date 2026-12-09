@@ -15,6 +15,7 @@ import {
 import { siteConfig } from "@/config/siteConfig";
 import { PipedPageHeadline } from "@/components/PipedPageHeadline";
 import { IcingButton } from "@/components/ui/IcingButton";
+import { IcingDripDivider } from "@/components/ui/IcingDripDivider";
 import { playPop } from "@/lib/motion/sound";
 
 export function CakesLookbook() {
@@ -71,7 +72,7 @@ export function CakesLookbook() {
         data-floor="03"
         data-floor-label="THE LOOKBOOK"
         aria-label="Custom Cake Lookbook Hero"
-        className="relative bg-after-hours text-[var(--buttercream)] pt-28 md:pt-36 pb-14 md:pb-18 border-b border-[var(--line-dark)] overflow-x-clip"
+        className="relative bg-after-hours text-[var(--buttercream)] pt-28 md:pt-36 pb-14 md:pb-18 overflow-x-clip"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 text-center flex flex-col items-center space-y-4">
           <PipedPageHeadline
@@ -121,6 +122,12 @@ export function CakesLookbook() {
           </div>
         </div>
       </section>
+
+      <IcingDripDivider
+        topColor="var(--night)"
+        bottomColor="var(--buttercream)"
+        seed="cakes-hero-to-gallery"
+      />
 
       <section
         aria-label="Filterable Custom Cake Gallery"
@@ -273,9 +280,15 @@ export function CakesLookbook() {
         </div>
       </section>
 
+      <IcingDripDivider
+        topColor="var(--buttercream)"
+        bottomColor="var(--night)"
+        seed="cakes-gallery-to-cta"
+      />
+
       <section
         aria-label="Send your Pinterest or Instagram cake reference"
-        className="bg-[var(--night)] text-[var(--buttercream)] border-t border-[var(--line-dark)] py-16 md:py-24"
+        className="bg-[var(--night)] text-[var(--buttercream)] py-16 md:py-24"
       >
         <div className="mx-auto max-w-4xl px-5 sm:px-8 flex flex-col items-center text-center gap-5">
           <h2 className="font-display text-2xl sm:text-4xl leading-[1.12] text-[var(--buttercream)]">

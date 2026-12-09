@@ -6,6 +6,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { MenuCatalog } from "@/components/MenuCatalog";
 import { IcingButton } from "@/components/ui/IcingButton";
+import { IcingDripDivider } from "@/components/ui/IcingDripDivider";
 
 export const metadata: Metadata = {
   title: "Menu & INR Prices | 7ven Heaven Cafe, Civil Lines, Jhansi",
@@ -97,9 +98,15 @@ export default function MenuPage() {
 
         <MenuCatalog />
 
+        <IcingDripDivider
+          topColor="var(--buttercream)"
+          bottomColor="var(--night)"
+          seed="menu-to-studio-cta"
+        />
+
         <section
           aria-label="Custom cake studio callout"
-          className="bg-[#150D18] text-[var(--buttercream)] border-t border-[var(--line-dark)] py-12 md:py-16"
+          className="bg-[#150D18] text-[var(--buttercream)] py-12 md:py-16"
         >
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
             <div className="space-y-2">

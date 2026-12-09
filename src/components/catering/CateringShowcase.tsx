@@ -253,7 +253,7 @@ export function CateringShowcase() {
       <section
         data-piping-strip
         aria-label="Event booking steps"
-        className="border-b border-[var(--line-dark)] bg-[var(--night-deep)]/65 py-8 md:py-10"
+        className="bg-[var(--night)] py-8 md:py-10"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 flex flex-col lg:flex-row items-center justify-between gap-6">
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-3">

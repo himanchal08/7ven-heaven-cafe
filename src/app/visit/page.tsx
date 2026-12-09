@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { VisitExperience } from "@/components/visit/VisitExperience";
+import { IcingDripDivider } from "@/components/ui/IcingDripDivider";
 
 export const metadata: Metadata = {
   title: "Visit & Directions | 7ven Heaven Cafe, Civil Lines, Jhansi",
@@ -40,6 +41,12 @@ export default function VisitPage() {
 
       <main className="flex-1">
         <VisitExperience />
+
+        <IcingDripDivider
+          topColor="var(--buttercream)"
+          bottomColor="var(--night)"
+          seed="visit-gallery-to-footer"
+        />
       </main>
 
       <Footer showGame={false} />

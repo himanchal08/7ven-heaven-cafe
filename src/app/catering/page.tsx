@@ -4,6 +4,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CateringShowcase } from "@/components/catering/CateringShowcase";
 import { CateringInquiryForm } from "@/components/CateringInquiryForm";
+import { IcingDripDivider } from "@/components/ui/IcingDripDivider";
 
 export const metadata: Metadata = {
   title: "Event Catering & Bulk Cakes | 7ven Heaven Cafe, Jhansi",
@@ -42,6 +43,12 @@ export default function CateringPage() {
       <main className="flex-1">
         <CateringShowcase />
 
+        <IcingDripDivider
+          topColor="var(--night)"
+          bottomColor="var(--buttercream)"
+          seed="catering-showcase-to-form"
+        />
+
         <section
           id="catering-form"
           aria-label="Catering inquiry form"
@@ -67,6 +74,12 @@ export default function CateringPage() {
             <CateringInquiryForm />
           </div>
         </section>
+
+        <IcingDripDivider
+          topColor="var(--buttercream)"
+          bottomColor="var(--night)"
+          seed="catering-form-to-footer"
+        />
       </main>
 
       <Footer showGame={false} />
