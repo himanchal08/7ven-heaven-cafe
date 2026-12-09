@@ -567,14 +567,8 @@ html[data-theme="midnight"] .candle-glow-text {
 }
 
 .menu-row-link {
-  border-bottom: 1px solid var(--line-light);
-  transition: border-color 220ms ease;
-}
-
-.menu-row-link:hover,
-.menu-row-link:focus-within,
-.menu-row-link[data-selected="true"] {
-  border-bottom-color: var(--accent-light, var(--cherry));
+  border-radius: 1rem;
+  transition: background-color 200ms ease;
 }
 
 .menu-row-title {

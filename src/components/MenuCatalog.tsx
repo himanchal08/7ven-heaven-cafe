@@ -159,9 +159,9 @@ export function MenuCatalog() {
     >
       {/* Mobile-only non-sticky search so the sticky bar stays slim while scrolling */}
       <div className="lg:hidden mx-auto max-w-[1440px] px-5 sm:px-8 pb-3">
-        <div className="relative w-full">
+        <div className="relative w-full rounded-full bg-night/[0.05] px-4 transition-shadow focus-within:ring-2 focus-within:ring-[var(--cherry)]/30">
           <Search
-            className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 w-4 h-4 text-night/55"
+            className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-night/55"
             strokeWidth={2}
           />
           <input
@@ -170,14 +170,14 @@ export function MenuCatalog() {
             onChange={(e) => handleSearchChange(e.target.value)}
             placeholder="Search flavours, brownies, pizzas, shakes..."
             aria-label="Search flavours or bites"
-            className="w-full border-b border-night/30 bg-transparent pl-7 pr-8 py-2 font-body text-sm font-semibold text-night placeholder:text-night/45 focus:border-[var(--cherry)] focus:outline-none transition-colors"
+            className="w-full bg-transparent pl-7 pr-7 py-2.5 font-body text-sm font-semibold text-night placeholder:text-night/45 focus:outline-none"
           />
           {query && (
             <button
               type="button"
               aria-label="Clear search"
               onClick={() => setQuery("")}
-              className="absolute right-0 top-1/2 -translate-y-1/2 p-1.5 text-night/60 hover:text-night cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-night/60 hover:text-night cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -186,7 +186,7 @@ export function MenuCatalog() {
       </div>
 
       {/* Slim sticky category rail (inline search added on desktop lg+) */}
-      <div className="sticky top-[64px] md:top-[72px] z-30 bg-[var(--buttercream)]/95 backdrop-blur-md border-y border-dashed border-night/22">
+      <div className="sticky top-[64px] md:top-[72px] z-30 bg-[var(--buttercream)]/92 backdrop-blur-md shadow-[0_12px_28px_-22px_rgba(21,13,24,0.22)]">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-2.5 lg:py-3 flex items-center justify-between gap-4">
           <div
             role="tablist"
@@ -242,9 +242,9 @@ export function MenuCatalog() {
             })}
           </div>
 
-          <div className="hidden lg:block relative w-64 xl:w-72 shrink-0">
+          <div className="hidden lg:block relative w-64 xl:w-72 shrink-0 rounded-full bg-night/[0.05] px-3.5 transition-shadow focus-within:ring-2 focus-within:ring-[var(--cherry)]/30">
             <Search
-              className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-night/50"
+              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-night/50"
               strokeWidth={2}
             />
             <input
@@ -253,14 +253,14 @@ export function MenuCatalog() {
               onChange={(e) => handleSearchChange(e.target.value)}
               placeholder="Filter flavours or bites..."
               aria-label="Filter flavours or bites"
-              className="w-full border-b border-night/30 bg-transparent pl-6 pr-7 py-1.5 font-body text-sm font-semibold text-night placeholder:text-night/45 focus:border-[var(--cherry)] focus:outline-none transition-colors"
+              className="w-full bg-transparent pl-6 pr-6 py-2 font-body text-sm font-semibold text-night placeholder:text-night/45 focus:outline-none"
             />
             {query && (
               <button
                 type="button"
                 aria-label="Clear search"
                 onClick={() => setQuery("")}
-                className="absolute right-0 top-1/2 -translate-y-1/2 p-1 text-night/55 hover:text-night cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-night/55 hover:text-night cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -271,7 +271,7 @@ export function MenuCatalog() {
 
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 pt-8 md:pt-12">
         {visibleSections.length === 0 ? (
-          <div className="mx-auto max-w-md border border-night/20 bg-[var(--buttercream)] rounded-xl p-8 sm:p-10 text-center space-y-4">
+          <div className="mx-auto max-w-md rounded-3xl bg-night/[0.04] p-8 sm:p-10 text-center space-y-4">
             <p className="font-display text-2xl sm:text-3xl leading-[1.15] text-night">
               NO MATCHES FOR “{query}”
             </p>
@@ -293,17 +293,17 @@ export function MenuCatalog() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-start">
             <div className="lg:col-span-7 space-y-10 sm:space-y-12">
               {visibleSections.map(({ category, note, items }) => (
-                <div key={category} className="space-y-2">
-                  <div className="flex flex-col sm:flex-row items-center sm:items-baseline justify-between gap-1 pb-3 border-b border-night/25 text-center sm:text-left">
+                <div key={category} className="space-y-2.5">
+                  <div className="flex flex-col sm:flex-row items-center sm:items-center justify-between gap-2 pb-2 text-center sm:text-left">
                     <h2 className="font-display text-2xl sm:text-3xl leading-[1.12] text-night">
                       {category}
                     </h2>
-                    <span className="font-data text-base sm:text-lg leading-none tracking-[0.08em] text-night/60">
+                    <span className="rounded-full bg-night/[0.055] px-3.5 py-1 font-data text-sm sm:text-base leading-none tracking-[0.08em] text-night/70">
                       {note}
                     </span>
                   </div>
 
-                  <div>
+                  <div className="space-y-1">
                     {items.map((item) => {
                       const isSelected = activeItem.id === item.id;
                       const isMobileExpanded = expandedMobileId === item.id;
@@ -316,9 +316,13 @@ export function MenuCatalog() {
                           data-selected={isSelected ? "true" : "false"}
                           onMouseEnter={() => setActiveId(item.id)}
                           onFocus={() => setActiveId(item.id)}
-                          className="menu-row-link group"
+                          className={`menu-row-link group px-3 sm:px-4 transition-colors ${
+                            isSelected
+                              ? "bg-[var(--cherry)]/[0.065]"
+                              : "hover:bg-night/[0.035]"
+                          }`}
                         >
-                          <div className="flex items-center justify-between gap-2 sm:gap-3 py-3.5 sm:py-4">
+                          <div className="flex items-center justify-between gap-2 sm:gap-3 py-3 sm:py-3.5">
                             <button
                               type="button"
                               onClick={() => {
@@ -329,45 +333,43 @@ export function MenuCatalog() {
                                 );
                               }}
                               aria-expanded={isMobileExpanded}
-                              className="flex flex-1 min-w-0 items-center text-left gap-2.5 cursor-pointer"
+                              className="flex flex-1 min-w-0 items-center justify-between text-left gap-3 cursor-pointer"
                             >
-                              <img
-                                src="/assets/svgs/icon-eggless-veg.svg"
-                                alt="100% Eggless"
-                                className="w-3.5 h-3.5 shrink-0"
-                              />
-                              <span className="min-w-0 flex-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                                <span
-                                  className={`menu-row-title text-base sm:text-lg leading-[1.28] ${
-                                    isSelected
-                                      ? "text-[var(--cherry)]"
-                                      : "text-night"
-                                  }`}
-                                >
-                                  {item.name}
-                                </span>
-                                {weightLabel && (
-                                  <span className="hidden sm:inline font-data text-sm leading-none tracking-[0.05em] text-night/55 shrink-0">
-                                    {weightLabel.toUpperCase()}
+                              <span className="flex items-center min-w-0 gap-2.5">
+                                <img
+                                  src="/assets/svgs/icon-eggless-veg.svg"
+                                  alt="100% Eggless"
+                                  className="w-3.5 h-3.5 shrink-0"
+                                />
+                                <span className="min-w-0 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                                  <span
+                                    className={`menu-row-title text-base sm:text-lg leading-[1.28] ${
+                                      isSelected
+                                        ? "text-[var(--cherry)]"
+                                        : "text-night"
+                                    }`}
+                                  >
+                                    {item.name}
                                   </span>
-                                )}
+                                  {weightLabel && (
+                                    <span className="hidden sm:inline font-data text-sm leading-none tracking-[0.05em] text-night/55 shrink-0">
+                                      {weightLabel.toUpperCase()}
+                                    </span>
+                                  )}
+                                </span>
                               </span>
 
-                              <span
-                                aria-hidden="true"
-                                className="hidden sm:block flex-1 min-w-[20px] max-w-[140px] border-b border-dotted border-night/35 mx-1"
-                              />
-
-                              <span className="font-data text-2xl sm:text-[1.6rem] leading-none text-night tabular-nums shrink-0 pl-1">
-                                {formatInrPrice(item)}
+                              <span className="flex items-center gap-1.5 shrink-0">
+                                <span className="font-data text-2xl sm:text-[1.6rem] leading-none text-night tabular-nums">
+                                  {formatInrPrice(item)}
+                                </span>
+                                <ChevronDown
+                                  aria-hidden="true"
+                                  className={`lg:hidden w-4 h-4 shrink-0 text-night/55 transition-transform duration-200 ${
+                                    isMobileExpanded ? "rotate-180" : ""
+                                  }`}
+                                />
                               </span>
-
-                              <ChevronDown
-                                aria-hidden="true"
-                                className={`lg:hidden w-4 h-4 shrink-0 text-night/55 transition-transform duration-200 ml-1 ${
-                                  isMobileExpanded ? "rotate-180" : ""
-                                }`}
-                              />
                             </button>
 
                             <a
@@ -453,9 +455,9 @@ export function MenuCatalog() {
             >
               <div
                 data-cursor="taste →"
-                className="overflow-hidden border border-night/18 bg-[var(--buttercream)] shadow-[0_24px_56px_-30px_rgba(0,0,0,0.28)]"
+                className="overflow-hidden rounded-3xl bg-night/[0.04] shadow-[0_24px_56px_-28px_rgba(0,0,0,0.22)]"
               >
-                <div className="flex items-center justify-between border-b border-night/14 px-5 py-3 font-data text-base leading-none tracking-[0.08em] text-night/70">
+                <div className="flex items-center justify-between px-6 py-3.5 font-data text-base leading-none tracking-[0.08em] text-night/70">
                   <span>{activeItem.category.toUpperCase()}</span>
                   <span>{activeMetaLabel.toUpperCase()}</span>
                 </div>
@@ -553,7 +555,7 @@ export function MenuCatalog() {
                   </AnimatePresence>
                 </div>
 
-                <div className="border-t border-night/14 p-6 space-y-4">
+                <div className="p-6 space-y-4">
                   <div className="flex items-baseline justify-between gap-4">
                     <h3 className="font-display text-2xl leading-[1.18] text-night">
                       {activeItem.name}
@@ -567,7 +569,7 @@ export function MenuCatalog() {
                     {activeItem.description}
                   </p>
 
-                  <div className="flex items-center justify-between gap-3 pt-4 border-t border-dashed border-night/18">
+                  <div className="flex items-center justify-between gap-3 pt-2">
                     <span className="inline-flex items-center gap-1.5 font-data text-base leading-none tracking-[0.08em] text-night/65">
                       <img
                         src="/assets/svgs/icon-eggless-veg.svg"
