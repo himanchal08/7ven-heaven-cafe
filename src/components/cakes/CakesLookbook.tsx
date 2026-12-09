@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import gsap from "gsap";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ExternalLink, MessageCircle } from "lucide-react";
 import {
   CAKE_LOOKBOOK_DESIGNS,
@@ -21,152 +20,116 @@ import { playPop } from "@/lib/motion/sound";
 
 interface LookbookCardProps {
   design: LookbookDesign;
+  index: number;
   prefersReduced: boolean;
   whatsAppHref: string;
 }
 
 function LookbookCard({
   design,
+  index,
   prefersReduced,
   whatsAppHref,
 }: LookbookCardProps) {
-  const tiltRef = useRef<HTMLDivElement>(null);
   const hoverTheme = getDishHoverTheme(
     `${design.id} ${design.title} ${design.studioPreset.sponge} ${design.studioPreset.frosting} ${design.studioPreset.topping}`
   );
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (prefersReduced || !tiltRef.current) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    const rx = (-py * 15).toFixed(2);
-    const ry = (px * 17).toFixed(2);
-    tiltRef.current.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(18px) scale(1.06)`;
-  };
-
-  const handleMouseLeave = () => {
-    if (!tiltRef.current) return;
-    tiltRef.current.style.transform =
-      "perspective(900px) rotateX(0deg) rotateY(0deg) translateZ(0px) scale(1)";
-  };
-
   return (
     <motion.article
-      layout={!prefersReduced}
-      initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+      initial={prefersReduced ? false : { opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={prefersReduced ? undefined : { opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative flex flex-col items-center justify-between gap-5 px-6 sm:px-8 py-10 sm:py-12 border-b border-[var(--line-light)] md:border-r md:[&:nth-child(2n)]:border-r-0 lg:[&:nth-child(2n)]:border-r lg:[&:nth-child(3n)]:border-r-0 text-center"
+      transition={
+        prefersReduced
+          ? { duration: 0 }
+          : {
+              duration: 0.28,
+              delay: Math.min(index * 0.035, 0.2),
+              ease: [0.16, 1, 0.3, 1],
+            }
+      }
+      className="group relative flex flex-col items-center justify-between gap-5 rounded-3xl bg-night/[0.04] hover:bg-night/[0.065] p-6 sm:p-7 text-center transition-all duration-300 hover:-translate-y-1 shadow-[0_14px_38px_-28px_rgba(21,13,24,0.28)]"
     >
       <div
         data-cursor="taste →"
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        className="relative flex h-64 w-full items-center justify-center overflow-hidden rounded-xl transition-colors duration-500 [perspective:900px]"
+        className="relative flex h-60 w-full items-center justify-center overflow-hidden rounded-2xl"
+        style={{
+          background: design.isCutout
+            ? hoverTheme.hoverGradient
+            : "var(--night)",
+        }}
       >
-        {/* Ingredient-matched flavour background fade-in inside the image stage only */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 group-focus-within:opacity-100"
-          style={{ background: hoverTheme.hoverGradient }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-90 group-focus-within:opacity-90"
-          style={{ background: hoverTheme.spotGlow }}
-        />
+        {design.isCutout && (
+          <>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-85"
+              style={{ background: hoverTheme.spotGlow }}
+            />
+            <div
+              aria-hidden="true"
+              style={{ animationDuration: "4.5s", animationDelay: "0s" }}
+              className="pointer-events-none absolute top-3 left-3.5 z-20 animate-float-slow"
+            >
+              <img
+                src={hoverTheme.garnishes[0]}
+                alt=""
+                aria-hidden="true"
+                draggable={false}
+                className="w-11 h-11 object-contain opacity-90 -rotate-12 drop-shadow-[0_10px_14px_rgba(0,0,0,0.35)]"
+              />
+            </div>
+            <div
+              aria-hidden="true"
+              style={{ animationDuration: "5.2s", animationDelay: "0.9s" }}
+              className="pointer-events-none absolute bottom-3 right-3.5 z-20 animate-float-slow"
+            >
+              <img
+                src={hoverTheme.garnishes[1]}
+                alt=""
+                aria-hidden="true"
+                draggable={false}
+                className="w-11 h-11 object-contain opacity-90 rotate-12 drop-shadow-[0_10px_14px_rgba(0,0,0,0.35)]"
+              />
+            </div>
+          </>
+        )}
 
-        <div
-          aria-hidden="true"
-          style={{ animationDuration: "4.5s", animationDelay: "0s" }}
-          className="pointer-events-none absolute top-3 left-4 z-20 animate-float-slow"
-        >
-          <img
-            src={hoverTheme.garnishes[0]}
-            alt=""
-            aria-hidden="true"
-            draggable={false}
-            className="w-13 h-13 object-contain opacity-0 scale-50 -rotate-12 transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:-rotate-6 drop-shadow-[0_12px_18px_rgba(0,0,0,0.45)]"
-          />
-        </div>
-        <div
-          aria-hidden="true"
-          style={{ animationDuration: "5.2s", animationDelay: "0.8s" }}
-          className="pointer-events-none absolute top-3 right-4 z-20 animate-float-slow"
-        >
-          <img
-            src={hoverTheme.garnishes[1]}
-            alt=""
-            aria-hidden="true"
-            draggable={false}
-            className="w-12 h-12 object-contain opacity-0 scale-50 rotate-12 transition-all duration-500 delay-75 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:rotate-12 drop-shadow-[0_12px_18px_rgba(0,0,0,0.45)]"
-          />
-        </div>
-        <div
-          aria-hidden="true"
-          style={{ animationDuration: "4.8s", animationDelay: "1.5s" }}
-          className="pointer-events-none absolute bottom-2 right-5 z-20 animate-float-slow"
-        >
-          <img
-            src={hoverTheme.garnishes[2]}
-            alt=""
-            aria-hidden="true"
-            draggable={false}
-            className="w-13 h-13 object-contain opacity-0 scale-50 rotate-6 transition-all duration-500 delay-100 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:translate-x-1 group-hover:translate-y-1 group-hover:rotate-12 drop-shadow-[0_12px_18px_rgba(0,0,0,0.45)]"
-          />
-        </div>
-
-        <div
-          ref={tiltRef}
-          className="relative z-10 flex h-full w-full items-center justify-center transition-transform duration-200 ease-out will-change-transform [transform-style:preserve-3d]"
-        >
-          <img
-            src={design.image}
-            alt={design.alt}
-            loading="lazy"
-            draggable={false}
-            className={
-              design.isCutout
-                ? "h-60 w-auto max-w-full object-contain [filter:drop-shadow(0_16px_26px_rgba(21,13,24,0.28))] group-hover:[filter:drop-shadow(0_24px_34px_rgba(0,0,0,0.55))]"
-                : "h-56 w-full max-w-[340px] object-cover border border-night/18 group-hover:border-[var(--halo)]/50"
-            }
-          />
-        </div>
+        <img
+          src={design.image}
+          alt={design.alt}
+          loading="lazy"
+          draggable={false}
+          className={
+            design.isCutout
+              ? "relative z-10 h-52 w-auto max-w-[84%] object-contain [filter:drop-shadow(0_16px_26px_rgba(0,0,0,0.34))] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+              : "relative z-10 h-full w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+          }
+        />
       </div>
 
       <div className="space-y-2">
+        <span className="inline-block rounded-full bg-night/[0.06] px-3 py-1 font-data text-sm leading-none tracking-[0.06em] text-[var(--cherry)]">
+          {design.flipLabel}
+        </span>
+
         <h2
-          className="font-display font-semibold text-night leading-[1.15]"
+          className="font-display font-semibold text-night leading-[1.16]"
           style={{ fontSize: "1.45rem" }}
         >
           {design.title}
         </h2>
 
-        <div
-          style={{ perspective: "560px" }}
-          className="h-6 overflow-hidden flex items-center justify-center"
-        >
-          <div className="relative grid transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] [transform-style:preserve-3d] group-hover:[transform:rotateX(180deg)] group-focus-within:[transform:rotateX(180deg)]">
-            <span className="col-start-1 row-start-1 font-data text-lg sm:text-xl leading-none tracking-[0.06em] text-[#6B5852] [backface-visibility:hidden] whitespace-nowrap">
-              {design.priceLabel}
-            </span>
-            <span
-              aria-hidden="true"
-              className="col-start-1 row-start-1 font-data text-base sm:text-lg leading-none tracking-[0.06em] text-[var(--cherry)] [backface-visibility:hidden] [transform:rotateX(180deg)] whitespace-nowrap"
-            >
-              {design.flipLabel}
-            </span>
-          </div>
-        </div>
+        <p className="font-data text-xl leading-none tracking-[0.06em] text-night/80 tabular-nums">
+          {design.priceLabel}
+        </p>
 
-        <p className="font-scribble text-lg leading-[1.25] text-[#6B5852]">
+        <p className="font-scribble text-lg leading-[1.25] text-[var(--muted-on-light)]">
           &ldquo;{design.note}&rdquo;
         </p>
       </div>
 
-      <div className="flex flex-col items-center gap-3 pt-1">
+      <div className="flex flex-col items-center gap-3 pt-1 w-full">
         <Link
           href={`/?flavour=${design.flavourParam}#order-cake`}
           onClick={() => playPop()}
@@ -180,7 +143,7 @@ function LookbookCard({
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => playPop()}
-          className="inline-flex items-center justify-center gap-2 rounded-full border border-night/25 bg-transparent px-5 py-2.5 font-display font-semibold text-xs sm:text-sm text-night transition-all duration-200 group-hover:bg-[var(--cherry)] group-hover:border-[var(--cherry)] group-hover:text-[var(--buttercream)] group-hover:shadow-[0_4px_0_var(--cherry-deep)] group-focus-within:bg-[var(--cherry)] group-focus-within:border-[var(--cherry)] group-focus-within:text-[var(--buttercream)] group-focus-within:shadow-[0_4px_0_var(--cherry-deep)] hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--buttercream)] px-5 py-2.5 font-display font-semibold text-xs sm:text-sm text-night shadow-[0_2px_10px_rgba(21,13,24,0.08)] transition-all duration-200 group-hover:bg-[var(--cherry)] group-hover:text-[var(--buttercream)] group-hover:shadow-[0_4px_0_var(--cherry-deep)] group-focus-within:bg-[var(--cherry)] group-focus-within:text-[var(--buttercream)] group-focus-within:shadow-[0_4px_0_var(--cherry-deep)] hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95"
         >
           <span>Order this on WhatsApp</span>
           <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.5} />
@@ -192,34 +155,23 @@ function LookbookCard({
 
 export function CakesLookbook() {
   const prefersReduced = useReducedMotion();
-  const heroArrowRef = useRef<SVGPathElement>(null);
-  const heroHeadRef = useRef<SVGPathElement>(null);
   const [activeCategory, setActiveCategory] = useState<LookbookCategory>("All");
 
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const paths = [heroArrowRef.current, heroHeadRef.current].filter(
-      Boolean
-    ) as SVGPathElement[];
-
-    paths.forEach((p) => {
-      const len = p.getTotalLength();
-      gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
-    });
-
-    const ctx = gsap.context(() => {
-      if (paths.length > 0) {
-        gsap.to(paths, {
-          strokeDashoffset: 0,
-          duration: 0.72,
-          stagger: 0.14,
-          delay: 0.25,
-          ease: "power2.out",
-        });
+  const categoryCounts = useMemo(() => {
+    const counts: Record<LookbookCategory, number> = {
+      All: CAKE_LOOKBOOK_DESIGNS.length,
+      Birthdays: 0,
+      Anniversary: 0,
+      "Kids 3D": 0,
+      "Photo Cakes": 0,
+      "Multi-Tier": 0,
+    };
+    for (const design of CAKE_LOOKBOOK_DESIGNS) {
+      for (const cat of design.categories) {
+        counts[cat] = (counts[cat] ?? 0) + 1;
       }
-    });
-
-    return () => ctx.revert();
+    }
+    return counts;
   }, []);
 
   const visibleDesigns = useMemo(() => {
@@ -244,9 +196,9 @@ export function CakesLookbook() {
         data-floor="02"
         data-floor-label="THE LOOKBOOK"
         aria-label="Custom Cake Lookbook Hero"
-        className="relative bg-after-hours text-[var(--buttercream)] pt-28 md:pt-36 pb-14 md:pb-18 overflow-x-clip"
+        className="relative bg-[var(--night)] text-[var(--buttercream)] pt-22 md:pt-28 pb-10 md:pb-12 overflow-x-clip"
       >
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 text-center flex flex-col items-center space-y-4">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 text-center flex flex-col items-center space-y-3">
           <PipedPageHeadline
             lines={["THE LOOKBOOK"]}
             surface="dark"
@@ -257,29 +209,27 @@ export function CakesLookbook() {
           <div className="relative flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
             <p
               className="font-display font-semibold text-[var(--halo)] leading-[1.15]"
-              style={{ fontSize: "clamp(1.45rem, 3vw, 2.35rem)" }}
+              style={{ fontSize: "clamp(1.4rem, 2.8vw, 2.2rem)" }}
             >
               100% eggless, custom built.
             </p>
 
             <div className="flex items-center gap-2 text-[var(--halo)] sm:pl-2">
               <svg
-                width="36"
-                height="28"
+                width="34"
+                height="26"
                 viewBox="0 0 36 28"
                 fill="none"
                 aria-hidden="true"
                 className="hidden sm:block shrink-0"
               >
                 <path
-                  ref={heroArrowRef}
                   d="M 32 24 C 20 22, 10 15, 6 4"
                   stroke="currentColor"
                   strokeWidth="1.9"
                   strokeLinecap="round"
                 />
                 <path
-                  ref={heroHeadRef}
                   d="M 2 9 L 5.5 3.5 L 11 6.5"
                   stroke="currentColor"
                   strokeWidth="1.9"
@@ -305,7 +255,7 @@ export function CakesLookbook() {
         aria-label="Filterable Custom Cake Gallery"
         className="surface-light relative bg-[var(--buttercream)] text-night"
       >
-        <div className="sticky top-[64px] md:top-[72px] z-30 backdrop-blur-md bg-buttercream/92 border-b border-[var(--line-light)]">
+        <div className="sticky top-[64px] md:top-[72px] z-30 backdrop-blur-md bg-[var(--buttercream)]/95">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-3 flex items-center justify-start sm:justify-center">
             <div
               role="tablist"
@@ -314,6 +264,7 @@ export function CakesLookbook() {
             >
               {LOOKBOOK_CATEGORIES.map((category, idx) => {
                 const isActive = activeCategory === category;
+                const count = categoryCounts[category];
                 return (
                   <React.Fragment key={category}>
                     <button
@@ -324,13 +275,16 @@ export function CakesLookbook() {
                         playPop();
                         setActiveCategory(category);
                       }}
-                      className={`relative shrink-0 px-2 py-2 font-data text-lg sm:text-xl leading-none tracking-[0.06em] transition-colors cursor-pointer ${
+                      className={`relative shrink-0 px-2 py-2 font-data text-lg sm:text-xl leading-none tracking-[0.06em] transition-colors cursor-pointer whitespace-nowrap ${
                         isActive
                           ? "text-night"
                           : "text-night/58 hover:text-night"
                       }`}
                     >
-                      {LOOKBOOK_TAB_LABELS[category]}
+                      <span>{LOOKBOOK_TAB_LABELS[category]}</span>
+                      <span className="ml-1 text-sm text-night/45">
+                        ({count})
+                      </span>
                       {isActive && (
                         <motion.span
                           layoutId="lookbookFilterUnderline"
@@ -358,22 +312,21 @@ export function CakesLookbook() {
           </div>
         </div>
 
-        <div className="mx-auto max-w-[1440px]">
-          <motion.div
-            layout={!prefersReduced}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-b border-[var(--line-light)]"
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-10 sm:py-14">
+          <div
+            key={activeCategory}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
           >
-            <AnimatePresence mode="popLayout">
-              {visibleDesigns.map((design) => (
-                <LookbookCard
-                  key={design.id}
-                  design={design}
-                  prefersReduced={Boolean(prefersReduced)}
-                  whatsAppHref={buildWhatsAppOrder(design)}
-                />
-              ))}
-            </AnimatePresence>
-          </motion.div>
+            {visibleDesigns.map((design, idx) => (
+              <LookbookCard
+                key={design.id}
+                design={design}
+                index={idx}
+                prefersReduced={Boolean(prefersReduced)}
+                whatsAppHref={buildWhatsAppOrder(design)}
+              />
+            ))}
+          </div>
         </div>
       </section>
 
