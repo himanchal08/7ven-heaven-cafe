@@ -7,6 +7,7 @@ import { ArrowRight } from "lucide-react";
 import { assets } from "@/config/assets";
 import { IcingButton } from "@/components/ui/IcingButton";
 import { scrollToTarget } from "@/lib/motion/MotionProvider";
+import { PipedPageHeadline } from "@/components/PipedPageHeadline";
 import { playPop } from "@/lib/motion/sound";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -157,20 +158,21 @@ export function CateringShowcase() {
         className="relative bg-after-hours pt-28 md:pt-32 pb-12 md:pb-16"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-5 text-center lg:text-left">
-          <h1 className="candle-glow-text leading-[1.04]">
+          <div className="flex flex-col lg:flex-row items-center lg:items-center justify-center lg:justify-start gap-2 sm:gap-5">
+            <PipedPageHeadline
+              lines={["BIG DAYS"]}
+              srText="BIG DAYS sweetened."
+              surface="dark"
+              align="center"
+              className="max-w-[540px] mx-auto lg:mx-0 shrink-0"
+            />
             <span
-              className="font-display text-[var(--buttercream)] mr-3 sm:mr-5"
-              style={{ fontSize: "clamp(2.6rem, 6.4vw, 5.5rem)" }}
-            >
-              BIG DAYS
-            </span>
-            <span
-              className="font-display accent-word"
-              style={{ fontSize: "clamp(2.3rem, 5.6vw, 4.8rem)" }}
+              className="font-display accent-word leading-[1.04]"
+              style={{ fontSize: "clamp(2.3rem, 5.4vw, 4.4rem)" }}
             >
               sweetened.
             </span>
-          </h1>
+          </div>
 
           <div className="space-y-2 max-w-2xl mx-auto lg:mx-0">
             <p className="text-lead text-[var(--buttercream)]/92 mx-auto lg:mx-0">

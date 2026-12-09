@@ -9,6 +9,7 @@ import { assets } from "@/config/assets";
 import { useIstClock } from "@/lib/motion/useIstClock";
 import { IcingButton } from "@/components/ui/IcingButton";
 import { showToast } from "@/lib/motion/floorStore";
+import { PipedPageHeadline } from "@/components/PipedPageHeadline";
 import { playPop } from "@/lib/motion/sound";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -213,12 +214,12 @@ export function VisitExperience() {
               <span className="inline-block font-data text-lg leading-none tracking-[0.08em] text-[var(--muted-on-dark)]">
                 04 / THE DESCENT · VISIT US
               </span>
-              <h1
-                className="font-display candle-glow-text text-[var(--buttercream)] leading-[1.04]"
-                style={{ fontSize: "clamp(2.6rem, 6vw, 5.2rem)" }}
-              >
-                FIND HEAVEN
-              </h1>
+              <PipedPageHeadline
+                lines={["FIND HEAVEN"]}
+                surface="dark"
+                align="center"
+                className="max-w-[580px] mx-auto lg:mx-0"
+              />
               <p className="font-display text-xl sm:text-2xl leading-[1.22] text-[var(--halo)]">
                 opposite Pramod Petrol Pump, Civil Lines
               </p>

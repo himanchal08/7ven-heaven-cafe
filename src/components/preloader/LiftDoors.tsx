@@ -25,6 +25,7 @@ export function LiftDoors() {
     openedRef.current = true;
     try {
       window.sessionStorage.setItem("7h_lift_seen", "1");
+      (window as Window & { __7hDoorsOpened?: boolean }).__7hDoorsOpened = true;
     } catch {
     }
     playLiftDing();
@@ -50,6 +51,7 @@ export function LiftDoors() {
 
   useEffect(() => {
     if (prefersReduced) {
+      (window as Window & { __7hDoorsOpened?: boolean }).__7hDoorsOpened = true;
       setMounted(false);
       window.dispatchEvent(new CustomEvent("7h:doors-open"));
       return;

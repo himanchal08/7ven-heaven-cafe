@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
+import { PipedPageHeadline } from "@/components/PipedPageHeadline";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { MenuCatalog } from "@/components/MenuCatalog";
@@ -49,14 +50,14 @@ export default function MenuPage() {
         >
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-4">
             <div className="flex flex-col lg:flex-row items-center lg:items-end justify-between gap-3 lg:gap-6 text-center lg:text-left">
-              <h1
-                className="font-display text-[#150D18] leading-[1.04] tracking-[-0.01em]"
-                style={{ fontSize: "clamp(2.5rem, 6.8vw, 6.1rem)" }}
-              >
-                THE COUNTER
-              </h1>
+              <PipedPageHeadline
+                lines={["THE COUNTER"]}
+                surface="light"
+                align="center"
+                className="max-w-[780px] mx-auto lg:mx-0"
+              />
               <p
-                className="font-display accent-word leading-[1.14] lg:pb-2"
+                className="font-display accent-word leading-[1.14] lg:pb-2 shrink-0"
                 style={{ fontSize: "clamp(1.75rem, 3.6vw, 3.2rem)" }}
               >
                 fresh till

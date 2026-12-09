@@ -6,13 +6,14 @@ import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ArrowUp } from "lucide-react";
 import { IcingButton } from "@/components/ui/IcingButton";
+import { PipedPageHeadline } from "@/components/PipedPageHeadline";
 import { setCurrentFloor } from "@/lib/motion/floorStore";
 import { playLiftDing } from "@/lib/motion/sound";
 
 export function NotFoundStage() {
   const router = useRouter();
   const sectionRef = useRef<HTMLElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
+  const titleRef = useRef<HTMLDivElement>(null);
   const arrowPathRef = useRef<SVGPathElement>(null);
   const arrowHeadRef = useRef<SVGPathElement>(null);
   const [ledCode, setLedCode] = useState("B7?!");
@@ -29,14 +30,8 @@ export function NotFoundStage() {
 
     const ctx = gsap.context(() => {
       if (titleRef.current) {
-        const tl = gsap.timeline();
-        tl.from(titleRef.current, {
-          yPercent: 105,
-          opacity: 0,
-          duration: 0.75,
-          ease: "expo.out",
-        })
-          .to(titleRef.current, { x: -6, duration: 0.055, ease: "none" })
+        const tl = gsap.timeline({ delay: 0.45 });
+        tl.to(titleRef.current, { x: -6, duration: 0.055, ease: "none" })
           .to(titleRef.current, { x: 6, duration: 0.055, ease: "none" })
           .to(titleRef.current, { x: -3, duration: 0.045, ease: "none" })
           .to(titleRef.current, { x: 0, duration: 0.06, ease: "power2.out" });
@@ -160,14 +155,12 @@ export function NotFoundStage() {
             </span>
           </div>
 
-          <div className="overflow-hidden py-1">
-            <h1
-              ref={titleRef}
-              className="display-hero candle-glow-text text-[var(--buttercream)] leading-[1.04]"
-              style={{ fontSize: "clamp(2.5rem, 7.6vw, 6.4rem)" }}
-            >
-              WRONG FLOOR.
-            </h1>
+          <div ref={titleRef} className="w-full max-w-[820px] mx-auto py-1">
+            <PipedPageHeadline
+              lines={["WRONG FLOOR."]}
+              surface="dark"
+              align="center"
+            />
           </div>
 
           <p className="mt-4 text-lead text-prose-dark max-w-md">

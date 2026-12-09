@@ -2,6 +2,12 @@
 
 import React, { useId, useLayoutEffect, useMemo, useRef } from "react";
 import gsap from "gsap";
+import {
+  BOUNCE_TABLE,
+  PIPED_GLYPHS as GLYPHS,
+  ROSETTE_DOT_PATH,
+  SPRINKLE_PALETTE,
+} from "@/lib/pipedGlyphs";
 
 export interface PipedHeroHeadlineProps {
   /** Show colorful 3D sprinkles glued on top of the buttercream letters */
@@ -13,229 +19,12 @@ export interface PipedHeroHeadlineProps {
   className?: string;
 }
 
-interface GlyphDef {
-  w: number;
-  strokes: string[];
-  sprinkles: [number, number, number][];
-  rosette_dot?: [number, number];
-}
-
-const GLYPHS: Record<string, GlyphDef> = {
-  H: {
-    w: 116,
-    strokes: [
-      "M 24 24 C 21 68, 22 108, 25 150",
-      "M 92 24 C 95 68, 94 108, 91 150",
-      "M 25 87 C 47 83, 69 83, 91 87",
-    ],
-    sprinkles: [
-      [23, 44, -26],
-      [92, 52, 34],
-      [58, 84, -14],
-    ],
-  },
-  E: {
-    w: 104,
-    strokes: [
-      "M 25 25 C 22 68, 23 108, 26 149",
-      "M 26 25 C 48 22, 67 23, 83 26",
-      "M 26 87 C 46 84, 60 85, 74 87",
-      "M 27 149 C 48 152, 68 151, 85 147",
-    ],
-    sprinkles: [
-      [58, 24, 18],
-      [52, 86, -20],
-      [62, 149, 28],
-    ],
-  },
-  A: {
-    w: 120,
-    strokes: [
-      "M 20 150 C 31 106, 44 62, 60 23",
-      "M 60 23 C 76 62, 89 106, 100 150",
-      "M 36 102 C 52 99, 68 99, 84 102",
-    ],
-    sprinkles: [
-      [60, 30, -32],
-      [82, 74, 42],
-      [58, 100, 12],
-    ],
-  },
-  V: {
-    w: 118,
-    strokes: [
-      "M 20 24 C 31 68, 44 110, 59 150",
-      "M 59 150 C 74 110, 88 68, 98 24",
-    ],
-    sprinkles: [
-      [26, 46, 26],
-      [91, 50, -34],
-      [59, 138, 15],
-    ],
-  },
-  N: {
-    w: 120,
-    strokes: [
-      "M 24 150 C 21 108, 22 66, 25 24",
-      "M 25 24 C 48 64, 72 108, 95 150",
-      "M 95 150 C 98 108, 97 66, 94 24",
-    ],
-    sprinkles: [
-      [24, 46, -22],
-      [58, 84, 38],
-      [95, 42, -30],
-    ],
-  },
-  I: {
-    w: 52,
-    strokes: ["M 26 24 C 24 68, 28 108, 26 150"],
-    sprinkles: [
-      [26, 42, 24],
-      [27, 114, -36],
-    ],
-  },
-  S: {
-    w: 106,
-    strokes: [
-      "M 84 42 C 74 20, 32 18, 24 44 C 16 70, 48 80, 62 88 C 82 98, 92 122, 80 140 C 66 158, 30 156, 20 132",
-    ],
-    sprinkles: [
-      [54, 24, -18],
-      [64, 89, 32],
-      [48, 148, -24],
-    ],
-  },
-  O: {
-    w: 122,
-    strokes: [
-      "M 61 23 C 96 23, 104 54, 103 87 C 102 122, 92 151, 61 151 C 28 151, 18 122, 19 87 C 20 54, 28 23, 61 23 Z",
-    ],
-    sprinkles: [
-      [61, 24, 16],
-      [101, 74, -44],
-      [21, 104, 38],
-    ],
-  },
-  F: {
-    w: 100,
-    strokes: [
-      "M 25 25 C 22 68, 23 108, 25 150",
-      "M 26 25 C 48 22, 67 23, 83 26",
-      "M 26 87 C 46 84, 60 85, 73 87",
-    ],
-    sprinkles: [
-      [60, 24, -22],
-      [52, 86, 20],
-      [24, 128, -32],
-    ],
-  },
-  L: {
-    w: 98,
-    strokes: [
-      "M 25 24 C 22 68, 23 108, 25 149",
-      "M 26 149 C 46 152, 66 151, 84 147",
-    ],
-    sprinkles: [
-      [24, 48, 28],
-      [58, 149, -16],
-    ],
-  },
-  R: {
-    w: 114,
-    strokes: [
-      "M 24 25 C 22 68, 23 108, 25 150",
-      "M 25 26 C 55 21, 89 26, 89 56 C 89 82, 57 88, 26 87",
-      "M 55 88 C 70 109, 82 130, 92 150",
-    ],
-    sprinkles: [
-      [62, 26, 22],
-      [86, 58, -38],
-      [78, 124, 34],
-    ],
-  },
-  D: {
-    w: 118,
-    strokes: [
-      "M 24 25 C 22 68, 23 108, 25 149",
-      "M 25 25 C 68 20, 99 42, 99 87 C 99 132, 68 154, 25 149",
-    ],
-    sprinkles: [
-      [54, 25, -20],
-      [96, 88, 46],
-      [24, 114, -28],
-    ],
-  },
-  W: {
-    w: 154,
-    strokes: [
-      "M 18 24 C 24 68, 32 110, 42 150",
-      "M 42 150 C 55 112, 67 74, 77 48",
-      "M 77 48 C 87 74, 99 112, 112 150",
-      "M 112 150 C 122 110, 130 68, 136 24",
-    ],
-    sprinkles: [
-      [22, 46, 30],
-      [77, 54, -18],
-      [132, 44, -28],
-    ],
-  },
-  T: {
-    w: 112,
-    strokes: [
-      "M 56 27 C 54 68, 57 108, 55 150",
-      "M 16 26 C 44 22, 70 22, 96 26",
-    ],
-    sprinkles: [
-      [32, 25, -24],
-      [80, 25, 22],
-      [56, 108, 36],
-    ],
-  },
-  "!": {
-    w: 54,
-    strokes: ["M 27 22 C 25 56, 28 84, 27 106"],
-    rosette_dot: [27, 146],
-    sprinkles: [[26, 46, -24]],
-  },
-  " ": {
-    w: 46,
-    strokes: [],
-    sprinkles: [],
-  },
-};
-
 const LINES = ["HEAVEN IS", "ONE FLOOR", "DOWNSTAIRS!"] as const;
-
-const BOUNCE_TABLE: [number, number][] = [
-  [-4, -2.2],
-  [3, 1.8],
-  [-2, -1.5],
-  [4, 2.1],
-  [-3, -1.2],
-  [2, 1.6],
-  [-4, -2.0],
-  [3, 1.4],
-  [-2, 2.0],
-  [4, -1.8],
-  [-3, 1.5],
-];
-
-const SPRINKLE_PALETTE: [string, "capsule" | "pearl"][] = [
-  ["sprinkleCherry", "capsule"],
-  ["sprinkleGold", "capsule"],
-  ["pearlGold", "pearl"],
-  ["sprinklePink", "capsule"],
-  ["sprinkleMint", "capsule"],
-  ["pearlCherry", "pearl"],
-  ["sprinkleChoco", "capsule"],
-];
 
 const CANVAS_W = 1380;
 const CANVAS_H = 700;
 const LETTER_GAP = 14;
 const LINE_HEIGHT = 192;
-const ROSETTE_DOT_PATH =
-  "M 20.7 130.8 Q 27.0 124.0 33.3 130.8 Q 42.6 130.4 42.2 139.7 Q 49.0 146.0 42.2 152.3 Q 42.6 161.6 33.3 161.2 Q 27.0 168.0 20.7 161.2 Q 11.4 161.6 11.8 152.3 Q 5.0 146.0 11.8 139.7 Q 11.4 130.4 20.7 130.8 Z";
 
 export function PipedHeroHeadline({
   showSprinkles = true,

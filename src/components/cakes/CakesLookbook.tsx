@@ -13,6 +13,7 @@ import {
   type LookbookDesign,
 } from "@/config/lookbook";
 import { siteConfig } from "@/config/siteConfig";
+import { PipedPageHeadline } from "@/components/PipedPageHeadline";
 import { IcingButton } from "@/components/ui/IcingButton";
 import { playPop } from "@/lib/motion/sound";
 
@@ -73,12 +74,12 @@ export function CakesLookbook() {
         className="relative bg-after-hours text-[var(--buttercream)] pt-28 md:pt-36 pb-14 md:pb-18 border-b border-[var(--line-dark)] overflow-x-clip"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 text-center flex flex-col items-center space-y-4">
-          <h1
-            className="display-hero text-[var(--buttercream)] leading-[0.98]"
-            style={{ fontSize: "clamp(2.8rem, 7vw, 6.25rem)" }}
-          >
-            THE LOOKBOOK
-          </h1>
+          <PipedPageHeadline
+            lines={["THE LOOKBOOK"]}
+            surface="dark"
+            align="center"
+            className="max-w-[860px] mx-auto"
+          />
 
           <div className="relative flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
             <p
