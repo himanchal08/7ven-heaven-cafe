@@ -33,7 +33,7 @@ const NAV_LINKS = [
   { label: "MENU", href: "/menu" },
   { label: "CATERING", href: "/catering" },
   { label: "VISIT", href: "/visit" },
-  { label: "LEGAL", href: "/legal" },
+  { label: "POLICIES", href: "/legal" },
 ] as const;
 
 const ASCEND_SEQUENCE = [

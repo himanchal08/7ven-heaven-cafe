@@ -35,7 +35,7 @@ export function Navbar() {
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 60);
-      setOverLight(pathname === "/menu" || (pathname === "/legal" && y > 260));
+      setOverLight(pathname === "/menu" || pathname === "/legal");
     };
 
     onScroll();
