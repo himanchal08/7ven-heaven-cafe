@@ -62,12 +62,12 @@ export const siteConfig = {
     },
   },
   contact: {
-    phoneDisplay: "80041 39630",
-    phoneInternational: "+91 80041 39630",
-    phoneHref: "tel:+918004139630",
-    whatsappNumber: "918004139630",
+    phoneDisplay: "12345 67898",
+    phoneInternational: "+91 12345 67898",
+    phoneHref: "tel:+911234567898",
+    whatsappNumber: "911234567898",
     whatsappPrefill: (message: string) =>
-      `https://wa.me/918004139630?text=${encodeURIComponent(message)}`,
+      `https://wa.me/911234567898?text=${encodeURIComponent(message)}`,
     swiggyUrl:
       "https://www.swiggy.com/city/jhansi/7ven-heaven-cafe-shivpuri-rd-civil-lines-rest104802",
   },
@@ -488,7 +488,7 @@ export const siteConfig = {
     },
     {
       q: "Is my order confirmed when I submit the form?",
-      a: "Submitting the form sends your request directly to our counter team. Your slot is officially locked once we confirm design, exact weight, and timing on WhatsApp (+91 80041 39630).",
+      a: "Submitting the form sends your request directly to our counter team. Your slot is officially locked once we confirm design, exact weight, and timing on WhatsApp (+91 12345 67898).",
     },
     {
       q: "Do you offer delivery in Jhansi?",
