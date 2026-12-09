@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="280" viewBox="0 0 280 280" fill="none" role="img" aria-label="7ven Heaven Cafe celebration cake preloader">
+  <defs>
+    <!-- Clip paths for liquid fill inside Bottom Tier and Top Tier -->
+    <clipPath id="bottomTierClip">
+      <path d="M 52 214 V 164 C 52 156, 58 150, 66 150 H 214 C 222 150, 228 156, 228 164 V 214 Z"/>
+    </clipPath>
+    <clipPath id="topTierClip">
+      <path d="M 78 150 V 108 C 78 100, 84 94, 92 94 H 188 C 196 94, 202 100, 202 108 V 150 Z"/>
+    </clipPath>
+
+    <!-- Warm radial glow for each candle flame -->
+    <radialGradient id="flameGlowGrad" cx="50%" cy="55%" r="50%">
+      <stop offset="0%" stop-color="#FFE89E" stop-opacity="0.88"/>
+      <stop offset="48%" stop-color="#E6A83A" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#E6A83A" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Flame inner/outer gradients -->
+    <linearGradient id="flameOuterGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7D6"/>
+      <stop offset="45%" stop-color="#F5B841"/>
+      <stop offset="100%" stop-color="#C9532B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 1. CAKE PEDESTAL -->
+  <g id="cake-pedestal" stroke="#F9EFE1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M 34 218 H 246"/>
+    <path pathLength="1" d="M 112 218 L 122 244 H 158 L 168 218"/>
+    <path pathLength="1" d="M 92 244 H 188"/>
+  </g>
+
+  <!-- 2. LIQUID FILL LAYERS (Animate translateY from +72 -> 0 in GSAP!) -->
+  <g clip-path="url(#bottomTierClip)">
+    <g id="fill-bottom-group">
+      <rect x="48" y="150" width="184" height="68" fill="#E6A83A"/>
+      <rect x="48" y="179" width="184" height="9" fill="#F9EFE1" opacity="0.94"/>
+      <path d="M 52 164 C 66 176, 80 156, 94 168 C 108 180, 122 156, 136 168 C 150 180, 166 156, 180 168 C 194 180, 212 158, 228 164 V 150 H 52 Z" fill="#C9532B"/>
+    </g>
+  </g>
+
+  <g clip-path="url(#topTierClip)">
+    <g id="fill-top-group">
+      <rect x="74" y="94" width="132" height="60" fill="#E6A83A"/>
+      <rect x="74" y="120" width="132" height="8" fill="#F9EFE1" opacity="0.94"/>
+      <path d="M 78 108 C 90 120, 102 100, 114 112 C 126 124, 138 100, 150 112 C 162 124, 174 100, 186 112 C 194 120, 198 106, 202 108 V 94 H 78 Z" fill="#C9532B"/>
+    </g>
+  </g>
+
+  <!-- 3. CRISP CAKE CONTOUR & PIPED PEARLS -->
+  <g id="cake-contours" stroke="#F9EFE1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M 52 214 V 164 C 52 156, 58 150, 66 150 H 214 C 222 150, 228 156, 228 164 V 214 Z"/>
+    <path pathLength="1" d="M 78 150 V 108 C 78 100, 84 94, 92 94 H 188 C 196 94, 202 100, 202 108 V 150"/>
+    <g id="piped-pearls" fill="#F9EFE1" stroke="none">
+      <circle cx="84" cy="150" r="3.5"/>
+      <circle cx="98" cy="150" r="3.5"/>
+      <circle cx="112" cy="150" r="3.5"/>
+      <circle cx="126" cy="150" r="3.5"/>
+      <circle cx="140" cy="150" r="3.5"/>
+      <circle cx="154" cy="150" r="3.5"/>
+      <circle cx="168" cy="150" r="3.5"/>
+      <circle cx="182" cy="150" r="3.5"/>
+      <circle cx="196" cy="150" r="3.5"/>
+    </g>
+  </g>
+
+  <!-- 4. THREE BIRTHDAY CANDLES (Center "7" + Left & Right Slim Candles) -->
+  <g id="candles-group" stroke="#F9EFE1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <g id="candle-left">
+      <rect x="103" y="64" width="9" height="30" rx="3" fill="#F9EFE1"/>
+      <path d="M 103 73 L 112 70 M 103 82 L 112 79" stroke="#C9532B" stroke-width="2.2"/>
+      <path d="M 107.5 64 V 57" stroke-width="2.4"/>
+    </g>
+
+    <g id="candle-7">
+      <path d="M 129 54 H 153 L 141 94 H 133 L 144 61 H 129 Z" fill="#E6A83A" stroke="#F9EFE1" stroke-width="2.5"/>
+      <path d="M 141 54 V 46" stroke-width="2.6"/>
+    </g>
+
+    <g id="candle-right">
+      <rect x="168" y="64" width="9" height="30" rx="3" fill="#F9EFE1"/>
+      <path d="M 168 73 L 177 70 M 168 82 L 177 79" stroke="#C9532B" stroke-width="2.2"/>
+      <path d="M 172.5 64 V 57" stroke-width="2.4"/>
+    </g>
+  </g>
+
+  <!-- 5. CANDLE FLAMES & HALO GLOW (Ignites at 100% fill!) -->
+  <g id="flames-group">
+    <g id="flame-left" transform="translate(107.5, 55)">
+      <circle class="flame-glow" cx="0" cy="-9" r="18" fill="url(#flameGlowGrad)"/>
+      <path class="flame-core" d="M 0 -20 C 5.5 -12, 5.5 -4, 0 -1 C -5.5 -4, -5.5 -12, 0 -20 Z" fill="url(#flameOuterGrad)"/>
+    </g>
+
+    <g id="flame-7" transform="translate(141, 44)">
+      <circle class="flame-glow" cx="0" cy="-11" r="24" fill="url(#flameGlowGrad)"/>
+      <path class="flame-core" d="M 0 -25 C 7 -15, 7 -5, 0 -1 C -7 -5, -7 -15, 0 -25 Z" fill="url(#flameOuterGrad)"/>
+      <g class="flame-rays" stroke="#E6A83A" stroke-width="2" stroke-linecap="round">
+        <path d="M 0 -33 V -29"/>
+        <path d="M -13 -22 L -10 -19"/>
+        <path d="M 13 -22 L 10 -19"/>
+      </g>
+    </g>
+
+    <g id="flame-right" transform="translate(172.5, 55)">
+      <circle class="flame-glow" cx="0" cy="-9" r="18" fill="url(#flameGlowGrad)"/>
+      <path class="flame-core" d="M 0 -20 C 5.5 -12, 5.5 -4, 0 -1 C -5.5 -4, -5.5 -12, 0 -20 Z" fill="url(#flameOuterGrad)"/>
+    </g>
+  </g>
+</svg>

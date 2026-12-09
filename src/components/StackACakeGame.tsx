@@ -61,22 +61,26 @@ interface Particle {
 const CANVAS_H = 368;
 const LAYER_H = 30;
 const BASE_Y = 330;
-const PERFECT_TOLERANCE_PX = 4;
-const TIER_SPEEDS = [220, 265, 315, 370, 420, 475, 520] as const;
-const TIER_LIMITS_MS = [3400, 2900, 2500, 2100, 1800, 1550, 1350] as const;
+const PERFECT_TOLERANCE_PX = 2.5;
+const TIER_SPEEDS = [310, 385, 460, 540, 625, 710, 800] as const;
+const TIER_LIMITS_MS = [2600, 2200, 1850, 1550, 1300, 1100, 950] as const;
+
+function calcStartWidth(playfieldW: number): number {
+  return Math.min(182, Math.max(92, Math.round(playfieldW * 0.28)));
+}
 
 function getSpeedForTier(tierNum1Based: number): number {
   if (tierNum1Based <= TIER_SPEEDS.length) {
     return TIER_SPEEDS[tierNum1Based - 1];
   }
-  return 520 + (tierNum1Based - 7) * 28;
+  return 800 + (tierNum1Based - 7) * 42;
 }
 
 function getTimeLimitMsForTier(tierNum1Based: number, bonusMs: number): number {
   const base =
     tierNum1Based <= TIER_LIMITS_MS.length
       ? TIER_LIMITS_MS[tierNum1Based - 1]
-      : Math.max(1050, 1350 - (tierNum1Based - 7) * 45);
+      : Math.max(820, 950 - (tierNum1Based - 7) * 35);
   return base + bonusMs;
 }
 
@@ -243,9 +247,9 @@ export function StackACakeGame() {
     s.activeW = widthPx;
     const margin = 12;
 
-    // Tiers 5+ randomize spawn side (left/right) to break muscle memory
+    // Randomize spawn side from Tier 2+ to break muscle memory
     const randomSide =
-      tierNum1Based >= 5 ? (Math.random() < 0.5 ? 1 : -1) : tierNum1Based % 2 === 1 ? 1 : -1;
+      tierNum1Based >= 2 ? (Math.random() < 0.5 ? 1 : -1) : 1;
     s.dir = randomSide;
     s.activeX = s.dir === 1 ? margin : Math.max(margin, s.width - widthPx - margin);
     s.tierLimitMs = getTimeLimitMsForTier(tierNum1Based, s.bonusMs);
@@ -261,7 +265,7 @@ export function StackACakeGame() {
     }
     playPop();
     const s = stateRef.current;
-    const startW = Math.max(116, Math.round(s.width * 0.42));
+    const startW = calcStartWidth(s.width);
 
     s.stack = [];
     s.trims = [];
@@ -313,7 +317,7 @@ export function StackACakeGame() {
       } catch {
       }
 
-      const activeSway = s.score >= 6 ? s.swayOffset : 0;
+      const activeSway = s.score >= 4 ? s.swayOffset : 0;
       const targetLayer =
         s.score === 0
           ? { x: Math.round((s.width - s.startW) / 2), width: s.startW }
@@ -359,14 +363,14 @@ export function StackACakeGame() {
         placedScreenX = targetLayer.x;
         placedW = targetLayer.width;
         s.streak += 1;
-        s.bonusMs = 250;
+        s.bonusMs = 150;
 
         let flashLabel = "PERFECT!";
         if (s.streak > 0 && s.streak % 3 === 0) {
-          const grownW = Math.min(s.startW, placedW + 10);
+          const grownW = Math.min(s.startW, placedW + 8);
           placedScreenX -= (grownW - placedW) / 2;
           placedW = grownW;
-          flashLabel = "3X STREAK · +10PX!";
+          flashLabel = "3X STREAK · +8PX!";
         }
 
         setPerfectFlash(flashLabel);
@@ -403,7 +407,7 @@ export function StackACakeGame() {
           spawnBurst(trimX + trimW / 2, trimY + LAYER_H / 2, "crumb", 10);
         }
 
-        if (placedW < s.startW * 0.28) {
+        if (placedW < s.startW * 0.36) {
           triggerGameOver(false);
           return;
         }
@@ -499,7 +503,7 @@ export function StackACakeGame() {
           b.x += dx;
         });
         s.activeX += dx;
-        s.startW = Math.max(116, Math.round(cssW * 0.42));
+        s.startW = calcStartWidth(cssW);
       }
       drawFrame();
     };
@@ -516,10 +520,11 @@ export function StackACakeGame() {
       // Smooth camera scroll for stacked height > 5
       s.cameraY += (s.targetCameraY - s.cameraY) * Math.min(1, dtSec * 8);
 
-      // Update tower sway on Tier 7+ (score >= 6)
-      if (s.phase === "swinging" && s.score >= 6) {
-        s.swayPhase += dtSec * 2.3;
-        s.swayOffset = Math.sin(s.swayPhase) * 5;
+      // Update escalating tower sway from Tier 5+ (stronger at Tier 7+)
+      if (s.phase === "swinging" && s.score >= 4) {
+        const amp = s.score >= 6 ? 11 : 4.5;
+        s.swayPhase += dtSec * (s.score >= 6 ? 3.1 : 2.2);
+        s.swayOffset = Math.sin(s.swayPhase) * amp;
       } else if (s.phase !== "won" && s.phase !== "celebrating") {
         s.swayOffset *= Math.max(0, 1 - dtSec * 6);
       }
@@ -529,9 +534,9 @@ export function StackACakeGame() {
       ctx.fillStyle = t.playfieldBg;
       ctx.fillRect(0, 0, W, CANVAS_H);
 
-      // Subtle dashed center plate boundary watermark
+      // Stoneware plate sizing matches starting tier width
       const centerX = W / 2;
-      const plateHalfW = Math.max(76, Math.round((s.startW || W * 0.42) * 0.56));
+      const plateHalfW = Math.max(64, Math.round((s.startW || calcStartWidth(W)) * 0.58));
 
       // Personal Best altitude marker
       if (bestRef.current > 0) {
@@ -555,7 +560,7 @@ export function StackACakeGame() {
       }
 
       // Draw stoneware pedestal plate (shifts down with cameraY if > 5 tiers)
-      const activeSway = s.score >= 6 ? s.swayOffset : 0;
+      const activeSway = s.score >= 4 ? s.swayOffset : 0;
       const plateY = BASE_Y + s.cameraY;
       if (plateY < CANVAS_H + 30) {
         drawStonewarePlate(ctx, centerX + activeSway, plateY, plateHalfW, t);
@@ -640,14 +645,14 @@ export function StackACakeGame() {
           triggerGameOver(true);
         } else {
           const basePxPerSec = getSpeedForTier(tierNum);
-          s.surgePhase += dtSec * (tierNum >= 7 ? 5.1 : 4.2);
+          s.surgePhase += dtSec * (tierNum >= 6 ? 6.8 : 5.2);
 
-          // Tiers 5+ add subtle sinusoidal speed surge near center
+          // Tiers 3+ add asymmetric speed surge near center to punish rhythm counting
           const centerDistRatio =
             1 - Math.min(1, Math.abs(s.activeX + s.activeW / 2 - W / 2) / (W * 0.5));
           const surge =
-            tierNum >= 5
-              ? 1 + centerDistRatio * (0.28 + Math.sin(s.surgePhase) * 0.16)
+            tierNum >= 3
+              ? 1 + centerDistRatio * 0.36 + Math.sin(s.surgePhase) * 0.24
               : 1;
 
           s.activeX += basePxPerSec * surge * s.dir * dtSec;
