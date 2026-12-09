@@ -3,34 +3,28 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
 import { siteConfig } from "@/config/siteConfig";
+import { assets } from "@/config/assets";
 import { CountdownChip } from "@/components/ui/CountdownChip";
 import { HeroSliceStage } from "@/components/three/HeroSliceStage";
 import { scrollToTarget } from "@/lib/motion/MotionProvider";
 import { playPop } from "@/lib/motion/sound";
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
+gsap.registerPlugin(ScrollTrigger);
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
-  const line1Ref = useRef<HTMLSpanElement>(null);
-  const line2Ref = useRef<HTMLSpanElement>(null);
-  const line3Ref = useRef<HTMLSpanElement>(null);
-  const arrowTopRef = useRef<SVGPathElement>(null);
-  const arrowBottomRef = useRef<SVGPathElement>(null);
+  const lockupRef = useRef<HTMLDivElement>(null);
+  const arrowCurveRef = useRef<SVGPathElement>(null);
   const arrowHeadRef = useRef<SVGPathElement>(null);
   const stageWrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
-    const l1 = line1Ref.current;
-    const l2 = line2Ref.current;
-    const l3 = line3Ref.current;
-    if (!section || !l1 || !l2 || !l3) return;
+    const lockup = lockupRef.current;
+    if (!section || !lockup) return;
 
     let cancelled = false;
-    let split3: SplitText | null = null;
     let ctx: gsap.Context | null = null;
 
     const runReveal = () => {
@@ -41,14 +35,8 @@ export function Hero() {
       if (prefersReduced) return;
 
       ctx = gsap.context(() => {
-        split3 = SplitText.create(l3, {
-          type: "chars",
-          mask: "chars",
-        });
-
         const drawPaths = [
-          arrowTopRef.current,
-          arrowBottomRef.current,
+          arrowCurveRef.current,
           arrowHeadRef.current,
         ].filter(Boolean) as SVGPathElement[];
 
@@ -59,43 +47,30 @@ export function Hero() {
 
         const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
 
-        tl.from([l1, l2], {
-          yPercent: 110,
+        tl.from(lockup, {
+          y: 34,
+          scale: 0.94,
           opacity: 0,
           duration: 0.9,
-          stagger: 0.08,
+          ease: "back.out(1.25)",
           clearProps: "transform",
-        })
-          .from(
-            split3.chars,
-            {
-              yPercent: -112,
-              rotate: -4,
-              opacity: 0,
-              duration: 0.72,
-              stagger: 0.03,
-              ease: "back.out(1.6)",
-              clearProps: "transform",
-            },
-            "-=0.52"
-          )
-          .to(
-            drawPaths,
-            {
-              strokeDashoffset: 0,
-              duration: 0.65,
-              stagger: 0.14,
-              ease: "power2.out",
-            },
-            "-=0.35"
-          );
+        }).to(
+          drawPaths,
+          {
+            strokeDashoffset: 0,
+            duration: 0.65,
+            stagger: 0.14,
+            ease: "power2.out",
+          },
+          "-=0.4"
+        );
 
         const mm = gsap.matchMedia();
         mm.add("(min-width: 1024px)", () => {
           if (stageWrapRef.current) {
             gsap.to(stageWrapRef.current, {
               yPercent: -10,
-              rotateY: 16,
+              rotateY: 14,
               rotateZ: 2.5,
               ease: "none",
               scrollTrigger: {
@@ -114,14 +89,9 @@ export function Hero() {
     const triggerOnce = () => {
       if (played || cancelled) return;
       played = true;
-      if (document.fonts?.ready) {
-        document.fonts.ready.then(runReveal);
-      } else {
-        runReveal();
-      }
+      runReveal();
     };
 
-    // Sync hero reveal right as the lift doors open (with safe fallback timeout)
     window.addEventListener("7h:doors-open", triggerOnce, { once: true });
     const fallbackId = window.setTimeout(triggerOnce, 1050);
 
@@ -130,7 +100,6 @@ export function Hero() {
       window.removeEventListener("7h:doors-open", triggerOnce);
       window.clearTimeout(fallbackId);
       ctx?.revert();
-      split3?.revert();
     };
   }, []);
 
@@ -142,97 +111,65 @@ export function Hero() {
       aria-label="7ven Heaven Cafe: Heaven is one floor downstairs"
       className="relative min-h-[100svh] w-full bg-after-hours text-[var(--buttercream)] flex flex-col justify-between pt-20 sm:pt-24 pb-7 sm:pb-8 overflow-x-clip"
     >
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] flex-1 flex flex-col items-center justify-center px-5 sm:px-8 md:px-10 py-6 sm:py-8">
-        <div className="relative w-full max-w-[1220px] flex flex-col lg:block items-center">
-          <div className="hidden lg:flex flex-col items-center absolute left-[2%] xl:left-[4%] top-[24%] z-30 pointer-events-none select-none">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] flex-1 flex flex-col items-center justify-center px-4 sm:px-6 md:px-10 py-4 sm:py-6">
+        <div className="relative w-full max-w-[1380px] flex flex-col lg:flex-row items-center justify-center">
+          <div className="hidden lg:flex flex-col items-end absolute left-[0%] xl:left-[1%] top-[28%] z-30 pointer-events-none select-none">
             <svg
-              width="72"
-              height="68"
-              viewBox="0 0 72 68"
+              width="98"
+              height="64"
+              viewBox="0 0 108 68"
               fill="none"
               aria-hidden="true"
-              className="text-[var(--halo)] -mb-1 ml-6"
+              className="text-[var(--halo)] -mb-1 -mr-3"
             >
               <path
-                ref={arrowTopRef}
-                d="M 64 4 C 28 10, 12 32, 16 64"
+                ref={arrowCurveRef}
+                d="M 10 62 C 8 30, 34 16, 56 26 C 68 32, 60 44, 48 40 C 38 36, 46 14, 98 16"
                 stroke="currentColor"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-              />
-            </svg>
-
-            <p className="font-scribble text-2xl xl:text-[1.65rem] leading-[1.25] text-center text-[var(--halo)] -rotate-[5deg] px-1">
-              yes, it&apos;s a
-              <br />
-              basement.
-            </p>
-
-            <svg
-              width="86"
-              height="82"
-              viewBox="0 0 86 82"
-              fill="none"
-              aria-hidden="true"
-              className="text-[var(--halo)] -mt-1 ml-12"
-            >
-              <path
-                ref={arrowBottomRef}
-                d="M 10 4 C 24 38, 46 58, 76 74"
-                stroke="currentColor"
-                strokeWidth="2.4"
+                strokeWidth="2.5"
                 strokeLinecap="round"
               />
               <path
                 ref={arrowHeadRef}
-                d="M 62 76 L 78 75 L 70 60"
+                d="M 86 8 L 100 16 L 87 25"
                 stroke="currentColor"
-                strokeWidth="2.4"
+                strokeWidth="2.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
             </svg>
-          </div>
 
-          <div className="relative z-20 text-center lg:pr-[110px] xl:pr-[140px]">
-            <h1 className="display-hero-tilt select-none text-[var(--buttercream)]">
-              <span className="block overflow-hidden py-1">
-                <span
-                  ref={line1Ref}
-                  className="display-hero block leading-[0.98]"
-                  style={{ fontSize: "clamp(3rem, 8.6vw, 8.2rem)" }}
-                >
-                  HEAVEN IS
-                </span>
-              </span>
-
-              <span className="block overflow-hidden py-1 -mt-1 sm:-mt-2">
-                <span
-                  ref={line2Ref}
-                  className="display-hero block text-[var(--halo)] leading-[1.04]"
-                  style={{ fontSize: "clamp(2.6rem, 7.4vw, 6.8rem)" }}
-                >
-                  one floor
-                </span>
-              </span>
-
-              <span className="block py-1 -mt-1 sm:-mt-2">
-                <span
-                  ref={line3Ref}
-                  className="display-hero block leading-[0.98]"
-                  style={{ fontSize: "clamp(2.7rem, 7.8vw, 7.5rem)" }}
-                >
-                  DOWNSTAIRS.
-                </span>
-              </span>
-            </h1>
-
-            <p className="mt-4 lg:hidden font-scribble text-2xl sm:text-3xl text-[var(--halo)] -rotate-[4deg]">
-              yes, it&apos;s a basement.
+            <p className="font-scribble text-2xl xl:text-[1.65rem] leading-[1.22] text-center text-[var(--halo)] -rotate-[6deg] pr-4">
+              yes, it is a
+              <br />
+              basement.
             </p>
           </div>
 
-          <div className="mt-6 sm:mt-8 w-full flex justify-center lg:mt-0 lg:w-auto lg:pointer-events-none lg:absolute lg:inset-y-0 lg:right-[-3%] xl:right-[-1%] lg:flex lg:items-center z-30">
+          <div className="relative z-20 w-full flex flex-col items-center lg:pr-[60px] xl:pr-[90px]">
+            <h1 className="sr-only">HEAVEN IS ONE FLOOR DOWNSTAIRS!</h1>
+
+            <div
+              ref={lockupRef}
+              className="relative w-full max-w-[440px] sm:max-w-[660px] md:max-w-[800px] lg:max-w-[920px] xl:max-w-[1060px] select-none"
+            >
+              <img
+                src={assets.three.heroFrostingLockup.src}
+                alt={assets.three.heroFrostingLockup.alt}
+                width={913}
+                height={457}
+                fetchPriority="high"
+                draggable={false}
+                className="block w-full h-auto [filter:drop-shadow(0_18px_34px_rgba(0,0,0,0.7))]"
+              />
+            </div>
+
+            <p className="mt-4 lg:hidden font-scribble text-2xl sm:text-3xl text-[var(--halo)] -rotate-[4deg]">
+              yes, it is a basement.
+            </p>
+          </div>
+
+          <div className="mt-6 sm:mt-8 w-full flex justify-center lg:mt-0 lg:w-auto lg:pointer-events-none lg:absolute lg:right-[-3%] xl:right-[-2%] lg:top-[12%] xl:top-[10%] z-30">
             <div
               ref={stageWrapRef}
               className="pointer-events-auto w-full lg:w-auto will-change-transform [perspective:1100px]"
