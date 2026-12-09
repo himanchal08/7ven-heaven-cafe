@@ -11,6 +11,7 @@ export interface IstClockState {
   weekday: string;
   timeFormatted: string;
   countdownText: string;
+  decimalHour: number | null;
 }
 
 function computeIstClock(): IstClockState {
@@ -64,6 +65,7 @@ function computeIstClock(): IstClockState {
     weekday,
     timeFormatted,
     countdownText,
+    decimalHour: hour + minute / 60,
   };
 }
 
@@ -75,6 +77,7 @@ const SSR_DEFAULT: IstClockState = {
   weekday: "",
   timeFormatted: "",
   countdownText: "OPEN DAILY 10 AM - 12 AM",
+  decimalHour: null,
 };
 
 export function useIstClock(): IstClockState {
