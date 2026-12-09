@@ -188,26 +188,25 @@ export function FindHeaven() {
     >
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12 space-y-12">
         <div className="flex flex-col md:flex-row items-center md:items-end justify-between gap-5 md:gap-6 border-b border-[var(--line-dark)] pb-6 text-center md:text-left">
-          <div className="space-y-2">
+          <div className="space-y-2.5">
             <span
               data-fh-header
-              className="block font-data text-[11px] tracking-[0.18em] text-[var(--halo)]"
+              className="block font-data text-lg sm:text-xl leading-none tracking-[0.08em] text-[var(--halo)]"
             >
               CIVIL LINES · SHIVPURI ROAD · JHANSI
             </span>
             <h2
               data-fh-header
-              className="font-shout candle-glow-text text-[var(--buttercream)]"
-              style={{ fontSize: "clamp(2.6rem, 5.8vw, 5.2rem)" }}
+              className="font-display candle-glow-text text-[var(--buttercream)] leading-[1.08]"
+              style={{ fontSize: "clamp(2.1rem, 4.6vw, 4rem)" }}
             >
-              HOW TO FIND{" "}
-              <span className="font-whisper text-[var(--halo)]">heaven.</span>
+              HOW TO FIND <span className="accent-word">heaven.</span>
             </h2>
           </div>
 
           <p
             data-fh-header
-            className="font-scribble text-2xl text-[var(--halo)] -rotate-1"
+            className="font-scribble text-2xl sm:text-[1.65rem] leading-[1.25] text-[var(--halo)] -rotate-1"
           >
             Opposite Pramod Petrol Pump. Look down!
           </p>
@@ -285,10 +284,10 @@ export function FindHeaven() {
               className="rounded-2xl border border-[var(--line-dark)] bg-[var(--night-elevated)]/85 p-5 sm:p-6 space-y-5"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--line-dark)]">
-                <span className="font-data text-[11px] tracking-[0.14em] text-[var(--halo)]">
+                <span className="font-data text-lg leading-none tracking-[0.08em] text-[var(--halo)]">
                   MON - SUN · 10:00 AM - 12:00 AM
                 </span>
-                <span className="inline-flex items-center gap-1.5 font-data text-[10px] text-[var(--buttercream)]/80">
+                <span className="inline-flex items-center gap-1.5 font-data text-base leading-none text-[var(--buttercream)]/85">
                   <span className="status-dot-live" aria-hidden="true" />
                   {clock.countdownText}
                 </span>
@@ -302,7 +301,7 @@ export function FindHeaven() {
                   return (
                     <div
                       key={row.day}
-                      className={`flex items-center justify-between py-2 text-sm ${
+                      className={`flex items-center justify-between py-2.5 text-sm sm:text-base ${
                         isToday
                           ? "font-bold text-[var(--buttercream)]"
                           : "text-[var(--muted-on-dark)]"
@@ -317,27 +316,27 @@ export function FindHeaven() {
                         )}
                         {row.day}
                         {isToday && (
-                          <span className="rounded bg-[var(--cherry)] px-1.5 py-0.5 font-data text-[9px] text-[var(--buttercream)]">
+                          <span className="rounded bg-[var(--cherry)] px-2 py-0.5 font-data text-sm leading-none text-[var(--buttercream)]">
                             TODAY
                           </span>
                         )}
                       </span>
-                      <span className="font-data text-xs">{row.hours}</span>
+                      <span className="font-data text-lg leading-none">{row.hours}</span>
                     </div>
                   );
                 })}
               </div>
 
-              <p className="text-sm text-[var(--muted-on-dark)] leading-relaxed text-center sm:text-left pt-1">
+              <p className="text-sm sm:text-base text-prose-dark leading-[1.7] text-center sm:text-left pt-1">
                 {siteConfig.address.full}
               </p>
 
-              <div className="flex flex-wrap justify-center sm:justify-start gap-3 pt-1">
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 pt-2">
                 <IcingButton
                   href={siteConfig.address.mapsUrl}
                   external
                   variant="cherry"
-                  className="px-5 py-3 text-xs sm:text-sm"
+                  className="px-5 py-3 text-sm"
                 >
                   <span>Get directions</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -346,15 +345,15 @@ export function FindHeaven() {
                 <button
                   type="button"
                   onClick={handleCopyPhone}
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--line-dark)] bg-[#150D18] px-5 py-3 font-data text-xs text-[var(--buttercream)] hover:border-[var(--halo)] hover:text-[var(--halo)] transition-colors cursor-pointer"
+                  className="link-copy"
                 >
-                  <Copy className="w-3.5 h-3.5 text-[var(--halo)]" />
-                  {siteConfig.contact.phoneInternational}
+                  <Copy className="link-copy-icon w-4 h-4 text-[var(--halo)]" />
+                  <span>{siteConfig.contact.phoneInternational}</span>
                 </button>
 
                 <a
                   href={siteConfig.contact.phoneHref}
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--line-dark)] bg-[#150D18] px-4 py-3 font-data text-xs text-[var(--buttercream)] hover:border-[var(--halo)] hover:text-[var(--halo)] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--line-dark)] bg-[#150D18] px-4 py-2.5 font-data text-lg leading-none text-[var(--buttercream)] hover:border-[var(--halo)] hover:text-[var(--halo)] transition-colors"
                 >
                   <Phone className="w-3.5 h-3.5 text-[var(--halo)]" />
                   CALL
@@ -376,10 +375,10 @@ export function FindHeaven() {
             />
 
             <div className="relative z-10 flex items-center justify-between pb-3 mb-3 border-b border-dashed border-[var(--line-dark)]">
-              <span className="font-data text-[10px] tracking-[0.16em] text-[var(--buttercream)]/65">
+              <span className="font-data text-base leading-none tracking-[0.08em] text-[var(--buttercream)]/70">
                 ROUTE MAP · SHIVPURI ROAD
               </span>
-              <span className="font-data text-[10px] tracking-[0.14em] text-[var(--halo)]">
+              <span className="font-data text-base leading-none tracking-[0.08em] text-[var(--halo)]">
                 NO. 1081 · FLOOR B1
               </span>
             </div>

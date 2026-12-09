@@ -126,26 +126,23 @@ export function CakeBuilder() {
       data-floor="03"
       data-floor-label="CAKE STUDIO"
       aria-label="Build-a-Cake Studio"
-      className="relative bg-[var(--buttercream)] text-[var(--night)] py-20 md:py-28 scroll-mt-16"
+      className="surface-light relative bg-[var(--buttercream)] text-[var(--night)] py-20 md:py-28 scroll-mt-16"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
         <div className="flex flex-col items-center text-center md:flex-row md:items-end md:text-left justify-between gap-6 border-b border-[var(--line-light)] pb-6 mb-10 md:mb-12">
-          <div className="space-y-2">
-            <span className="font-led text-[11px] tracking-[0.18em] text-[var(--cherry)]">
+          <div className="space-y-2.5">
+            <span className="font-data text-lg sm:text-xl leading-none tracking-[0.08em] text-[var(--cherry)]">
               BUILD-A-CAKE STUDIO · 100% EGGLESS · CIVIL LINES
             </span>
             <h2
-              className="font-shout text-[var(--night)]"
-              style={{ fontSize: "clamp(2.8rem, 6vw, 5.4rem)" }}
+              className="font-display text-[var(--night)] leading-[1.08]"
+              style={{ fontSize: "clamp(2.1rem, 4.4vw, 3.8rem)" }}
             >
               BUILD YOUR{" "}
-              <span className="font-whisper text-[var(--cherry)]">
-                midnight
-              </span>{" "}
-              CAKE.
+              <span className="accent-word">midnight</span> CAKE.
             </h2>
           </div>
-          <p className="max-w-sm mx-auto md:mx-0 text-sm sm:text-base text-[var(--muted-on-light)] leading-relaxed">
+          <p className="max-w-sm mx-auto md:mx-0 text-sm sm:text-base text-prose-light leading-[1.72]">
             Stack your sponge, frosting, and piped message below. Zero upfront
             payment online; we confirm exact weight &amp; design on WhatsApp.
           </p>
@@ -155,10 +152,10 @@ export function CakeBuilder() {
           <div className="lg:col-span-5 cake-sticky-media rounded-3xl bg-[#F4C9D2]/65 border border-[#150D18]/12 p-3 sm:p-4 space-y-5">
             <div className="relative overflow-hidden rounded-2xl border border-[var(--night)]/15 bg-[#150D18] p-6 sm:p-8 text-[var(--buttercream)] shadow-2xl shadow-[var(--night)]/20">
               <div className="flex items-center justify-between gap-2 pb-4 border-b border-[var(--line-dark)]">
-                <span className="font-led text-[10px] tracking-[0.16em] text-[var(--halo)]">
+                <span className="font-data text-lg leading-none tracking-[0.06em] text-[var(--halo)]">
                   LIVE CAKE PREVIEW · {weight.label.toUpperCase()}
                 </span>
-                <span className="font-led text-[10px] tracking-[0.14em] text-[var(--buttercream)]/70">
+                <span className="font-data text-base leading-none tracking-[0.06em] text-[var(--buttercream)]/75">
                   100% EGGLESS
                 </span>
               </div>
@@ -411,16 +408,16 @@ export function CakeBuilder() {
                 </svg>
 
                 <div className="mt-2 w-full rounded-xl border border-[var(--halo)]/35 bg-[var(--night-elevated)] px-4 py-3 text-center">
-                  <p className="font-led text-[9px] tracking-[0.2em] text-[var(--halo)]/80 mb-1">
+                  <p className="font-data text-base leading-none tracking-[0.08em] text-[var(--halo)]/85 mb-1.5">
                     PIPED ON TOP IN ICING
                   </p>
-                  <p className="font-scribble text-2xl sm:text-3xl text-[var(--buttercream)] break-words">
+                  <p className="font-scribble text-2xl sm:text-3xl leading-[1.2] text-[var(--buttercream)] break-words">
                     “{inscription.trim() || "Happy Birthday!"}”
                   </p>
                 </div>
               </div>
 
-              <dl className="grid grid-cols-2 gap-y-2 border-t border-dashed border-[var(--line-dark)] pt-4 font-led text-[11px]">
+              <dl className="grid grid-cols-2 gap-y-2 border-t border-dashed border-[var(--line-dark)] pt-4 font-data text-lg leading-snug">
                 <dt className="text-[var(--muted-on-dark)]">SPONGE</dt>
                 <dd className="text-right text-[var(--buttercream)]">
                   {sponge.name.toUpperCase()}
@@ -442,7 +439,7 @@ export function CakeBuilder() {
                 </dd>
 
                 <dt className="text-[var(--muted-on-dark)]">EST. PRICE</dt>
-                <dd className="relative h-5 overflow-hidden text-right text-[var(--halo)]">
+                <dd className="relative h-6 overflow-hidden text-right text-[var(--halo)]">
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.span
                       key={weight.estimate}
@@ -450,7 +447,7 @@ export function CakeBuilder() {
                       animate={{ y: 0, opacity: 1 }}
                       exit={{ y: -14, opacity: 0 }}
                       transition={{ duration: 0.22 }}
-                      className="block"
+                      className="block leading-snug"
                     >
                       {weight.estimate}
                     </motion.span>
@@ -465,7 +462,7 @@ export function CakeBuilder() {
             className="lg:col-span-7 rounded-2xl border border-[var(--line-light)] bg-[#FFFBF4] p-6 sm:p-8 md:p-10 space-y-7 shadow-xl shadow-[var(--night)]/5"
           >
             <div>
-              <span className="block text-center sm:text-left font-led text-[11px] tracking-[0.16em] text-[var(--night)]/65 mb-2.5">
+              <span className="block text-center sm:text-left font-data text-lg leading-none tracking-[0.08em] text-[var(--night)]/70 mb-3">
                 01 · CHOOSE SPONGE (100% EGGLESS)
               </span>
               <div className="flex flex-wrap justify-center sm:justify-start gap-2.5">
@@ -499,7 +496,7 @@ export function CakeBuilder() {
             </div>
 
             <div>
-              <span className="block text-center sm:text-left font-led text-[11px] tracking-[0.16em] text-[var(--night)]/65 mb-2.5">
+              <span className="block text-center sm:text-left font-data text-lg leading-none tracking-[0.08em] text-[var(--night)]/70 mb-3">
                 02 · CHOOSE FROSTING &amp; DRIP
               </span>
               <div className="flex flex-wrap justify-center sm:justify-start gap-2.5">
@@ -532,7 +529,7 @@ export function CakeBuilder() {
             </div>
 
             <div>
-              <span className="block text-center sm:text-left font-led text-[11px] tracking-[0.16em] text-[var(--night)]/65 mb-2.5">
+              <span className="block text-center sm:text-left font-data text-lg leading-none tracking-[0.08em] text-[var(--night)]/70 mb-3">
                 03 · SIGNATURE TOPPING
               </span>
               <div className="flex flex-wrap justify-center sm:justify-start gap-2">
@@ -560,7 +557,7 @@ export function CakeBuilder() {
             </div>
 
             <div>
-              <span className="block text-center sm:text-left font-led text-[11px] tracking-[0.16em] text-[var(--night)]/65 mb-2.5">
+              <span className="block text-center sm:text-left font-data text-lg leading-none tracking-[0.08em] text-[var(--night)]/70 mb-3">
                 04 · EXACT COUNTER WEIGHT
               </span>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -580,11 +577,11 @@ export function CakeBuilder() {
                           : "border-[var(--line-light)] bg-[var(--buttercream)]/70 text-[var(--night)] hover:border-[var(--night)]"
                       }`}
                     >
-                      <span className="block font-shout text-xl leading-none">
+                      <span className="block font-display text-lg leading-[1.15]">
                         {w.label}
                       </span>
                       <span
-                        className={`mt-1 block font-led text-[10px] ${
+                        className={`mt-1 block font-data text-base leading-none ${
                           active
                             ? "text-[var(--halo)]"
                             : "text-[var(--muted-on-light)]"
@@ -600,7 +597,7 @@ export function CakeBuilder() {
 
             <div className="space-y-2.5">
               <label className="block">
-                <span className="block text-center sm:text-left font-led text-[11px] tracking-[0.16em] text-[var(--night)]/65 mb-2">
+                <span className="block text-center sm:text-left font-data text-lg leading-none tracking-[0.08em] text-[var(--night)]/70 mb-2.5">
                   05 · MESSAGE PIPED ON TOP
                 </span>
                 <input
@@ -609,7 +606,7 @@ export function CakeBuilder() {
                   value={inscription}
                   onChange={(e) => setInscription(e.target.value)}
                   placeholder="Happy 25th Riya!"
-                  className="w-full rounded-xl border border-[var(--line-light)] bg-[var(--buttercream)]/70 px-4 py-3 text-center sm:text-left font-scribble text-2xl text-[var(--night)] placeholder:text-[var(--night)]/35 focus:border-[var(--night)] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--line-light)] bg-[var(--buttercream)]/70 px-4 py-3 text-center sm:text-left font-scribble text-2xl leading-[1.2] text-[var(--night)] placeholder:text-[var(--night)]/35 focus:border-[var(--night)] focus:bg-white focus:outline-none"
                 />
               </label>
               <div className="flex flex-wrap justify-center sm:justify-start gap-2">
@@ -630,7 +627,7 @@ export function CakeBuilder() {
             </div>
 
             <div className="space-y-4 pt-2 border-t border-[var(--line-light)]">
-              <span className="block text-center sm:text-left font-led text-[11px] tracking-[0.16em] text-[var(--night)]/65">
+              <span className="block text-center sm:text-left font-data text-lg leading-none tracking-[0.08em] text-[var(--night)]/70">
                 06 · COUNTER DETAILS
               </span>
 
@@ -675,7 +672,7 @@ export function CakeBuilder() {
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
                     placeholder="dd/mm/yyyy"
-                    className="w-full rounded-xl border border-[var(--line-light)] bg-[var(--buttercream)]/60 px-4 py-3 font-led text-sm focus:border-[var(--night)] focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--line-light)] bg-[var(--buttercream)]/60 px-4 py-2.5 font-data text-xl leading-snug focus:border-[var(--night)] focus:bg-white focus:outline-none"
                   />
                 </label>
 
@@ -688,7 +685,7 @@ export function CakeBuilder() {
                     value={time}
                     onChange={(e) => setTime(e.target.value)}
                     placeholder="09:00 PM"
-                    className="w-full rounded-xl border border-[var(--line-light)] bg-[var(--buttercream)]/60 px-4 py-3 font-led text-sm focus:border-[var(--night)] focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--line-light)] bg-[var(--buttercream)]/60 px-4 py-2.5 font-data text-xl leading-snug focus:border-[var(--night)] focus:bg-white focus:outline-none"
                   />
                 </label>
               </div>

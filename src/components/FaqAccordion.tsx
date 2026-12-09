@@ -27,9 +27,9 @@ export function FaqAccordion({ items }: { items: readonly FaqItem[] }) {
                 playPop();
                 setOpenIndex(isOpen ? null : idx);
               }}
-              className="group flex w-full items-center justify-between gap-3 sm:gap-4 py-5 text-center sm:text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--night)]"
+              className="group flex w-full items-center justify-between gap-3 sm:gap-4 py-5 text-center sm:text-left cursor-pointer"
             >
-              <span className="flex-1 font-shout text-xl sm:text-2xl leading-[1.14] sm:leading-[1.1] text-[var(--night)] group-hover:text-[var(--cherry)] transition-colors">
+              <span className="flex-1 font-display font-semibold text-lg sm:text-xl leading-[1.28] text-[var(--night)] group-hover:text-[var(--cherry)] transition-colors">
                 {item.q}
               </span>
               <span

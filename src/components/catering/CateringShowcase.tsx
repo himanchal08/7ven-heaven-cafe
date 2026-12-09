@@ -157,26 +157,26 @@ export function CateringShowcase() {
         className="relative bg-after-hours pt-28 md:pt-32 pb-12 md:pb-16"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-5 text-center lg:text-left">
-          <h1 className="candle-glow-text">
+          <h1 className="candle-glow-text leading-[1.04]">
             <span
-              className="font-shout text-[var(--buttercream)] mr-3 sm:mr-5"
-              style={{ fontSize: "clamp(3.4rem, 9.2vw, 7.8rem)" }}
+              className="font-display text-[var(--buttercream)] mr-3 sm:mr-5"
+              style={{ fontSize: "clamp(2.6rem, 6.4vw, 5.5rem)" }}
             >
               BIG DAYS
             </span>
             <span
-              className="font-whisper text-[var(--halo)]"
-              style={{ fontSize: "clamp(3rem, 8.2vw, 7rem)" }}
+              className="font-display accent-word"
+              style={{ fontSize: "clamp(2.3rem, 5.6vw, 4.8rem)" }}
             >
               sweetened.
             </span>
           </h1>
 
-          <div className="space-y-1.5 max-w-2xl mx-auto lg:mx-0">
-            <p className="font-data text-xs sm:text-sm tracking-[0.12em] uppercase text-[var(--buttercream)]/90">
+          <div className="space-y-2 max-w-2xl mx-auto lg:mx-0">
+            <p className="text-lead text-[var(--buttercream)]/92 mx-auto lg:mx-0">
               From intimate living rooms to the grand sangeet.
             </p>
-            <p className="text-sm sm:text-base text-[var(--muted-on-dark)]">
+            <p className="text-base text-prose-dark">
               100% eggless custom spreads from our Civil Lines B1 kitchen.
             </p>
           </div>
@@ -199,17 +199,17 @@ export function CateringShowcase() {
             >
               <div className="space-y-5">
                 <div className="flex items-start justify-center lg:justify-start gap-3.5 text-center lg:text-left">
-                  <span className="font-shout text-4xl sm:text-5xl leading-none text-[var(--halo)] shrink-0">
+                  <span className="font-data text-4xl sm:text-5xl leading-none text-[var(--halo)] shrink-0">
                     {panel.num}
                   </span>
-                  <div className="space-y-1">
-                    <h2 className="font-shout text-2xl sm:text-3xl leading-[1.06] text-[var(--buttercream)]">
+                  <div className="space-y-1.5">
+                    <h2 className="font-display text-xl sm:text-2xl leading-[1.16] text-[var(--buttercream)]">
                       {panel.title}{" "}
-                      <span className="text-[var(--buttercream)]/85">
+                      <span className="font-data text-2xl text-[var(--halo)]">
                         ({panel.price})
                       </span>
                     </h2>
-                    <p className="font-data text-[10px] tracking-[0.12em] text-[var(--muted-on-dark)]">
+                    <p className="font-data text-base leading-snug tracking-[0.06em] text-[var(--muted-on-dark)]">
                       {panel.meta}
                     </p>
                   </div>
@@ -228,7 +228,7 @@ export function CateringShowcase() {
                   />
                 </div>
 
-                <p className="text-sm sm:text-[15px] text-[var(--muted-on-dark)] leading-relaxed text-center lg:text-left">
+                <p className="text-sm sm:text-[15px] text-prose-dark leading-[1.72] text-center lg:text-left">
                   {panel.desc}
                 </p>
               </div>
@@ -237,9 +237,9 @@ export function CateringShowcase() {
                 <button
                   type="button"
                   onClick={() => handleSelectPackage(panel.occasion, panel.guests)}
-                  className="group inline-flex items-center gap-2 font-data text-[11px] tracking-[0.14em] text-[var(--halo)] hover:text-[var(--buttercream)] transition-colors cursor-pointer"
+                  className="link-icing group inline-flex items-center gap-2 text-sm text-[var(--buttercream)] cursor-pointer"
                 >
-                  <span>SELECT THIS SPREAD</span>
+                  <span>Select this spread</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                 </button>
               </div>
@@ -257,9 +257,9 @@ export function CateringShowcase() {
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-3">
             {PIPING_STEPS.map((step, idx) => (
               <React.Fragment key={step.num}>
-                <div className="inline-flex items-center gap-2 font-data text-xs sm:text-sm tracking-[0.14em]">
+                <div className="inline-flex items-center gap-2 font-data text-xl sm:text-2xl leading-none tracking-[0.06em]">
                   <span className="text-[var(--halo)]">{step.num}</span>
-                  <span className="text-[var(--buttercream)]/90">
+                  <span className="text-[var(--buttercream)]/92">
                     {step.label}
                   </span>
                 </div>

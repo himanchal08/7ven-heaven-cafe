@@ -74,27 +74,26 @@ export function ReceiptWall() {
       data-floor="02"
       data-floor-label="RECEIPT WALL"
       aria-label="Reviews from Jhansi"
-      className="relative bg-[var(--buttercream)] text-[#150D18] py-16 md:py-28 border-t border-[var(--line-light)] overflow-x-clip"
+      className="surface-light relative bg-[var(--buttercream)] text-[#150D18] py-16 md:py-28 border-t border-[var(--line-light)] overflow-x-clip"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12 space-y-10 md:space-y-12">
         <div className="flex flex-col md:flex-row items-center md:items-end justify-between gap-5 md:gap-6 border-b border-[var(--line-light)] pb-6 text-center md:text-left">
-          <div className="space-y-2">
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#150D18] px-3.5 py-1 font-data text-[11px] tracking-[0.16em] text-[var(--halo)]">
+          <div className="space-y-2.5">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#150D18] px-4 py-1.5 font-data text-lg leading-none tracking-[0.08em] text-[var(--halo)]">
               <span>{rating} ★</span>
               <span aria-hidden="true">·</span>
               <span>8+ YEARS IN JHANSI</span>
             </span>
             <h2
-              className="font-shout text-[#150D18]"
-              style={{ fontSize: "clamp(2.6rem, 5.8vw, 5.2rem)" }}
+              className="font-display text-[#150D18] leading-[1.08]"
+              style={{ fontSize: "clamp(2.1rem, 4.6vw, 4rem)" }}
             >
-              THE RECEIPT{" "}
-              <span className="font-whisper text-[var(--cherry)]">wall.</span>
+              THE RECEIPT <span className="accent-word">wall.</span>
             </h2>
           </div>
 
           <div className="flex flex-wrap items-center justify-center md:justify-end gap-4">
-            <span className="hidden md:inline-block font-scribble text-xl text-[var(--cherry)] -rotate-2">
+            <span className="hidden md:inline-block font-scribble text-2xl text-[var(--cherry)] -rotate-2">
               drag &amp; toss these counter notes
             </span>
             {canDrag && (
@@ -104,7 +103,7 @@ export function ReceiptWall() {
                   playPop();
                   setResetKey((k) => k + 1);
                 }}
-                className="inline-flex items-center gap-2 rounded-full border border-[var(--line-light)] bg-[#FFFBF2] px-4 py-2 font-data text-[11px] tracking-[0.12em] text-[#150D18] hover:border-[#150D18] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--line-light)] bg-[#FFFBF2] px-4 py-2 font-data text-lg leading-none tracking-[0.08em] text-[#150D18] hover:border-[#150D18] transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 TIDY DESK
@@ -151,17 +150,17 @@ export function ReceiptWall() {
                   canDrag ? "cursor-grab active:cursor-grabbing" : ""
                 } ${TONE_CLASSES[meta.tone]}`}
               >
-                <div className="flex items-center justify-between border-b border-dashed border-[#150D18]/25 pb-3 font-data text-[10px] tracking-[0.12em] text-[#150D18]/65">
+                <div className="flex items-center justify-between border-b border-dashed border-[#150D18]/25 pb-3 font-data text-base leading-none tracking-[0.08em] text-[#150D18]/70">
                   <span>7VEN HEAVEN · B1</span>
                   <span>{meta.orderNo}</span>
                 </div>
 
-                <p className="font-whisper text-2xl sm:text-[1.6rem] leading-snug text-[#150D18]">
+                <blockquote className="text-left border-l-[3px] border-dashed border-[var(--cherry)]/65 pl-4 font-scribble text-[1.45rem] sm:text-[1.55rem] leading-[1.34] text-[#150D18]">
                   “{t.quote}”
-                </p>
+                </blockquote>
 
                 <div className="space-y-2 border-t border-dashed border-[#150D18]/25 pt-3">
-                  <div className="flex items-center justify-between font-data text-[10px] tracking-[0.1em] text-[#E1213A]">
+                  <div className="flex items-center justify-between font-data text-base leading-none tracking-[0.06em] text-[#E1213A]">
                     <span>{meta.item}</span>
                     <span>★★★★★</span>
                   </div>
@@ -169,7 +168,7 @@ export function ReceiptWall() {
                     <span className="font-scribble text-xl text-[#150D18]">
                       by {t.author}
                     </span>
-                    <span className="font-data text-[10px] text-[#150D18]/60">
+                    <span className="font-data text-base leading-none text-[#150D18]/65">
                       {t.location}
                     </span>
                   </div>
@@ -219,7 +218,7 @@ export function ReceiptWall() {
               <span className="font-scribble text-xl text-[#150D18]">
                 the Civil Lines crew
               </span>
-              <span className="font-data text-[10px] tracking-[0.12em] text-[#E1213A]">
+              <span className="font-data text-base leading-none tracking-[0.08em] text-[#E1213A]">
                 OPEN TILL 12 AM
               </span>
             </figcaption>

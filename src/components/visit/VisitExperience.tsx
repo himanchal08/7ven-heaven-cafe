@@ -210,16 +210,16 @@ export function VisitExperience() {
         <div className="mx-auto max-w-[1440px] grid grid-cols-1 lg:grid-cols-2 lg:divide-x divide-[var(--line-dark)]">
           <div className="flex flex-col justify-between px-5 sm:px-8 lg:px-12 py-10 lg:py-12 gap-7">
             <div className="space-y-3 text-center lg:text-left">
-              <span className="inline-block font-data text-[11px] tracking-[0.2em] text-[var(--muted-on-dark)]">
+              <span className="inline-block font-data text-lg leading-none tracking-[0.08em] text-[var(--muted-on-dark)]">
                 04 / THE DESCENT · VISIT US
               </span>
               <h1
-                className="font-shout candle-glow-text text-[var(--buttercream)]"
-                style={{ fontSize: "clamp(3.2rem, 7.2vw, 6.4rem)" }}
+                className="font-display candle-glow-text text-[var(--buttercream)] leading-[1.04]"
+                style={{ fontSize: "clamp(2.6rem, 6vw, 5.2rem)" }}
               >
                 FIND HEAVEN
               </h1>
-              <p className="font-whisper text-2xl sm:text-3xl text-[var(--halo)]">
+              <p className="font-display text-xl sm:text-2xl leading-[1.22] text-[var(--halo)]">
                 opposite Pramod Petrol Pump, Civil Lines
               </p>
             </div>
@@ -263,8 +263,8 @@ export function VisitExperience() {
             </div>
 
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-center lg:justify-between gap-2 border-y border-[var(--line-dark)] py-3 font-data text-xs tracking-[0.14em]">
-                <span className="text-[var(--buttercream)]/90">
+              <div className="flex flex-wrap items-center justify-center lg:justify-between gap-2 border-y border-[var(--line-dark)] py-3 font-data text-lg leading-none tracking-[0.08em]">
+                <span className="text-[var(--buttercream)]/92">
                   MON - SUN · 10:00 AM - 12:00 AM
                 </span>
                 <span className="inline-flex items-center gap-2 text-[var(--cherry)]">
@@ -279,14 +279,14 @@ export function VisitExperience() {
               </div>
 
               <div className="flex flex-col sm:flex-row items-center lg:items-end justify-between gap-5 text-center sm:text-left">
-                <div className="space-y-1.5 text-xs sm:text-sm text-[var(--muted-on-dark)]">
-                  <p>{siteConfig.address.full}</p>
+                <div className="space-y-2 text-sm text-prose-dark">
+                  <p className="text-sm sm:text-[15px] leading-[1.68]">{siteConfig.address.full}</p>
                   <button
                     type="button"
                     onClick={handleCopyPhone}
-                    className="inline-flex items-center gap-2 font-data text-xs tracking-[0.1em] text-[var(--buttercream)] hover:text-[var(--halo)] transition-colors cursor-pointer"
+                    className="link-copy"
                   >
-                    <Copy className="w-3.5 h-3.5 text-[var(--halo)]" />
+                    <Copy className="link-copy-icon w-4 h-4 text-[var(--halo)]" />
                     <span>{siteConfig.contact.phoneInternational}</span>
                   </button>
                 </div>
@@ -666,10 +666,10 @@ export function VisitExperience() {
               </svg>
 
               <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center pt-16 text-center">
-                <span className="font-data text-[9px] tracking-[0.18em] text-[var(--muted-on-dark)]">
+                <span className="font-data text-base leading-none tracking-[0.08em] text-[var(--muted-on-dark)]">
                   JHANSI IST NOW
                 </span>
-                <span className="font-data text-sm text-[var(--halo)]">
+                <span className="font-data text-xl leading-tight text-[var(--halo)]">
                   {clock.mounted ? clock.timeFormatted : "10:00 AM - 12:00 AM"}
                 </span>
               </div>
@@ -677,16 +677,15 @@ export function VisitExperience() {
           </div>
 
           <div className="lg:col-span-7 space-y-8">
-            <div className="space-y-2 text-center lg:text-left">
-              <span className="font-data text-[11px] tracking-[0.2em] text-[var(--halo)]">
+            <div className="space-y-2.5 text-center lg:text-left">
+              <span className="font-data text-lg leading-none tracking-[0.08em] text-[var(--halo)]">
                 24-HOUR COUNTER RHYTHM · ASIA/KOLKATA
               </span>
               <h2
-                className="font-shout candle-glow-text"
-                style={{ fontSize: "clamp(2.4rem, 5vw, 4.4rem)" }}
+                className="font-display candle-glow-text leading-[1.08]"
+                style={{ fontSize: "clamp(2rem, 4.2vw, 3.6rem)" }}
               >
-                BEST TIMES TO{" "}
-                <span className="font-whisper text-[var(--halo)]">visit.</span>
+                BEST TIMES TO <span className="accent-word">visit.</span>
               </h2>
             </div>
 
@@ -710,19 +709,19 @@ export function VisitExperience() {
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-center lg:justify-between gap-2">
-                      <span className="font-data text-xs tracking-[0.14em] text-[var(--halo)]">
+                      <span className="font-data text-xl leading-none tracking-[0.06em] text-[var(--halo)]">
                         {slot.window}
                       </span>
                       {isNow && (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--cherry)] px-2.5 py-0.5 font-data text-[9px] tracking-[0.14em] text-[var(--buttercream)]">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--cherry)] px-3 py-0.5 font-data text-base leading-none tracking-[0.08em] text-[var(--buttercream)]">
                           LIVE NOW
                         </span>
                       )}
                     </div>
-                    <h3 className="mt-1.5 font-shout text-2xl sm:text-3xl text-[var(--buttercream)]">
+                    <h3 className="mt-2 font-display text-xl sm:text-2xl leading-[1.2] text-[var(--buttercream)]">
                       {slot.title}
                     </h3>
-                    <p className="mt-1 text-sm text-[var(--muted-on-dark)] max-w-xl mx-auto lg:mx-0">
+                    <p className="mt-1.5 text-sm sm:text-[15px] text-prose-dark leading-[1.7] max-w-xl mx-auto lg:mx-0">
                       {slot.desc}
                     </p>
                   </button>
@@ -735,15 +734,15 @@ export function VisitExperience() {
 
       <section
         aria-label="Gallery, amenities, and interactive map"
-        className="bg-[var(--buttercream)] text-[#150D18] py-20 md:py-28 overflow-x-clip"
+        className="surface-light bg-[var(--buttercream)] text-[#150D18] py-20 md:py-28 overflow-x-clip"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-16 md:space-y-20">
           <div data-photo-strip className="space-y-6">
             <div className="flex flex-col sm:flex-row items-center sm:items-end justify-between gap-2 border-b border-[#150D18]/16 pb-4 text-center sm:text-left">
-              <h2 className="font-shout text-3xl sm:text-4xl text-[#150D18]">
+              <h2 className="font-display text-2xl sm:text-3xl leading-[1.12] text-[#150D18]">
                 INSIDE FLOOR B1
               </h2>
-              <span className="font-data text-[10px] tracking-[0.18em] text-[#150D18]/60">
+              <span className="font-data text-lg leading-none tracking-[0.08em] text-[#150D18]/65">
                 1081 · SHIVPURI ROAD · CIVIL LINES
               </span>
             </div>
@@ -763,7 +762,7 @@ export function VisitExperience() {
                       className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                     />
                   </div>
-                  <figcaption className="px-3.5 py-2.5 font-data text-[10px] tracking-[0.14em] text-[#150D18]/75 text-center sm:text-left">
+                  <figcaption className="px-3.5 py-2.5 font-data text-base leading-none tracking-[0.06em] text-[#150D18]/78 text-center sm:text-left">
                     {entry.tag}
                   </figcaption>
                 </figure>
@@ -772,7 +771,7 @@ export function VisitExperience() {
           </div>
 
           <div className="space-y-6">
-            <h2 className="font-shout text-3xl sm:text-4xl text-[#150D18] text-center sm:text-left">
+            <h2 className="font-display text-2xl sm:text-3xl leading-[1.12] text-[#150D18] text-center sm:text-left">
               BEFORE YOU WALK IN
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-y border-[#150D18]/18 divide-y sm:divide-y-0 sm:divide-x divide-[#150D18]/18">
@@ -781,13 +780,13 @@ export function VisitExperience() {
                   key={item.num}
                   className="py-6 sm:px-6 first:sm:pl-0 last:sm:pr-0 space-y-2.5 text-center sm:text-left"
                 >
-                  <span className="font-data text-xs tracking-[0.16em] text-[var(--cherry)]">
+                  <span className="font-data text-2xl leading-none tracking-[0.06em] text-[var(--cherry)]">
                     {item.num}
                   </span>
-                  <h3 className="font-shout text-2xl text-[#150D18]">
+                  <h3 className="font-display text-xl leading-[1.2] text-[#150D18]">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-[var(--muted-on-light)]">
+                  <p className="text-sm sm:text-[15px] text-prose-light leading-[1.7]">
                     {item.body}
                   </p>
                 </div>
@@ -798,16 +797,19 @@ export function VisitExperience() {
           <div className="space-y-6">
             <div className="overflow-hidden border border-[#150D18]/20 bg-[#150D18] shadow-[0_24px_56px_-28px_rgba(21,13,24,0.35)]">
               <div className="flex flex-wrap items-center justify-center sm:justify-between gap-2 px-5 py-3.5 text-[var(--buttercream)] border-b border-[var(--line-dark)] text-center sm:text-left">
-                <span className="font-data text-[11px] tracking-[0.14em] text-[var(--halo)]">
+                <span className="font-data text-lg leading-none tracking-[0.08em] text-[var(--halo)]">
                   GOOGLE MAPS · OPP. PRAMOD PETROL PUMP, SHIVPURI ROAD
                 </span>
                 <a
                   href={siteConfig.address.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-data text-[11px] underline text-[var(--buttercream)] hover:text-[var(--halo)]"
+                  className="link-footer text-sm"
                 >
-                  OPEN FULL DIRECTIONS ↗
+                  <span>Open full directions</span>
+                  <span aria-hidden="true" className="link-footer-ext">
+                    ↗
+                  </span>
                 </a>
               </div>
               <iframe
@@ -823,14 +825,14 @@ export function VisitExperience() {
               />
             </div>
 
-            <div className="flex flex-wrap items-center justify-center sm:justify-between gap-3 pt-2">
+            <div className="flex flex-wrap items-center justify-center sm:justify-between gap-4 pt-2">
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <a
                   href={siteConfig.contact.phoneHref}
                   onClick={() => playPop()}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#150D18]/25 bg-[#FAF0DE] px-5 py-2.5 font-data text-xs tracking-[0.12em] text-[#150D18] hover:border-[#150D18] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#150D18]/25 bg-[#FAF0DE] px-5 py-2.5 font-body font-bold text-sm text-[#150D18] hover:border-[#150D18] transition-colors"
                 >
-                  <Phone className="w-3.5 h-3.5 text-[var(--cherry)]" />
+                  <Phone className="w-4 h-4 text-[var(--cherry)]" />
                   <span>Call Counter</span>
                 </a>
                 <a
@@ -840,9 +842,9 @@ export function VisitExperience() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => playPop()}
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--cherry)] px-5 py-2.5 font-data text-xs tracking-[0.12em] text-[var(--buttercream)] hover:bg-[#150D18] transition-colors"
+                  className="btn-cherry-icing px-5 py-2.5 text-sm"
                 >
-                  <MessageCircle className="w-3.5 h-3.5" />
+                  <MessageCircle className="w-4 h-4" />
                   <span>Chat on WhatsApp</span>
                 </a>
                 <a
@@ -850,15 +852,20 @@ export function VisitExperience() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => playPop()}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#150D18]/25 bg-[#FAF0DE] px-5 py-2.5 font-data text-xs tracking-[0.12em] text-[#150D18] hover:border-[#150D18] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#150D18]/25 bg-[#FAF0DE] px-5 py-2.5 font-body font-bold text-sm text-[#150D18] hover:border-[#150D18] transition-colors"
                 >
                   <span>Order on Swiggy →</span>
                 </a>
               </div>
 
-              <span className="font-data text-[11px] tracking-[0.14em] text-[#150D18]/60">
-                {siteConfig.contact.phoneInternational}
-              </span>
+              <button
+                type="button"
+                onClick={handleCopyPhone}
+                className="link-copy"
+              >
+                <span>{siteConfig.contact.phoneInternational}</span>
+                <Copy className="link-copy-icon w-4 h-4 text-[var(--cherry)]" />
+              </button>
             </div>
           </div>
         </div>

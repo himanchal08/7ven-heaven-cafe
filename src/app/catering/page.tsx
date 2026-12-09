@@ -45,23 +45,20 @@ export default function CateringPage() {
         <section
           id="catering-form"
           aria-label="Catering inquiry form"
-          className="bg-[var(--buttercream)] text-[#150D18] py-20 md:py-28 scroll-mt-16"
+          className="surface-light bg-[var(--buttercream)] text-[#150D18] py-20 md:py-28 scroll-mt-16"
         >
           <div className="mx-auto max-w-4xl px-5 sm:px-8 space-y-8">
             <div className="text-center md:text-left space-y-3">
-              <span className="font-data text-[11px] tracking-[0.18em] text-[var(--cherry)]">
+              <span className="font-data text-lg sm:text-xl leading-none tracking-[0.08em] text-[var(--cherry)]">
                 EVENT DESK · CIVIL LINES, JHANSI
               </span>
               <h2
-                className="font-shout text-[#150D18]"
-                style={{ fontSize: "clamp(2.4rem, 5vw, 4.4rem)" }}
+                className="font-display text-[#150D18] leading-[1.08]"
+                style={{ fontSize: "clamp(2rem, 4.2vw, 3.6rem)" }}
               >
-                TELL US ABOUT YOUR{" "}
-                <span className="font-whisper text-[var(--cherry)]">
-                  event.
-                </span>
+                TELL US ABOUT YOUR <span className="accent-word">event.</span>
               </h2>
-              <p className="text-sm sm:text-base text-[var(--muted-on-light)] max-w-xl mx-auto md:mx-0">
+              <p className="text-base text-prose-light max-w-xl mx-auto md:mx-0 leading-[1.74]">
                 Share your date, guest count, and preferences below. We reply on
                 WhatsApp during store hours with clear per-box pricing.
               </p>

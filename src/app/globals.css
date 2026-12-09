@@ -180,13 +180,12 @@ body.no-scroll {
 .display-hero {
   font-family: var(--font-display), "DynaPuff", system-ui, sans-serif;
   font-weight: 700;
-  font-size: clamp(2.85rem, 8.6vw, 8.25rem);
-  line-height: 1.02;
+  font-size: clamp(3rem, 8.8vw, 8.5rem);
+  line-height: 0.98;
   letter-spacing: -0.01em;
   text-shadow:
-    0 2px 0 rgba(255, 255, 255, 0.25),
     0 6px 0 #261420,
-    0 12px 24px rgba(0, 0, 0, 0.42);
+    0 12px 24px rgba(0, 0, 0, 0.45);
 }
 
 @media (min-width: 1024px) {

@@ -62,21 +62,20 @@ export default function HomePage() {
           data-floor="01"
           data-floor-label="GOOD TO KNOW"
           aria-label="Frequently asked questions"
-          className="relative bg-[var(--buttercream)] text-[var(--night)] py-16 md:py-24"
+          className="surface-light relative bg-[var(--buttercream)] text-[var(--night)] py-16 md:py-24"
         >
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div className="lg:col-span-4 space-y-4 lg:sticky lg:top-24 text-center lg:text-left">
-              <span className="inline-block font-led text-[11px] tracking-[0.18em] text-[var(--cherry)]">
+              <span className="inline-block font-data text-lg leading-none tracking-[0.08em] text-[var(--cherry)]">
                 COUNTER ANSWERS
               </span>
               <h2
-                className="font-shout text-[var(--night)]"
-                style={{ fontSize: "clamp(2.4rem, 4.4vw, 3.8rem)" }}
+                className="font-display text-[var(--night)] leading-[1.08]"
+                style={{ fontSize: "clamp(2rem, 3.8vw, 3.25rem)" }}
               >
-                GOOD TO{" "}
-                <span className="font-whisper text-[var(--cherry)]">know.</span>
+                GOOD TO <span className="accent-word">know.</span>
               </h2>
-              <p className="text-base text-[var(--muted-on-light)] leading-relaxed">
+              <p className="text-base text-prose-light leading-[1.74]">
                 Quick answers on 100% eggless baking, midnight birthday rescues,
                 and exact-weight Jhansi cake orders.
               </p>

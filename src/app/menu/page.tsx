@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 
 export default function MenuPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--buttercream)] text-[#150D18]">
+    <div className="surface-light flex min-h-screen flex-col bg-[var(--buttercream)] text-[#150D18]">
       <Navbar />
 
       <main className="flex-1">
@@ -48,23 +48,23 @@ export default function MenuPage() {
           className="relative bg-[var(--buttercream)] text-[#150D18] pt-24 md:pt-28 pb-6 md:pb-8"
         >
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-4">
-            <div className="flex flex-col lg:flex-row items-center lg:items-end justify-between gap-2 lg:gap-6 text-center lg:text-left">
+            <div className="flex flex-col lg:flex-row items-center lg:items-end justify-between gap-3 lg:gap-6 text-center lg:text-left">
               <h1
-                className="font-shout text-[#150D18] leading-[0.96] tracking-[-0.02em]"
-                style={{ fontSize: "clamp(3.6rem, 11.4vw, 9.8rem)" }}
+                className="font-display text-[#150D18] leading-[1.04] tracking-[-0.01em]"
+                style={{ fontSize: "clamp(2.5rem, 6.8vw, 6.1rem)" }}
               >
                 THE COUNTER
               </h1>
               <p
-                className="font-whisper text-[#150D18] leading-[1.08] lg:pb-2"
-                style={{ fontSize: "clamp(2.2rem, 5.2vw, 4.6rem)" }}
+                className="font-display accent-word leading-[1.14] lg:pb-2"
+                style={{ fontSize: "clamp(1.75rem, 3.6vw, 3.2rem)" }}
               >
                 fresh till
                 <br className="hidden lg:inline" /> midnight.
               </p>
             </div>
 
-            <div className="flex items-center justify-center lg:justify-start gap-2 pt-1 lg:pl-14 text-[#150D18]">
+            <div className="flex items-center justify-center lg:justify-start gap-2 pt-1 lg:pl-10 text-[#150D18]">
               <svg
                 width="30"
                 height="24"
@@ -87,7 +87,7 @@ export default function MenuPage() {
                   strokeLinejoin="round"
                 />
               </svg>
-              <span className="font-scribble text-lg sm:text-xl -rotate-2 text-[#150D18]/85">
+              <span className="font-scribble text-xl sm:text-2xl -rotate-2 text-[#150D18]/85">
                 All eggless, always fresh
               </span>
             </div>
@@ -101,11 +101,11 @@ export default function MenuPage() {
           className="bg-[#150D18] text-[var(--buttercream)] border-t border-[var(--line-dark)] py-12 md:py-16"
         >
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-            <div className="space-y-1.5">
-              <span className="font-data text-[10px] tracking-[0.2em] text-[var(--halo)]">
+            <div className="space-y-2">
+              <span className="font-data text-lg leading-none tracking-[0.08em] text-[var(--halo)]">
                 BESPOKE COUNTER ORDERS · CIVIL LINES
               </span>
-              <h2 className="font-whisper text-3xl sm:text-4xl text-[var(--buttercream)]">
+              <h2 className="font-display text-2xl sm:text-3xl leading-[1.15] text-[var(--buttercream)]">
                 Need 1 kg+, a photo cake, or a custom theme?
               </h2>
             </div>

@@ -80,7 +80,7 @@ export function CateringInquiryForm() {
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
         <label className="block">
-          <span className="block font-data text-[10px] tracking-[0.16em] text-[#150D18]/65 uppercase">
+          <span className="block font-data text-lg leading-none tracking-[0.06em] text-[#150D18]/70 uppercase">
             01 · Your Name (required)
           </span>
           <input
@@ -94,7 +94,7 @@ export function CateringInquiryForm() {
         </label>
 
         <label className="block">
-          <span className="block font-data text-[10px] tracking-[0.16em] text-[#150D18]/65 uppercase">
+          <span className="block font-data text-lg leading-none tracking-[0.06em] text-[#150D18]/70 uppercase">
             02 · WhatsApp Number +91 (required)
           </span>
           <input
@@ -110,7 +110,7 @@ export function CateringInquiryForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
         <label className="block">
-          <span className="block font-data text-[10px] tracking-[0.16em] text-[#150D18]/65 uppercase">
+          <span className="block font-data text-lg leading-none tracking-[0.06em] text-[#150D18]/70 uppercase">
             03 · Occasion
           </span>
           <select
@@ -127,7 +127,7 @@ export function CateringInquiryForm() {
         </label>
 
         <label className="block">
-          <span className="block font-data text-[10px] tracking-[0.16em] text-[#150D18]/65 uppercase">
+          <span className="block font-data text-lg leading-none tracking-[0.06em] text-[#150D18]/70 uppercase">
             04 · Event Date (required)
           </span>
           <input
@@ -136,13 +136,13 @@ export function CateringInquiryForm() {
             value={eventDate}
             onChange={(e) => setEventDate(e.target.value)}
             placeholder="dd/mm/yyyy"
-            className={`${inputUnderline} font-data`}
+            className={`${inputUnderline} font-data text-xl`}
           />
         </label>
       </div>
 
       <div className="space-y-3">
-        <span className="block text-center sm:text-left font-data text-[10px] tracking-[0.16em] text-[#150D18]/65 uppercase">
+        <span className="block text-center sm:text-left font-data text-lg leading-none tracking-[0.06em] text-[#150D18]/70 uppercase">
           05 · Estimated Guest Count
         </span>
         <div className="flex flex-wrap justify-center sm:justify-start gap-2.5">
@@ -156,7 +156,7 @@ export function CateringInquiryForm() {
                   playPop();
                   setGuestCount(count);
                 }}
-                className={`rounded-full border px-5 py-2 font-data text-xs tracking-[0.1em] transition-all cursor-pointer ${
+                className={`rounded-full border px-5 py-2 font-data text-xl leading-none tracking-[0.06em] transition-all cursor-pointer ${
                   active
                     ? "border-[#150D18] bg-[#150D18] text-[var(--halo)]"
                     : "border-[#150D18]/25 bg-transparent text-[#150D18] hover:border-[#150D18]"
@@ -171,7 +171,7 @@ export function CateringInquiryForm() {
 
       <div className="grid grid-cols-1 gap-8">
         <label className="block">
-          <span className="block font-data text-[10px] tracking-[0.16em] text-[#150D18]/65 uppercase">
+          <span className="block font-data text-lg leading-none tracking-[0.06em] text-[#150D18]/70 uppercase">
             06 · Jhansi Venue Area
           </span>
           <input
@@ -184,7 +184,7 @@ export function CateringInquiryForm() {
         </label>
 
         <label className="block">
-          <span className="block font-data text-[10px] tracking-[0.16em] text-[#150D18]/65 uppercase">
+          <span className="block font-data text-lg leading-none tracking-[0.06em] text-[#150D18]/70 uppercase">
             07 · Notes &amp; Table Requirements
           </span>
           <textarea
@@ -221,11 +221,11 @@ export function CateringInquiryForm() {
           )}
         </IcingButton>
 
-        <p className="text-center sm:text-right text-xs text-[var(--muted-on-light)] max-w-xs">
+        <p className="text-center sm:text-right text-caption max-w-xs">
           Prefer talking it through? Call{" "}
           <a
             href={siteConfig.contact.phoneHref}
-            className="font-semibold text-[var(--cherry)] underline underline-offset-4"
+            className="link-icing text-[#150D18]"
           >
             {siteConfig.contact.phoneInternational}
           </a>{" "}

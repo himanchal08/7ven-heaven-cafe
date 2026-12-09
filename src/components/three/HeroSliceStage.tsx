@@ -174,7 +174,7 @@ export function HeroSliceStage() {
               playPop();
               setViewMode("studio");
             }}
-            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-data text-[10px] tracking-wider transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1 rounded-full px-3 py-1 font-data text-base leading-none tracking-[0.06em] transition-colors cursor-pointer ${
               viewMode === "studio"
                 ? "bg-[var(--buttercream)] text-[var(--night)]"
                 : "text-[var(--buttercream)]/70 hover:text-[var(--buttercream)]"
@@ -190,7 +190,7 @@ export function HeroSliceStage() {
               playPop();
               setViewMode("3d");
             }}
-            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-data text-[10px] tracking-wider transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1 rounded-full px-3 py-1 font-data text-base leading-none tracking-[0.06em] transition-colors cursor-pointer ${
               viewMode === "3d"
                 ? "bg-[var(--halo)] text-[var(--night)]"
                 : "text-[var(--buttercream)]/70 hover:text-[var(--buttercream)]"

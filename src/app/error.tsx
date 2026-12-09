@@ -31,9 +31,9 @@ export default function GlobalError({
 
   return (
     <div className="min-h-screen flex flex-col justify-between bg-[#150D18] text-[var(--buttercream)]">
-      <header className="w-full border-b border-[var(--line-dark)] px-5 sm:px-8 lg:px-12 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 font-data text-[10px] sm:text-[11px] tracking-[0.16em] text-[var(--buttercream)]/70 text-center sm:text-left">
+      <header className="w-full border-b border-[var(--line-dark)] px-5 sm:px-8 lg:px-12 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 font-data text-base sm:text-lg leading-none tracking-[0.08em] text-[var(--buttercream)]/75 text-center sm:text-left">
         <span>7VEN HEAVEN CAFE · CIVIL LINES, JHANSI</span>
-        <span className="text-[var(--buttercream)]/60">
+        <span className="text-[var(--buttercream)]/65">
           ERROR 500 · SYSTEM EXCEPTION
         </span>
       </header>
@@ -100,13 +100,13 @@ export default function GlobalError({
           </div>
 
           <h1
-            className="font-shout text-[var(--buttercream)]"
-            style={{ fontSize: "clamp(3rem, 8.2vw, 6.8rem)" }}
+            className="display-hero text-[var(--buttercream)] leading-[1.04]"
+            style={{ fontSize: "clamp(2.4rem, 6.8vw, 5.6rem)" }}
           >
             THE OVEN TRIPPED.
           </h1>
 
-          <p className="text-sm sm:text-base md:text-lg text-[var(--muted-on-dark)] max-w-lg">
+          <p className="text-lead text-prose-dark max-w-lg">
             Something went sideways. Try again, or ping our counter directly.
           </p>
 
@@ -114,7 +114,7 @@ export default function GlobalError({
             <button
               type="button"
               onClick={handleRetry}
-              className="inline-flex items-center justify-center gap-2.5 rounded-lg bg-[var(--cherry)] px-6 py-3.5 text-sm sm:text-base font-semibold text-[var(--buttercream)] hover:bg-[var(--buttercream)] hover:text-[#150D18] active:scale-[0.96] transition-all cursor-pointer"
+              className="btn-cherry-icing px-6 py-3.5 text-sm sm:text-base"
             >
               <span>Try again</span>
               <RotateCcw
@@ -128,7 +128,7 @@ export default function GlobalError({
               href={fallbackWhatsApp}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 rounded-lg border border-[var(--buttercream)]/45 bg-transparent px-6 py-3.5 text-sm sm:text-base font-semibold text-[var(--buttercream)] hover:bg-[var(--buttercream)] hover:text-[#150D18] transition-colors"
+              className="icing-btn icing-btn-ghost-dark px-6 py-3.5 text-sm sm:text-base"
             >
               <span>Order on WhatsApp</span>
               <ArrowRight className="w-4 h-4" />
@@ -137,17 +137,14 @@ export default function GlobalError({
         </div>
       </main>
 
-      <footer className="w-full border-t border-[var(--line-dark)] px-5 sm:px-8 lg:px-12 py-4 flex flex-col md:flex-row items-center justify-between gap-2 text-center md:text-left font-data text-[10px] sm:text-[11px] tracking-[0.14em] text-[var(--buttercream)]/55">
+      <footer className="w-full border-t border-[var(--line-dark)] px-5 sm:px-8 lg:px-12 py-4 flex flex-col md:flex-row items-center justify-between gap-2 text-center md:text-left font-data text-base sm:text-lg leading-snug tracking-[0.08em] text-[var(--buttercream)]/60">
         <span>EST. 2018</span>
         <span className="inline-flex flex-wrap items-center justify-center gap-3">
-          <span className="font-whisper text-sm tracking-normal text-[var(--buttercream)]/70">
+          <span className="font-scribble text-xl tracking-normal text-[var(--buttercream)]/80">
             (our bakers are already rebooting the oven)
           </span>
-          <a
-            href="/"
-            className="text-[var(--halo)] underline underline-offset-4 hover:text-[var(--buttercream)]"
-          >
-            HOME
+          <a href="/" className="link-icing text-sm text-[var(--buttercream)]">
+            Home
           </a>
         </span>
         <span>7VEN HEAVEN · OPEN TILL MIDNIGHT</span>

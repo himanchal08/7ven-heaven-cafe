@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 
 export default function LegalPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--buttercream)] text-[#150D18]">
+    <div className="surface-light flex min-h-screen flex-col bg-[var(--buttercream)] text-[#150D18]">
       <Navbar />
 
       <main className="flex-1">
@@ -48,18 +48,18 @@ export default function LegalPage() {
         >
           <div className="mx-auto max-w-6xl px-5 sm:px-8 text-center space-y-3">
             <h1
-              className="font-shout text-[#150D18]"
-              style={{ fontSize: "clamp(3rem, 7.6vw, 6.2rem)" }}
+              className="font-display text-[#150D18] leading-[1.04]"
+              style={{ fontSize: "clamp(2.4rem, 5.8vw, 4.9rem)" }}
             >
               THE FINE PRINT
             </h1>
             <p
-              className="font-whisper text-[#150D18]"
-              style={{ fontSize: "clamp(2rem, 4.4vw, 3.4rem)" }}
+              className="font-display accent-word leading-[1.15]"
+              style={{ fontSize: "clamp(1.7rem, 3.6vw, 2.9rem)" }}
             >
               kept plain.
             </p>
-            <p className="pt-2 font-data text-[10px] sm:text-[11px] tracking-[0.16em] text-[#6B5852]">
+            <p className="pt-2 font-data text-lg leading-snug tracking-[0.08em] text-[#6B5852]">
               LAST UPDATED: DEC 2026 // 7VEN HEAVEN CAFE // CIVIL LINES, JHANSI
             </p>
           </div>
@@ -79,12 +79,15 @@ export default function LegalPage() {
                 id="privacy"
                 className="mx-auto lg:mx-0 max-w-prose pb-12 space-y-4 scroll-mt-24"
               >
-                <h2 className="font-data text-sm sm:text-base font-semibold tracking-[0.12em] text-[#150D18]">
-                  01 / PRIVACY POLICY (DPDP ACT)
+                <h2 className="font-display text-xl sm:text-2xl leading-[1.2] text-[#150D18]">
+                  <span className="font-data text-2xl text-[var(--cherry)] mr-2">
+                    01 /
+                  </span>
+                  Privacy Policy (DPDP Act)
                 </h2>
 
-                <p className="text-sm sm:text-[15px] leading-[1.75] text-[#150D18]/85">
-                  <strong className="text-[#150D18]">
+                <p className="text-prose-light leading-[1.76]">
+                  <strong className="font-bold text-[#150D18]">
                     We respect your peace.
                   </strong>{" "}
                   In line with India&apos;s Digital Personal Data Protection
@@ -94,7 +97,7 @@ export default function LegalPage() {
                   and event preferences.
                 </p>
 
-                <p className="text-sm sm:text-[15px] leading-[1.75] text-[#150D18]/80">
+                <p className="text-prose-light leading-[1.76]">
                   We use those details strictly to confirm availability, share
                   design previews or pricing, and coordinate pickup or delivery
                   in Jhansi. Customer numbers are never sold, rented, or traded
@@ -104,7 +107,7 @@ export default function LegalPage() {
                   deletion, message us on WhatsApp at{" "}
                   <a
                     href={siteConfig.contact.phoneHref}
-                    className="font-semibold text-[var(--cherry)] underline underline-offset-4"
+                    className="link-icing text-[#150D18]"
                   >
                     {siteConfig.contact.phoneInternational}
                   </a>
@@ -116,12 +119,15 @@ export default function LegalPage() {
                 id="terms"
                 className="mx-auto lg:mx-0 max-w-prose py-12 space-y-4 scroll-mt-24"
               >
-                <h2 className="font-data text-sm sm:text-base font-semibold tracking-[0.12em] text-[#150D18]">
-                  02 / ORDERS, EXACT WEIGHT &amp; REFUND TRANSPARENCY
+                <h2 className="font-display text-xl sm:text-2xl leading-[1.2] text-[#150D18]">
+                  <span className="font-data text-2xl text-[var(--cherry)] mr-2">
+                    02 /
+                  </span>
+                  Orders, Exact Weight &amp; Refund Transparency
                 </h2>
 
-                <p className="text-sm sm:text-[15px] leading-[1.75] text-[#150D18]/85">
-                  <strong className="text-[#150D18]">
+                <p className="text-prose-light leading-[1.76]">
+                  <strong className="font-bold text-[#150D18]">
                     Honesty by the gram.
                   </strong>{" "}
                   Submitting an online form initiates a direct WhatsApp
@@ -131,7 +137,7 @@ export default function LegalPage() {
                   window.
                 </p>
 
-                <p className="text-sm sm:text-[15px] leading-[1.75] text-[#150D18]/80">
+                <p className="text-prose-light leading-[1.76]">
                   Every whole cake is weighed transparently on counter digital
                   scales and billed by stated weight (500g, 1 kg, 1.5 kg+)
                   with a clear printed or WhatsApp digital bill and counter
@@ -149,38 +155,44 @@ export default function LegalPage() {
                 id="allergens"
                 className="mx-auto lg:mx-0 max-w-prose pt-12 space-y-4 scroll-mt-24"
               >
-                <h2 className="font-data text-sm sm:text-base font-semibold tracking-[0.12em] text-[#150D18]">
-                  03 / ALLERGENS &amp; FSSAI COMPLIANCE
+                <h2 className="font-display text-xl sm:text-2xl leading-[1.2] text-[#150D18]">
+                  <span className="font-data text-2xl text-[var(--cherry)] mr-2">
+                    03 /
+                  </span>
+                  Allergens &amp; FSSAI Compliance
                 </h2>
 
-                <p className="text-sm sm:text-[15px] leading-[1.75] text-[#150D18]/85">
-                  <strong className="text-[#150D18]">
+                <p className="text-prose-light leading-[1.76]">
+                  <strong className="font-bold text-[#150D18]">
                     100% Eggless &amp; Vegetarian.
                   </strong>{" "}
                   Every celebration cake, pastry, and brownie baked at 7ven
                   Heaven Cafe is strictly eggless and vegetarian.
                 </p>
 
-                <p className="text-sm sm:text-[15px] leading-[1.75] text-[#150D18]/80">
-                  Our kitchen regularly handles wheat (gluten), dairy (milk,
-                  butter, cream, paneer, cheese), soy (chocolate emulsifiers),
-                  and tree nuts or peanuts (almonds, walnuts, pistachios,
-                  hazelnuts, cashews). Trace cross-contact is possible for
-                  severe nut allergies; please inform our bakers before placing
-                  an order.
+                <ul className="list-bakery text-left mx-auto lg:mx-0 max-w-md text-sm sm:text-base text-prose-light">
+                  <li>Wheat (gluten) across sponges, brownies, and café breads</li>
+                  <li>Dairy including milk, butter, fresh cream, paneer, and cheese</li>
+                  <li>Soy emulsifiers inside dark, milk, and white chocolate</li>
+                  <li>Tree nuts &amp; peanuts (almonds, walnuts, pistachios, hazelnuts, cashews)</li>
+                </ul>
+
+                <p className="text-prose-light leading-[1.76]">
+                  Trace cross-contact is possible for severe nut allergies;
+                  please inform our bakers before placing an order.
                 </p>
 
-                <p className="pt-2 font-data text-xs tracking-[0.1em] text-[#6B5852]">
+                <p className="pt-2 font-data text-lg leading-snug tracking-[0.06em] text-[#6B5852]">
                   FSSAI COMPLIANCE: 7VEN HEAVEN CAFE, CIVIL LINES, JHANSI ·
                   FSSAI REGISTERED (CERTIFICATE DISPLAYED AT OUR B1 COUNTER)
                 </p>
               </article>
 
-              <div className="pt-8 lg:hidden text-center font-data text-[11px] tracking-[0.1em] text-[#6B5852]">
+              <div className="pt-8 lg:hidden text-center text-caption">
                 Need clarity? Call or WhatsApp{" "}
                 <a
                   href={siteConfig.contact.phoneHref}
-                  className="text-[#150D18] underline underline-offset-4"
+                  className="link-icing text-[#150D18]"
                 >
                   {siteConfig.contact.phoneInternational}
                 </a>

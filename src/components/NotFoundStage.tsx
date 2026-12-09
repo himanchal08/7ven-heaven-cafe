@@ -151,26 +151,26 @@ export function NotFoundStage() {
 
         <div className="relative z-10 mx-auto max-w-3xl text-center flex flex-col items-center">
           <div className="mb-8 inline-flex items-center gap-3 rounded-md border border-[var(--halo)]/40 bg-[#0B060D] px-5 py-2.5 shadow-[inset_0_2px_10px_rgba(0,0,0,0.85),0_0_28px_rgba(255,194,61,0.2)]">
-            <span className="led-flicker font-data text-2xl sm:text-3xl tracking-[0.14em] text-[var(--halo)] [text-shadow:0_0_16px_rgba(255,194,61,0.55)]">
+            <span className="led-flicker font-data text-4xl sm:text-5xl leading-none tracking-[0.08em] text-[var(--halo)] [text-shadow:0_0_16px_rgba(255,194,61,0.55)]">
               {ledCode}
             </span>
-            <span className="flex flex-col text-[10px] leading-tight text-[var(--halo)]/75">
+            <span className="flex flex-col text-xs leading-tight text-[var(--halo)]/75">
               <span>▲</span>
               <span className="opacity-35">▼</span>
             </span>
           </div>
 
-          <div className="overflow-hidden">
+          <div className="overflow-hidden py-1">
             <h1
               ref={titleRef}
-              className="font-shout candle-glow-text text-[var(--buttercream)]"
-              style={{ fontSize: "clamp(3.2rem, 10vw, 8.2rem)" }}
+              className="display-hero candle-glow-text text-[var(--buttercream)] leading-[1.04]"
+              style={{ fontSize: "clamp(2.5rem, 7.6vw, 6.4rem)" }}
             >
               WRONG FLOOR.
             </h1>
           </div>
 
-          <p className="mt-3 text-sm sm:text-base md:text-lg text-[var(--muted-on-dark)] max-w-md">
+          <p className="mt-4 text-lead text-prose-dark max-w-md">
             This floor does not exist. Even heaven has limits.
           </p>
 
@@ -211,13 +211,13 @@ export function NotFoundStage() {
         </div>
       </div>
 
-      <div className="relative z-10 border-t border-[var(--line-dark)] px-5 py-4 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-5 text-center font-data text-[10px] sm:text-[11px] tracking-[0.16em] text-[var(--buttercream)]/55">
+      <div className="relative z-10 border-t border-[var(--line-dark)] px-5 py-4 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-5 text-center font-data text-base sm:text-lg leading-snug tracking-[0.08em] text-[var(--buttercream)]/60">
         <span>404 ERROR · LOST IN THE BASEMENT · 7VEN HEAVEN CAFE</span>
         <Link
           href="/menu"
-          className="text-[var(--halo)] underline underline-offset-4 hover:text-[var(--buttercream)] transition-colors"
+          className="link-icing text-sm text-[var(--buttercream)]"
         >
-          BROWSE MENU →
+          Browse Menu →
         </Link>
       </div>
     </main>

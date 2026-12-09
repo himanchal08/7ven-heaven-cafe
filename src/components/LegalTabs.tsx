@@ -63,9 +63,9 @@ export function LegalTabs() {
               href={`#${item.id}`}
               onClick={(e) => handleJump(e, item.id)}
               aria-current={isActive ? "location" : undefined}
-              className={`group inline-flex items-center gap-2.5 font-data text-[11px] tracking-[0.14em] transition-colors ${
+              className={`group inline-flex items-center gap-2.5 font-data text-lg leading-none tracking-[0.06em] transition-colors ${
                 isActive
-                  ? "text-[#150D18] font-semibold"
+                  ? "text-[#150D18]"
                   : "text-[#6B5852] hover:text-[#150D18]"
               }`}
             >
@@ -77,20 +77,22 @@ export function LegalTabs() {
                     : "bg-[#150D18]/30 group-hover:bg-[#150D18]"
                 }`}
               />
-              <span className="text-[#6B5852]">{item.num}</span>
+              <span className="text-[var(--cherry)]">{item.num}</span>
               <span>{item.label}</span>
             </a>
           );
         })}
       </nav>
 
-      <div className="hidden lg:block border-t border-[#150D18]/14 pt-5 space-y-1.5 font-data text-[10px] leading-relaxed tracking-[0.1em] text-[#6B5852]">
-        <p>NEED CLARITY?</p>
-        <p>
-          CALL OR WHATSAPP{" "}
+      <div className="hidden lg:block border-t border-[#150D18]/14 pt-5 space-y-1.5 text-caption">
+        <p className="font-data text-base leading-none tracking-[0.08em] text-[#6B5852]">
+          NEED CLARITY?
+        </p>
+        <p className="text-sm text-[#6B5852] leading-relaxed">
+          Call or WhatsApp{" "}
           <a
             href={siteConfig.contact.phoneHref}
-            className="text-[#150D18] underline underline-offset-4 hover:text-[var(--cherry)] transition-colors"
+            className="link-icing text-[#150D18]"
           >
             {siteConfig.contact.phoneInternational}
           </a>

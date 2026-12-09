@@ -69,7 +69,6 @@ export function MenuCatalog() {
       siteConfig.menu[0].id
   );
   const [expandedMobileId, setExpandedMobileId] = useState<string | null>(null);
-  const [flippedPriceId, setFlippedPriceId] = useState<string | null>(null);
 
   const normalizedQuery = query.trim().toLowerCase();
 
@@ -137,9 +136,9 @@ export function MenuCatalog() {
                       playPop();
                       setActiveCategory(category);
                     }}
-                    className={`relative shrink-0 px-2 py-2 font-data text-[11px] tracking-[0.14em] transition-colors cursor-pointer ${
+                    className={`relative shrink-0 px-2.5 py-2 font-data text-lg leading-none tracking-[0.06em] transition-colors cursor-pointer ${
                       isActive
-                        ? "text-[#150D18] font-semibold"
+                        ? "text-[#150D18]"
                         : "text-[#150D18]/60 hover:text-[#150D18]"
                     }`}
                   >
@@ -183,7 +182,7 @@ export function MenuCatalog() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filter flavours or bites..."
               aria-label="Filter flavours or bites"
-              className="w-full border-b border-[#150D18]/30 bg-transparent pl-6 pr-7 py-1.5 font-data text-xs tracking-[0.04em] text-[#150D18] placeholder:text-[#150D18]/45 focus:border-[var(--cherry)] focus:outline-none transition-colors"
+              className="w-full border-b border-[#150D18]/30 bg-transparent pl-6 pr-7 py-1.5 font-body text-sm font-semibold text-[#150D18] placeholder:text-[#150D18]/45 focus:border-[var(--cherry)] focus:outline-none transition-colors"
             />
             {query && (
               <button
@@ -202,10 +201,10 @@ export function MenuCatalog() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 pt-10 md:pt-14">
         {visibleSections.length === 0 ? (
           <div className="mx-auto max-w-md border border-[#150D18]/20 bg-[#FFFBF4] rounded-xl p-10 text-center space-y-4">
-            <p className="font-shout text-3xl text-[#150D18]">
+            <p className="font-display text-2xl sm:text-3xl leading-[1.15] text-[#150D18]">
               NO MATCHES FOR “{query}”
             </p>
-            <p className="text-sm text-[var(--muted-on-light)]">
+            <p className="text-sm text-prose-light">
               Try searching for chocolate, paan, brownie, pizza, or shake.
             </p>
             <button
@@ -214,9 +213,9 @@ export function MenuCatalog() {
                 setQuery("");
                 setActiveCategory("All");
               }}
-              className="rounded-full bg-[#150D18] px-5 py-2.5 font-data text-xs tracking-[0.12em] text-[var(--buttercream)] hover:bg-[var(--cherry)] transition-colors cursor-pointer"
+              className="btn-cherry-icing px-5 py-2.5 text-sm"
             >
-              RESET FILTERS
+              Reset filters
             </button>
           </div>
         ) : (
@@ -225,10 +224,10 @@ export function MenuCatalog() {
               {visibleSections.map(({ category, note, items }) => (
                 <div key={category} className="space-y-2">
                   <div className="flex flex-col sm:flex-row items-center sm:items-baseline justify-between gap-1 pb-3 border-b border-[#150D18]/25 text-center sm:text-left">
-                    <h2 className="font-shout text-3xl sm:text-4xl text-[#150D18]">
+                    <h2 className="font-display text-2xl sm:text-3xl leading-[1.12] text-[#150D18]">
                       {category}
                     </h2>
-                    <span className="font-data text-[10px] tracking-[0.16em] text-[#150D18]/55">
+                    <span className="font-data text-lg leading-none tracking-[0.08em] text-[#150D18]/60">
                       {note}
                     </span>
                   </div>
@@ -238,19 +237,16 @@ export function MenuCatalog() {
                       const isSelected = activeItem.id === item.id;
                       const isMobileExpanded = expandedMobileId === item.id;
                       const cake = isCakeItem(item);
-                      const isPriceFlipped = cake && flippedPriceId === item.id;
                       const rowPreview = getPreviewAsset(item);
 
                       return (
                         <div
                           key={item.id}
+                          data-selected={isSelected ? "true" : "false"}
+                          data-cake={cake ? "true" : "false"}
                           onMouseEnter={() => setActiveId(item.id)}
                           onFocus={() => setActiveId(item.id)}
-                          className={`group border-b transition-colors duration-200 ${
-                            isSelected
-                              ? "border-[var(--cherry)] border-b-2"
-                              : "border-[#150D18]/22 hover:border-[var(--cherry)]"
-                          }`}
+                          className="menu-row-link group"
                         >
                           <div className="flex items-center justify-between gap-2 sm:gap-3 py-4">
                             <button
@@ -263,7 +259,7 @@ export function MenuCatalog() {
                                 );
                               }}
                               aria-expanded={isMobileExpanded}
-                              className="flex flex-1 min-w-0 items-baseline text-left gap-2 cursor-pointer focus-visible:outline-none"
+                              className="flex flex-1 min-w-0 items-baseline text-left gap-2.5 cursor-pointer"
                             >
                               <img
                                 src="/assets/svgs/icon-eggless-veg.svg"
@@ -271,16 +267,16 @@ export function MenuCatalog() {
                                 className="w-3.5 h-3.5 shrink-0 self-center"
                               />
                               <span
-                                className={`font-body text-[15px] sm:text-lg font-semibold leading-snug transition-colors ${
+                                className={`menu-row-title text-base sm:text-lg leading-[1.28] ${
                                   isSelected
-                                    ? "text-[#150D18]"
-                                    : "text-[#150D18]/90 group-hover:text-[#150D18]"
+                                    ? "text-[var(--cherry)]"
+                                    : "text-[#150D18]"
                                 }`}
                               >
                                 {item.name}
                               </span>
                               {item.weightOrSize && (
-                                <span className="hidden sm:inline font-data text-[10px] tracking-[0.08em] text-[#150D18]/50 shrink-0">
+                                <span className="hidden sm:inline font-data text-base leading-none tracking-[0.05em] text-[#150D18]/55 shrink-0">
                                   {item.weightOrSize}
                                 </span>
                               )}
@@ -292,16 +288,24 @@ export function MenuCatalog() {
                             </button>
 
                             <div className="flex items-center gap-3 shrink-0">
-                              <span
-                                onMouseEnter={() =>
-                                  cake && setFlippedPriceId(item.id)
-                                }
-                                onMouseLeave={() => setFlippedPriceId(null)}
-                                className="font-data text-sm sm:text-base font-semibold text-[#150D18] tabular-nums whitespace-nowrap"
-                              >
-                                {isPriceFlipped
-                                  ? "~8 slices"
-                                  : formatInrPrice(item)}
+                              <span className="menu-row-price-wrap font-data text-[1.6rem] leading-none text-[#150D18] tabular-nums">
+                                {cake ? (
+                                  <span className="menu-row-price-flip">
+                                    <span className="menu-row-price-face">
+                                      {formatInrPrice(item)}
+                                    </span>
+                                    <span
+                                      aria-hidden="true"
+                                      className="menu-row-price-face menu-row-price-back text-[1.25rem]"
+                                    >
+                                      ~8 slices
+                                    </span>
+                                  </span>
+                                ) : (
+                                  <span className="whitespace-nowrap">
+                                    {formatInrPrice(item)}
+                                  </span>
+                                )}
                               </span>
 
                               <a
@@ -309,7 +313,7 @@ export function MenuCatalog() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={() => playPop()}
-                                className="hidden lg:inline-flex items-center gap-1 font-data text-[10px] tracking-[0.12em] text-[var(--cherry)] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity hover:underline underline-offset-4"
+                                className="hidden lg:inline-flex items-center gap-1 link-icing link-icing-light text-sm text-[var(--cherry)] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
                               >
                                 WhatsApp →
                               </a>
@@ -372,7 +376,7 @@ export function MenuCatalog() {
                                   </p>
                                   <div className="flex items-center gap-3">
                                     {item.weightOrSize && (
-                                      <span className="font-data text-[10px] tracking-[0.12em] text-[#150D18]/60">
+                                      <span className="font-data text-base leading-none tracking-[0.06em] text-[#150D18]/65">
                                         {item.weightOrSize.toUpperCase()}
                                       </span>
                                     )}
@@ -381,7 +385,7 @@ export function MenuCatalog() {
                                       target="_blank"
                                       rel="noopener noreferrer"
                                       onClick={() => playPop()}
-                                      className="inline-flex items-center gap-1.5 rounded-full bg-[var(--cherry)] px-4 py-1.5 font-data text-[11px] tracking-[0.12em] text-[var(--buttercream)]"
+                                      className="btn-cherry-icing px-4 py-1.5 text-xs"
                                     >
                                       <span>Order on WhatsApp</span>
                                       <ArrowRight className="w-3.5 h-3.5" />
@@ -407,7 +411,7 @@ export function MenuCatalog() {
                 data-cursor="taste →"
                 className="overflow-hidden border border-[#150D18]/18 bg-[#FAF0DE] shadow-[0_24px_56px_-30px_rgba(21,13,24,0.32)]"
               >
-                <div className="flex items-center justify-between border-b border-[#150D18]/14 px-5 py-3 font-data text-[10px] tracking-[0.16em] text-[#150D18]/65">
+                <div className="flex items-center justify-between border-b border-[#150D18]/14 px-5 py-3 font-data text-base leading-none tracking-[0.08em] text-[#150D18]/70">
                   <span>{activeItem.category.toUpperCase()}</span>
                   <span>
                     {(activeItem.weightOrSize || "PREPARED FRESH").toUpperCase()}
@@ -470,20 +474,20 @@ export function MenuCatalog() {
 
                 <div className="border-t border-[#150D18]/14 p-6 space-y-4">
                   <div className="flex items-baseline justify-between gap-4">
-                    <h3 className="font-whisper text-3xl leading-[1.18] text-[#150D18]">
+                    <h3 className="font-display text-2xl leading-[1.18] text-[#150D18]">
                       {activeItem.name}
                     </h3>
-                    <span className="font-data text-lg font-semibold text-[#150D18] shrink-0 tabular-nums">
+                    <span className="font-data text-[1.75rem] leading-none text-[#150D18] shrink-0 tabular-nums">
                       {formatInrPrice(activeItem)}
                     </span>
                   </div>
 
-                  <p className="text-sm text-[#150D18]/72 leading-relaxed">
+                  <p className="text-sm sm:text-[15px] text-prose-light leading-[1.72]">
                     {activeItem.description}
                   </p>
 
                   <div className="flex items-center justify-between gap-3 pt-4 border-t border-dashed border-[#150D18]/18">
-                    <span className="inline-flex items-center gap-1.5 font-data text-[10px] tracking-[0.14em] text-[#150D18]/60">
+                    <span className="inline-flex items-center gap-1.5 font-data text-base leading-none tracking-[0.08em] text-[#150D18]/65">
                       <img
                         src="/assets/svgs/icon-eggless-veg.svg"
                         alt="100% Eggless"
@@ -497,7 +501,7 @@ export function MenuCatalog() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => playPop()}
-                      className="inline-flex items-center gap-2 rounded-full bg-[var(--cherry)] px-5 py-2 font-data text-[11px] tracking-[0.12em] text-[var(--buttercream)] hover:bg-[#150D18] transition-colors"
+                      className="btn-cherry-icing px-5 py-2 text-xs sm:text-sm"
                     >
                       <span>Order on WhatsApp</span>
                       <ArrowRight className="w-3.5 h-3.5" />

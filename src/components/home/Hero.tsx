@@ -194,23 +194,23 @@ export function Hero() {
             </svg>
           </div>
 
-          <div className="relative z-20 text-center">
-            <h1 className="display-hero-tilt candle-glow-text select-none text-[var(--buttercream)]">
+          <div className="relative z-20 text-center lg:pr-[110px] xl:pr-[140px]">
+            <h1 className="display-hero-tilt select-none text-[var(--buttercream)]">
               <span className="block overflow-hidden py-1">
                 <span
                   ref={line1Ref}
-                  className="display-hero block leading-[1.02]"
-                  style={{ fontSize: "clamp(2.85rem, 8.6vw, 8.2rem)" }}
+                  className="display-hero block leading-[0.98]"
+                  style={{ fontSize: "clamp(3rem, 8.6vw, 8.2rem)" }}
                 >
                   HEAVEN IS
                 </span>
               </span>
 
-              <span className="block overflow-hidden py-1.5 -mt-1 sm:-mt-2">
+              <span className="block overflow-hidden py-1 -mt-1 sm:-mt-2">
                 <span
                   ref={line2Ref}
-                  className="display-hero block text-[var(--halo)] leading-[1.08]"
-                  style={{ fontSize: "clamp(2.45rem, 7.4vw, 6.8rem)" }}
+                  className="display-hero block text-[var(--halo)] leading-[1.04]"
+                  style={{ fontSize: "clamp(2.6rem, 7.4vw, 6.8rem)" }}
                 >
                   one floor
                 </span>
@@ -219,8 +219,8 @@ export function Hero() {
               <span className="block py-1 -mt-1 sm:-mt-2">
                 <span
                   ref={line3Ref}
-                  className="display-hero block leading-[1.02]"
-                  style={{ fontSize: "clamp(2.55rem, 8vw, 7.75rem)" }}
+                  className="display-hero block leading-[0.98]"
+                  style={{ fontSize: "clamp(2.7rem, 7.8vw, 7.5rem)" }}
                 >
                   DOWNSTAIRS.
                 </span>
@@ -232,7 +232,7 @@ export function Hero() {
             </p>
           </div>
 
-          <div className="mt-6 sm:mt-8 w-full flex justify-center lg:mt-0 lg:w-auto lg:pointer-events-none lg:absolute lg:inset-y-0 lg:right-[-1%] xl:right-[2%] lg:flex lg:items-center z-30">
+          <div className="mt-6 sm:mt-8 w-full flex justify-center lg:mt-0 lg:w-auto lg:pointer-events-none lg:absolute lg:inset-y-0 lg:right-[-3%] xl:right-[-1%] lg:flex lg:items-center z-30">
             <div
               ref={stageWrapRef}
               className="pointer-events-auto w-full lg:w-auto will-change-transform [perspective:1100px]"
