@@ -337,14 +337,6 @@ html[data-theme="midnight"] .bg-after-hours {
   display: none;
 }
 
-@media (pointer: fine) {
-  html.has-custom-cursor,
-  html.has-custom-cursor a,
-  html.has-custom-cursor button {
-    cursor: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

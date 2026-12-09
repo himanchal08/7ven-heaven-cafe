@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { LiftDoors } from "@/components/preloader/LiftDoors";
-import { Cursor } from "@/components/chrome/Cursor";
+import { PointerTrail } from "@/components/chrome/PointerTrail";
 import { ToastStack } from "@/components/chrome/ToastStack";
 import { showToast } from "@/lib/motion/floorStore";
 import { playLiftDing } from "@/lib/motion/sound";
@@ -139,7 +139,7 @@ export function GlobalChrome() {
   return (
     <>
       <LiftDoors />
-      <Cursor />
+      <PointerTrail />
       <ToastStack />
       <canvas
         ref={sprinkleCanvasRef}
