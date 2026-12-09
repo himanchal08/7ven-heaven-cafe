@@ -157,7 +157,7 @@ export function MenuCatalog() {
       )}
 
       {/* Sticky Bakery Price-Board Filter Rail (extends cleanly behind transparent fixed Navbar so rows never bleed through) */}
-      <div className="sticky top-0 z-30 bg-[var(--buttercream)] border-b border-[var(--line-light)] pt-[66px] sm:pt-[74px] pb-4 shadow-[0_6px_18px_-10px_rgba(21,13,24,0.16)]">
+      <div className="sticky top-0 z-30 bg-[var(--buttercream)] border-b border-[var(--line-light)] pt-[64px] md:pt-[72px] pb-4 shadow-[0_6px_18px_-10px_rgba(21,13,24,0.16)]">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12 space-y-3.5">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="relative w-full md:max-w-sm">

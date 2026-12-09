@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import gsap from "gsap";
 
 interface Sprinkle {
   x: number;
@@ -14,7 +15,13 @@ interface Sprinkle {
   color: string;
 }
 
-const SPRINKLE_COLORS = ["#FFC23D", "#E1213A", "#F6EAD7", "#F4C9D2"];
+const SPRINKLE_COLORS = ["#FFC23D", "#F6EAD7"];
+
+function formatCursorLabel(raw: string): string {
+  const trimmed = raw.trim();
+  if (trimmed.toLowerCase() === "taste") return "taste →";
+  return trimmed;
+}
 
 export function Cursor() {
   const dotRef = useRef<HTMLDivElement>(null);
@@ -42,31 +49,35 @@ export function Cursor() {
     resize();
     window.addEventListener("resize", resize);
 
-    let mx = -100;
-    let my = -100;
-    let cx = -100;
-    let cy = -100;
+    gsap.set(dot, { xPercent: -50, yPercent: -50, x: -100, y: -100 });
+    const moveX = gsap.quickTo(dot, "x", { duration: 0.22, ease: "power3.out" });
+    const moveY = gsap.quickTo(dot, "y", { duration: 0.22, ease: "power3.out" });
+
     let lastX = -100;
     let lastY = -100;
     let visible = false;
     let canvasDirty = false;
     let rafId = 0;
-    let mode: "default" | "interactive" | "taste" = "default";
+    let activeMode = "default";
     const sprinkles: Sprinkle[] = [];
 
-    const setMode = (next: typeof mode) => {
-      if (mode === next) return;
-      mode = next;
-      if (next === "taste") {
-        dot.style.width = "82px";
-        dot.style.height = "32px";
+    const setMode = (nextMode: string, pillText = "") => {
+      if (activeMode === nextMode && (!pillText || label.textContent === pillText)) {
+        return;
+      }
+      activeMode = nextMode;
+
+      if (nextMode === "pill") {
+        label.textContent = pillText;
+        dot.style.width = `${Math.max(68, pillText.length * 8 + 26)}px`;
+        dot.style.height = "30px";
         dot.style.backgroundColor = "#F6EAD7";
         dot.style.borderColor = "#150D18";
         dot.style.borderWidth = "1.5px";
         label.style.opacity = "1";
-      } else if (next === "interactive") {
-        dot.style.width = "28px";
-        dot.style.height = "28px";
+      } else if (nextMode === "interactive") {
+        dot.style.width = "26px";
+        dot.style.height = "26px";
         dot.style.backgroundColor = "rgba(255, 194, 61, 0.14)";
         dot.style.borderColor = "#FFC23D";
         dot.style.borderWidth = "1.5px";
@@ -81,11 +92,7 @@ export function Cursor() {
       }
     };
 
-    const render = () => {
-      cx += (mx - cx) * 0.26;
-      cy += (my - cy) * 0.26;
-      dot.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) translate(-50%, -50%)`;
-
+    const renderSprinkles = () => {
       if (sprinkles.length > 0) {
         if (!canvasDirty) {
           canvas.style.display = "block";
@@ -119,57 +126,54 @@ export function Cursor() {
       }
 
       // Stop RAF automatically once settled & sprinkle-free (0% idle CPU)
-      if (
-        Math.abs(mx - cx) > 0.35 ||
-        Math.abs(my - cy) > 0.35 ||
-        sprinkles.length > 0
-      ) {
-        rafId = window.requestAnimationFrame(render);
+      if (sprinkles.length > 0) {
+        rafId = window.requestAnimationFrame(renderSprinkles);
       } else {
         rafId = 0;
       }
     };
 
-    const ensureLoop = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(render);
-    };
-
     const onMove = (e: MouseEvent) => {
-      mx = e.clientX;
-      my = e.clientY;
+      const mx = e.clientX;
+      const my = e.clientY;
       if (!visible) {
-        cx = mx;
-        cy = my;
+        gsap.set(dot, { x: mx, y: my });
         lastX = mx;
         lastY = my;
         visible = true;
         dot.style.opacity = "1";
+      } else {
+        moveX(mx);
+        moveY(my);
       }
 
       const dx = mx - lastX;
       const dy = my - lastY;
-      if (dx * dx + dy * dy > 900 && sprinkles.length < 24) {
+      if (dx * dx + dy * dy > 780 && sprinkles.length < 24) {
         sprinkles.push({
           x: mx,
           y: my,
           vx: dx * 0.04 + (Math.random() - 0.5) * 1.2,
-          vy: dy * 0.04 + (Math.random() - 0.5) * 1.2 + 0.5,
+          vy: dy * 0.04 + (Math.random() - 0.5) * 1.2 + 0.45,
           rot: Math.random() * Math.PI,
           vrot: (Math.random() - 0.5) * 0.16,
           life: 0,
-          maxLife: 24 + Math.random() * 14,
+          maxLife: 22 + Math.random() * 14,
           color:
             SPRINKLE_COLORS[
               Math.floor(Math.random() * SPRINKLE_COLORS.length)
             ],
         });
+        if (!rafId) rafId = window.requestAnimationFrame(renderSprinkles);
       }
       lastX = mx;
       lastY = my;
 
       const target = e.target as HTMLElement | null;
-      if (target?.closest("[data-cursor='taste']")) {
-        setMode("taste");
+      const customCursorEl = target?.closest<HTMLElement>("[data-cursor]");
+      const cursorVal = customCursorEl?.dataset.cursor;
+      if (cursorVal) {
+        setMode("pill", formatCursorLabel(cursorVal));
       } else if (
         target?.closest("a, button, [role='button'], input, textarea, select")
       ) {
@@ -177,8 +181,6 @@ export function Cursor() {
       } else {
         setMode("default");
       }
-
-      ensureLoop();
     };
 
     const onLeave = () => {
@@ -220,9 +222,9 @@ export function Cursor() {
         <span
           ref={labelRef}
           style={{ opacity: 0 }}
-          className="font-led text-[10px] tracking-[0.12em] text-[#150D18] whitespace-nowrap transition-opacity duration-150"
+          className="font-data text-[10px] tracking-[0.12em] uppercase text-[#150D18] whitespace-nowrap transition-opacity duration-150"
         >
-          TASTE →
+          taste →
         </span>
       </div>
     </>

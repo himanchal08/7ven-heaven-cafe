@@ -13,6 +13,7 @@ export const assets = {
   brand: {
     markSvg: "/assets/logos/logo-7ven-heaven-mark.svg",
     wordmarkSvg: "/assets/logos/logo-7ven-heaven-wordmark.svg",
+    wordmarkDarkSvg: "/assets/logos/logo-7ven-heaven-wordmark-dark.svg",
     faviconSvg: "/assets/logos/favicon.svg",
     ogImage: "/assets/og-image.png",
   },
@@ -103,8 +104,8 @@ export const assets = {
   } satisfies Record<string, AssetSlot>,
 
   audio: {
-    liftDing: null as string | null,
-    candleWhoosh: null as string | null,
-    pop: null as string | null,
+    liftDing: "/audio/lift-ding.wav",
+    candleWhoosh: "/audio/candle-whoosh.wav",
+    pop: "/audio/pop.wav",
   },
 } as const;

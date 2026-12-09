@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 140" fill="none" role="img" aria-label="7ven Heaven Cafe Wordmark">
+  <g transform="translate(18, 12)">
+    <path d="M 46 8 C 54 19 54 30 46 34 C 38 30 38 19 46 8 Z" fill="#FFC23D" />
+    <circle cx="46" cy="24" r="2.8" fill="#E1213A" />
+    <path d="M 10 42 H 82 V 56 L 44 114 H 24 L 58 58 H 24 V 68 H 10 V 42 Z" fill="#150D18" />
+    <path d="M 58 90 H 70 V 99 H 82 V 108 H 92" stroke="#E1213A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <line x1="126" y1="36" x2="126" y2="112" stroke="#150D18" stroke-opacity="0.22" stroke-width="2" />
+  <g transform="translate(148, 42)" fill="#150D18">
+    <path d="M 0 0 H 12 L 22 40 L 32 0 H 44 L 28 54 H 16 L 0 0 Z" />
+    <path d="M 54 0 H 88 V 10 H 66 V 22 H 84 V 32 H 66 V 44 H 88 V 54 H 54 V 0 Z" />
+    <path d="M 98 0 H 110 L 128 34 V 0 H 139 V 54 H 127 L 109 20 V 54 H 98 V 0 Z" />
+    <circle cx="164" cy="46" r="5.5" fill="#E1213A" />
+    <path d="M 190 0 H 202 V 21 H 222 V 0 H 234 V 54 H 222 V 32 H 202 V 54 H 190 V 0 Z" />
+    <path d="M 246 0 H 280 V 10 H 258 V 22 H 276 V 32 H 258 V 44 H 280 V 54 H 246 V 0 Z" />
+    <path d="M 304 0 H 316 L 334 54 H 321 L 317 42 H 301 L 297 54 H 285 L 304 0 Z M 304 32 H 314 L 309 15 L 304 32 Z" />
+    <path d="M 336 0 H 348 L 358 40 L 368 0 H 380 L 364 54 H 352 L 336 0 Z" />
+    <path d="M 390 0 H 424 V 10 H 402 V 22 H 420 V 32 H 402 V 44 H 424 V 54 H 390 V 0 Z" />
+    <path d="M 434 0 H 446 L 464 34 V 0 H 475 V 54 H 463 L 445 20 V 54 H 434 V 0 Z" />
+  </g>
+  <line x1="148" y1="110" x2="623" y2="110" stroke="#150D18" stroke-opacity="0.28" stroke-width="1.5" />
+</svg>

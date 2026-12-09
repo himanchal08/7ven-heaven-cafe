@@ -35,7 +35,7 @@ export default function LegalPage() {
 
       <main className="flex-1">
         <section
-          data-floor="L0"
+          data-floor="L"
           data-floor-label="FINE PRINT"
           aria-label="Legal hero"
           className="bg-after-hours text-[var(--buttercream)] pt-28 md:pt-36 pb-16 md:pb-20"

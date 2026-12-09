@@ -4,9 +4,7 @@ import "./globals.css";
 import { siteConfig } from "@/config/siteConfig";
 import { getSiteUrl } from "@/lib/siteUrl";
 import { MotionProvider } from "@/lib/motion/MotionProvider";
-import { LiftDoors } from "@/components/preloader/LiftDoors";
-import { Cursor } from "@/components/chrome/Cursor";
-import { ToastStack } from "@/components/chrome/ToastStack";
+import { GlobalChrome } from "@/components/GlobalChrome";
 
 const bigShoulders = localFont({
   src: "./fonts/BigShouldersDisplay-Variable.woff2",
@@ -33,14 +31,14 @@ const kalam = localFont({
 const ibmPlexMono = localFont({
   src: "./fonts/IBMPlexMono-Medium.woff2",
   weight: "500",
-  variable: "--font-led",
+  variable: "--font-data",
   display: "swap",
 });
 
 const manrope = localFont({
   src: "./fonts/Manrope-Variable.woff2",
   weight: "400 700",
-  variable: "--font-sans",
+  variable: "--font-body",
   display: "swap",
 });
 
@@ -177,10 +175,8 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(BAKERY_JSON_LD) }}
         />
         <MotionProvider>
-          <LiftDoors />
-          <Cursor />
+          <GlobalChrome />
           {children}
-          <ToastStack />
         </MotionProvider>
       </body>
     </html>

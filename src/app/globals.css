@@ -22,12 +22,13 @@
 
 /* Automatic / Manual Midnight Mode (after 9 PM IST) */
 html[data-theme="midnight"] {
-  --night: #0b060e;
+  --night: #0b060d;
   --night-deep: #060308;
-  --night-elevated: #160e1b;
-  --buttercream: #f2e2c6;
-  --halo: #ffcb52;
-  --line-dark: rgba(255, 203, 82, 0.2);
+  --night-elevated: #170e1c;
+  --buttercream: #ede0cb;
+  --halo: #ffd166;
+  --sugar: #241626;
+  --line-dark: rgba(255, 209, 102, 0.2);
 }
 
 @theme inline {
@@ -41,8 +42,10 @@ html[data-theme="midnight"] {
   --font-shout: var(--font-shout), "Big Shoulders Display", system-ui, sans-serif;
   --font-whisper: var(--font-whisper), "Cormorant Garamond", Georgia, serif;
   --font-scribble: var(--font-scribble), "Kalam", cursive;
-  --font-led: var(--font-led), "IBM Plex Mono", ui-monospace, monospace;
-  --font-sans: var(--font-sans), "Manrope", system-ui, sans-serif;
+  --font-data: var(--font-data), "IBM Plex Mono", ui-monospace, monospace;
+  --font-led: var(--font-data), "IBM Plex Mono", ui-monospace, monospace;
+  --font-body: var(--font-body), "Manrope", system-ui, sans-serif;
+  --font-sans: var(--font-body), "Manrope", system-ui, sans-serif;
 }
 
 html {
@@ -69,7 +72,7 @@ html.lenis body {
 }
 
 body {
-  font-family: var(--font-sans, "Manrope", system-ui, sans-serif);
+  font-family: var(--font-body, "Manrope", system-ui, sans-serif);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
@@ -106,9 +109,10 @@ body.no-scroll {
   line-height: 1.18;
 }
 
+.font-data,
 .font-led,
 .font-mono-label {
-  font-family: var(--font-led, "IBM Plex Mono", ui-monospace, monospace);
+  font-family: var(--font-data, var(--font-led, "IBM Plex Mono", ui-monospace, monospace));
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.06em;
@@ -173,7 +177,7 @@ html[data-theme="midnight"] .bg-after-hours {
 }
 
 .icing-btn:active {
-  transform: scale(0.95);
+  transform: scale(0.96);
 }
 
 .icing-btn-cherry {

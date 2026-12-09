@@ -13,7 +13,7 @@ export function LegalTabs() {
   const [active, setActive] = useState<string>("privacy");
 
   return (
-    <div className="sticky top-0 z-30 bg-[var(--buttercream)] border-b border-[var(--line-light)] pt-[66px] sm:pt-[74px] pb-4 shadow-[0_6px_18px_-10px_rgba(21,13,24,0.14)]">
+    <div className="sticky top-0 z-30 bg-[var(--buttercream)] border-b border-[var(--line-light)] pt-[64px] md:pt-[72px] pb-4 shadow-[0_6px_18px_-10px_rgba(21,13,24,0.14)]">
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
         <nav
           aria-label="Legal sections"

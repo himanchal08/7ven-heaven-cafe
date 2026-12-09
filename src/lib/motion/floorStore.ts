@@ -18,7 +18,7 @@ export type ThemePreference = "auto" | "night" | "midnight";
 // Cached SSR snapshots (React 19 requires referentially stable getServerSnapshot values)
 const SERVER_FLOOR: FloorState = {
   code: "G",
-  label: "STREET LEVEL",
+  label: "HERO",
   direction: "idle",
 };
 const EMPTY_TOASTS: ToastItem[] = [];
@@ -26,7 +26,7 @@ const EMPTY_TOASTS: ToastItem[] = [];
 let floorState: FloorState = SERVER_FLOOR;
 const floorListeners = new Set<() => void>();
 
-const FLOOR_ORDER = ["G", "07", "06", "05", "04", "03", "02", "01", "B1"];
+const FLOOR_ORDER = ["G", "07", "06", "05", "04", "03", "02", "01", "B1", "L"];
 
 export function setCurrentFloor(code: string, label: string) {
   if (floorState.code === code && floorState.label === label) return;

@@ -62,7 +62,7 @@ export default function CateringPage() {
 
       <main className="flex-1">
         <section
-          data-floor="E2"
+          data-floor="03"
           data-floor-label="BIG DAYS"
           aria-label="Catering hero"
           className="relative bg-after-hours text-[var(--buttercream)] pt-28 md:pt-36 pb-16 md:pb-24"

@@ -37,7 +37,7 @@ export default function MenuPage() {
 
       <main className="flex-1">
         <section
-          data-floor="C1"
+          data-floor="04"
           data-floor-label="THE COUNTER"
           aria-label="The Counter Menu Hero"
           className="relative bg-after-hours text-[var(--buttercream)] pt-28 md:pt-36 pb-16 md:pb-20"

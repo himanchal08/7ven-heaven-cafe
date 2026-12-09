@@ -43,15 +43,9 @@ function computeIstClock(): IstClockState {
 
   let countdownText: string;
   if (!isOpen) {
-    const minsUntilOpen =
-      currentMins < openMins
-        ? openMins - currentMins
-        : 24 * 60 - currentMins + openMins;
-    const h = Math.floor(minsUntilOpen / 60);
-    const m = minsUntilOpen % 60;
-    countdownText = h > 0 ? `OPENS IN ${h}H ${m}M` : `OPENS IN ${m}M`;
+    countdownText = "OPENS AT 10 AM";
   } else if (isLastCall) {
-    countdownText = `LAST CALL · ${minsUntilClose} MIN`;
+    countdownText = `LAST CALL, ${minsUntilClose} MIN`;
   } else {
     const h = Math.floor(minsUntilClose / 60);
     const m = minsUntilClose % 60;
@@ -80,7 +74,7 @@ const SSR_DEFAULT: IstClockState = {
   isLastCall: false,
   weekday: "",
   timeFormatted: "",
-  countdownText: "OPEN DAILY · TILL 12 AM",
+  countdownText: "OPEN DAILY 10 AM - 12 AM",
 };
 
 export function useIstClock(): IstClockState {

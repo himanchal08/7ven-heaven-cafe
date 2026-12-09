@@ -78,7 +78,7 @@ export default function VisitPage() {
 
       <main className="flex-1">
         <section
-          data-floor="M1"
+          data-floor="B1"
           data-floor-label="FIND HEAVEN"
           aria-label="Visit hero"
           className="relative bg-after-hours text-[var(--buttercream)] pt-28 md:pt-36 pb-16 md:pb-24"
