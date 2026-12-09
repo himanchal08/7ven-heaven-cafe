@@ -5,16 +5,17 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import gsap from "gsap";
 import { playLiftDing } from "@/lib/motion/sound";
 
-const SEQUENCE = [
-  { code: "G", label: "SHIVPURI ROAD" },
-  { code: "1", label: "DESCENDING" },
-  { code: "B1", label: "7VEN HEAVEN" },
+const CANDLES = [
+  { x: 70, topY: 40, h: 20, delay: 0 },
+  { x: 90, topY: 32, h: 28, delay: 0.06 },
+  { x: 110, topY: 40, h: 20, delay: 0.12 },
 ] as const;
 
 export function LiftDoors() {
   const prefersReduced = useReducedMotion();
   const [mounted, setMounted] = useState(true);
-  const [stepIdx, setStepIdx] = useState(0);
+  const [fillPct, setFillPct] = useState(12);
+  const [candlesLit, setCandlesLit] = useState(false);
   const [doorsOpen, setDoorsOpen] = useState(false);
   const leftDoorRef = useRef<HTMLDivElement>(null);
   const rightDoorRef = useRef<HTMLDivElement>(null);
@@ -66,30 +67,39 @@ export function LiftDoors() {
       document.readyState === "complete"
         ? Promise.resolve()
         : new Promise<void>((res) => {
-            const onLoad = () => res();
-            window.addEventListener("load", onLoad, { once: true });
+            window.addEventListener("load", () => res(), { once: true });
           });
-    const minTick = new Promise<void>((res) => {
-      timers.push(window.setTimeout(() => setStepIdx(1), 220));
-      timers.push(
-        window.setTimeout(() => {
-          setStepIdx(2);
-          res();
-        }, 460)
-      );
+
+    // Smoothly fill the cake while assets initialize
+    timers.push(window.setTimeout(() => !cancelled && setFillPct(42), 90));
+    timers.push(window.setTimeout(() => !cancelled && setFillPct(74), 260));
+    timers.push(window.setTimeout(() => !cancelled && setFillPct(90), 430));
+
+    const minBakeWait = new Promise<void>((res) => {
+      timers.push(window.setTimeout(res, 560));
     });
     const maxWait = new Promise<void>((res) => {
-      timers.push(window.setTimeout(res, 850));
+      timers.push(window.setTimeout(res, 950));
     });
 
-    Promise.race([Promise.all([fontsReady, windowReady, minTick]), maxWait]).then(
-      () => {
-        if (!cancelled) {
-          setStepIdx(2);
-          triggerOpen(0.42);
-        }
-      }
-    );
+    Promise.race([
+      Promise.all([fontsReady, windowReady, minBakeWait]),
+      maxWait,
+    ]).then(() => {
+      if (cancelled || openedRef.current) return;
+      setFillPct(100);
+      timers.push(
+        window.setTimeout(() => {
+          if (cancelled || openedRef.current) return;
+          setCandlesLit(true);
+          timers.push(
+            window.setTimeout(() => {
+              if (!cancelled) triggerOpen(0.42);
+            }, 340)
+          );
+        }, 160)
+      );
+    });
 
     return () => {
       cancelled = true;
@@ -99,14 +109,19 @@ export function LiftDoors() {
 
   if (!mounted) return null;
 
-  const current = SEQUENCE[stepIdx] ?? SEQUENCE[2];
-  const pct = stepIdx === 0 ? "34%" : stepIdx === 1 ? "68%" : "100%";
+  // Cake fill spans from y=136 (bottom) to y=60 (top) -> total height 76
+  const fillHeight = (fillPct / 100) * 78;
+  const fillTopY = 136 - fillHeight;
 
   return (
     <div
       role="status"
-      aria-label="Descending to 7ven Heaven Cafe"
-      onClick={() => triggerOpen(0.32)}
+      aria-label="Baking 7ven Heaven Cafe"
+      onClick={() => {
+        setFillPct(100);
+        setCandlesLit(true);
+        triggerOpen(0.32);
+      }}
       className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden cursor-pointer select-none"
     >
       <div
@@ -126,45 +141,176 @@ export function LiftDoors() {
       <AnimatePresence>
         {!doorsOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
+            initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.94 }}
-            transition={{ duration: 0.28 }}
-            className="relative z-10 flex flex-col items-center gap-3.5 px-8 py-7 rounded-2xl border border-[var(--halo)]/35 bg-[var(--night-deep)] shadow-[0_24px_70px_rgba(0,0,0,0.6)] min-w-[260px]"
+            exit={{ opacity: 0, scale: 0.92 }}
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            className="relative z-10 flex flex-col items-center gap-2.5 px-7 py-6 rounded-3xl border border-[var(--halo)]/30 bg-[var(--night-deep)]/95 shadow-[0_24px_70px_rgba(0,0,0,0.62)]"
           >
-            <div className="flex items-center gap-2 font-data text-sm leading-none tracking-[0.1em] text-[var(--buttercream)]/70">
-              <span className="h-3.5 w-3.5 rounded-full border-2 border-[var(--halo)]/35 border-t-[var(--halo)] animate-spin" />
-              <span>LOADING FLOOR B1</span>
-            </div>
+            <svg
+              viewBox="0 0 180 165"
+              className="w-40 h-36 sm:w-44 sm:h-40 overflow-visible"
+              aria-hidden="true"
+            >
+              <defs>
+                <clipPath id="cake-loader-clip">
+                  <path d="M56 66 Q56 60 62 60 H118 Q124 60 124 66 V96 H136 Q142 96 142 102 V136 H38 V102 Q38 96 44 96 H56 Z" />
+                </clipPath>
+                <radialGradient id="candle-halo-grad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stopColor="var(--halo)" stopOpacity="0.45" />
+                  <stop offset="65%" stopColor="var(--halo)" stopOpacity="0.12" />
+                  <stop offset="100%" stopColor="var(--halo)" stopOpacity="0" />
+                </radialGradient>
+              </defs>
 
-            <div className="flex items-center gap-3">
-              <span className="font-data text-xl leading-none text-[var(--halo)]">
-                ▼
-              </span>
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={current.code}
-                  initial={{ y: 12, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: -12, opacity: 0 }}
-                  transition={{ duration: 0.16 }}
-                  className="font-data text-6xl leading-none text-[var(--halo)] min-w-[76px] text-center"
-                >
-                  {current.code}
-                </motion.span>
-              </AnimatePresence>
-            </div>
+              {candlesLit && (
+                <motion.ellipse
+                  cx="90"
+                  cy="28"
+                  rx="56"
+                  ry="30"
+                  fill="url(#candle-halo-grad)"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.28 }}
+                />
+              )}
 
-            <span className="font-data text-base leading-none tracking-[0.1em] text-[var(--buttercream)]/88">
-              {current.label}
-            </span>
+              {/* Rising cake batter + jam + icing fill */}
+              <g clipPath="url(#cake-loader-clip)">
+                <rect
+                  x="34"
+                  y={fillTopY}
+                  width="112"
+                  height={fillHeight + 4}
+                  fill="var(--halo)"
+                  className="transition-all duration-200 ease-out"
+                />
+                {fillPct >= 28 && (
+                  <rect
+                    x="36"
+                    y="114"
+                    width="108"
+                    height="5"
+                    fill="var(--cherry)"
+                    opacity={Math.min(1, (fillPct - 24) / 25)}
+                  />
+                )}
+                {fillPct >= 62 && (
+                  <path
+                    d="M36 96 H144 V103 Q136 108 128 103 Q120 98 112 104 Q104 110 96 103 Q88 97 80 104 Q72 110 64 103 Q56 97 48 104 Q41 108 36 102 Z"
+                    fill="var(--buttercream)"
+                    opacity={Math.min(1, (fillPct - 58) / 22)}
+                  />
+                )}
+                {fillPct >= 75 && (
+                  <rect
+                    x="54"
+                    y="77"
+                    width="72"
+                    height="4.5"
+                    fill="var(--cherry)"
+                    opacity={Math.min(1, (fillPct - 70) / 20)}
+                  />
+                )}
+                {fillPct >= 90 && (
+                  <path
+                    d="M54 60 H126 V68 Q119 74 112 67 Q105 61 98 68 Q90 75 82 67 Q74 61 66 68 Q60 73 54 67 Z"
+                    fill="var(--buttercream)"
+                    opacity={Math.min(1, (fillPct - 86) / 14)}
+                  />
+                )}
+              </g>
 
-            <div className="w-full h-1 rounded-full bg-[var(--line-dark)] overflow-hidden mt-1">
-              <div
-                className="h-full bg-[var(--halo)] transition-all duration-300 ease-out"
-                style={{ width: pct }}
+              {/* Cake 2-tier outline & stand */}
+              <path
+                d="M56 96 V66 Q56 60 62 60 H118 Q124 60 124 66 V96"
+                fill="none"
+                stroke="var(--buttercream)"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeOpacity="0.9"
               />
-            </div>
+              <path
+                d="M38 136 V102 Q38 96 44 96 H136 Q142 96 142 102 V136"
+                fill="none"
+                stroke="var(--buttercream)"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeOpacity="0.9"
+              />
+              <path
+                d="M28 136 H152 M42 136 L48 143 H132 L138 136 M83 143 V153 M97 143 V153 M70 153 H110"
+                fill="none"
+                stroke="var(--buttercream)"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeOpacity="0.72"
+              />
+
+              {/* Three top candles + lit flames on 100% */}
+              {CANDLES.map((candle, i) => (
+                <g key={i}>
+                  <rect
+                    x={candle.x - 3}
+                    y={candle.topY}
+                    width="6"
+                    height={candle.h}
+                    rx="2"
+                    fill={
+                      candlesLit
+                        ? "var(--buttercream)"
+                        : "rgba(246, 234, 215, 0.35)"
+                    }
+                    stroke="var(--buttercream)"
+                    strokeWidth="1.6"
+                  />
+                  <line
+                    x1={candle.x}
+                    y1={candle.topY}
+                    x2={candle.x}
+                    y2={candle.topY - 5}
+                    stroke="var(--buttercream)"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                  />
+                  {candlesLit && (
+                    <motion.g
+                      initial={{ opacity: 0, scale: 0 }}
+                      animate={{
+                        opacity: 1,
+                        scale: [1, 1.08, 0.96, 1.04, 1],
+                        y: [0, -1, 0],
+                      }}
+                      transition={{
+                        delay: candle.delay,
+                        duration: 0.32,
+                        ease: [0.34, 1.56, 0.64, 1],
+                      }}
+                      style={{
+                        transformOrigin: `${candle.x}px ${candle.topY - 5}px`,
+                      }}
+                    >
+                      <path
+                        d={`M${candle.x} ${candle.topY - 19} C${candle.x + 5.5} ${candle.topY - 12}, ${candle.x + 5.5} ${candle.topY - 6}, ${candle.x} ${candle.topY - 5} C${candle.x - 5.5} ${candle.topY - 6}, ${candle.x - 5.5} ${candle.topY - 12}, ${candle.x} ${candle.topY - 19} Z`}
+                        fill="var(--halo)"
+                      />
+                      <path
+                        d={`M${candle.x} ${candle.topY - 14} C${candle.x + 2.6} ${candle.topY - 10}, ${candle.x + 2.4} ${candle.topY - 6.5}, ${candle.x} ${candle.topY - 6} C${candle.x - 2.4} ${candle.topY - 6.5}, ${candle.x - 2.6} ${candle.topY - 10}, ${candle.x} ${candle.topY - 14} Z`}
+                        fill="#FFF8E7"
+                      />
+                    </motion.g>
+                  )}
+                </g>
+              ))}
+            </svg>
+
+            <span className="font-data text-base leading-none tracking-[0.12em] text-[var(--halo)]">
+              {candlesLit ? "CANDLES LIT · FLOOR B1" : `BAKING FLOOR B1 · ${fillPct}%`}
+            </span>
           </motion.div>
         )}
       </AnimatePresence>

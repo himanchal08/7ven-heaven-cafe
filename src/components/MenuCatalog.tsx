@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronDown, Search, X } from "lucide-react";
 import {
@@ -25,8 +25,8 @@ const TAB_LABELS: Record<"All" | MenuCategory, string> = {
 };
 
 const CATEGORY_NOTES: Record<MenuCategory, string> = {
-  "Classic Cakes": "500G · 1 KG AVAILABLE",
-  "Exotic Cakes": "500G · SIGNATURE LINEUP",
+  "Classic Cakes": "500G · ~8 SLICES · 1 KG ON ORDER",
+  "Exotic Cakes": "500G · ~8 SLICES · SIGNATURE",
   "Pastries & Brownies": "WARMED ON CUE",
   "Ice Cream": "SCOOPS & SUNDAES",
   "Café Savouries": "HOT FROM THE OVEN",
@@ -63,6 +63,13 @@ function isCakeItem(item: MenuItem): boolean {
   );
 }
 
+function formatWeightLabel(item: MenuItem): string | null {
+  if (isCakeItem(item)) {
+    return item.weightOrSize ? `${item.weightOrSize} · ~8 slices` : "~8 slices";
+  }
+  return item.weightOrSize ?? null;
+}
+
 export function MenuCatalog() {
   const prefersReduced = useReducedMotion();
   const [activeCategory, setActiveCategory] = useState<"All" | MenuCategory>(
@@ -74,6 +81,22 @@ export function MenuCatalog() {
       siteConfig.menu[0].id
   );
   const [expandedMobileId, setExpandedMobileId] = useState<string | null>(null);
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<"All" | MenuCategory, number> = {
+      All: siteConfig.menu.length,
+      "Classic Cakes": 0,
+      "Exotic Cakes": 0,
+      "Pastries & Brownies": 0,
+      "Ice Cream": 0,
+      "Café Savouries": 0,
+      "Shakes & Coffee": 0,
+    };
+    for (const item of siteConfig.menu) {
+      counts[item.category] = (counts[item.category] ?? 0) + 1;
+    }
+    return counts;
+  }, []);
 
   const normalizedQuery = query.trim().toLowerCase();
 
@@ -114,22 +137,12 @@ export function MenuCatalog() {
   const previewTheme = getDishHoverTheme(
     `${activeItem.id} ${activeItem.name} ${activeItem.category} ${activeItem.description}`
   );
-  const stageTiltRef = useRef<HTMLDivElement>(null);
 
-  const handlePreviewMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (prefersReduced || !stageTiltRef.current) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    const rx = (-py * 16).toFixed(2);
-    const ry = (px * 18).toFixed(2);
-    stageTiltRef.current.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(18px) scale(1.06)`;
-  };
-
-  const handlePreviewMouseLeave = () => {
-    if (!stageTiltRef.current) return;
-    stageTiltRef.current.style.transform =
-      "perspective(900px) rotateX(0deg) rotateY(0deg) translateZ(0px) scale(1)";
+  const handleSearchChange = (value: string) => {
+    setQuery(value);
+    if (value.trim() && activeCategory !== "All") {
+      setActiveCategory("All");
+    }
   };
 
   const buildOrderUrl = (item: MenuItem) =>
@@ -137,20 +150,52 @@ export function MenuCatalog() {
       `Hi 7ven Heaven Cafe! I'd like to order:\n• Item: ${item.name} (${formatInrPrice(item)}${item.weightOrSize ? ` · ${item.weightOrSize}` : ""})\n• Pickup / Delivery from Civil Lines counter.`
     );
 
+  const activeMetaLabel = formatWeightLabel(activeItem) ?? "PREPARED FRESH";
+
   return (
     <section
       aria-label="7ven Heaven Price Board"
-      className="relative bg-[var(--buttercream)] text-night pb-20 md:pb-28"
+      className="relative bg-[var(--buttercream)] text-night pb-16 md:pb-24"
     >
+      {/* Mobile-only non-sticky search so the sticky bar stays slim while scrolling */}
+      <div className="lg:hidden mx-auto max-w-[1440px] px-5 sm:px-8 pb-3">
+        <div className="relative w-full">
+          <Search
+            className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 w-4 h-4 text-night/55"
+            strokeWidth={2}
+          />
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => handleSearchChange(e.target.value)}
+            placeholder="Search flavours, brownies, pizzas, shakes..."
+            aria-label="Search flavours or bites"
+            className="w-full border-b border-night/30 bg-transparent pl-7 pr-8 py-2 font-body text-sm font-semibold text-night placeholder:text-night/45 focus:border-[var(--cherry)] focus:outline-none transition-colors"
+          />
+          {query && (
+            <button
+              type="button"
+              aria-label="Clear search"
+              onClick={() => setQuery("")}
+              className="absolute right-0 top-1/2 -translate-y-1/2 p-1.5 text-night/60 hover:text-night cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Slim sticky category rail (inline search added on desktop lg+) */}
       <div className="sticky top-[64px] md:top-[72px] z-30 bg-[var(--buttercream)]/95 backdrop-blur-md border-y border-dashed border-night/22">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-2.5 lg:py-3 flex items-center justify-between gap-4">
           <div
             role="tablist"
             aria-label="Filter menu by category"
-            className="no-scrollbar flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 lg:pb-0"
+            className="no-scrollbar flex items-center gap-1.5 sm:gap-2 overflow-x-auto w-full lg:w-auto"
           >
             {MENU_CATEGORIES.map((category, idx) => {
               const isActive = activeCategory === category;
+              const count = categoryCounts[category];
               return (
                 <React.Fragment key={category}>
                   <button
@@ -161,13 +206,14 @@ export function MenuCatalog() {
                       playPop();
                       setActiveCategory(category);
                     }}
-                    className={`relative shrink-0 px-2.5 py-2 font-data text-lg leading-none tracking-[0.06em] transition-colors cursor-pointer ${
+                    className={`relative shrink-0 px-2.5 py-2 font-data text-lg leading-none tracking-[0.06em] transition-colors cursor-pointer whitespace-nowrap ${
                       isActive
                         ? "text-night"
                         : "text-night/60 hover:text-night"
                     }`}
                   >
-                    {TAB_LABELS[category]}
+                    <span>{TAB_LABELS[category]}</span>
+                    <span className="ml-1 text-sm text-night/45">({count})</span>
                     {isActive && (
                       <motion.span
                         layoutId="menuCategoryUnderline"
@@ -196,7 +242,7 @@ export function MenuCatalog() {
             })}
           </div>
 
-          <div className="relative w-full lg:w-64 xl:w-72 shrink-0">
+          <div className="hidden lg:block relative w-64 xl:w-72 shrink-0">
             <Search
               className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-night/50"
               strokeWidth={2}
@@ -204,7 +250,7 @@ export function MenuCatalog() {
             <input
               type="text"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => handleSearchChange(e.target.value)}
               placeholder="Filter flavours or bites..."
               aria-label="Filter flavours or bites"
               className="w-full border-b border-night/30 bg-transparent pl-6 pr-7 py-1.5 font-body text-sm font-semibold text-night placeholder:text-night/45 focus:border-[var(--cherry)] focus:outline-none transition-colors"
@@ -223,9 +269,9 @@ export function MenuCatalog() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 pt-10 md:pt-14">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 pt-8 md:pt-12">
         {visibleSections.length === 0 ? (
-          <div className="mx-auto max-w-md border border-night/20 bg-[#FFFBF4] rounded-xl p-10 text-center space-y-4">
+          <div className="mx-auto max-w-md border border-night/20 bg-[var(--buttercream)] rounded-xl p-8 sm:p-10 text-center space-y-4">
             <p className="font-display text-2xl sm:text-3xl leading-[1.15] text-night">
               NO MATCHES FOR “{query}”
             </p>
@@ -245,14 +291,14 @@ export function MenuCatalog() {
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-start">
-            <div className="lg:col-span-7 space-y-12">
+            <div className="lg:col-span-7 space-y-10 sm:space-y-12">
               {visibleSections.map(({ category, note, items }) => (
                 <div key={category} className="space-y-2">
                   <div className="flex flex-col sm:flex-row items-center sm:items-baseline justify-between gap-1 pb-3 border-b border-night/25 text-center sm:text-left">
                     <h2 className="font-display text-2xl sm:text-3xl leading-[1.12] text-night">
                       {category}
                     </h2>
-                    <span className="font-data text-lg leading-none tracking-[0.08em] text-night/60">
+                    <span className="font-data text-base sm:text-lg leading-none tracking-[0.08em] text-night/60">
                       {note}
                     </span>
                   </div>
@@ -261,19 +307,18 @@ export function MenuCatalog() {
                     {items.map((item) => {
                       const isSelected = activeItem.id === item.id;
                       const isMobileExpanded = expandedMobileId === item.id;
-                      const cake = isCakeItem(item);
                       const rowPreview = getPreviewAsset(item);
+                      const weightLabel = formatWeightLabel(item);
 
                       return (
                         <div
                           key={item.id}
                           data-selected={isSelected ? "true" : "false"}
-                          data-cake={cake ? "true" : "false"}
                           onMouseEnter={() => setActiveId(item.id)}
                           onFocus={() => setActiveId(item.id)}
                           className="menu-row-link group"
                         >
-                          <div className="flex items-center justify-between gap-2 sm:gap-3 py-4">
+                          <div className="flex items-center justify-between gap-2 sm:gap-3 py-3.5 sm:py-4">
                             <button
                               type="button"
                               onClick={() => {
@@ -284,83 +329,56 @@ export function MenuCatalog() {
                                 );
                               }}
                               aria-expanded={isMobileExpanded}
-                              className="flex flex-1 min-w-0 items-baseline text-left gap-2.5 cursor-pointer"
+                              className="flex flex-1 min-w-0 items-center text-left gap-2.5 cursor-pointer"
                             >
                               <img
                                 src="/assets/svgs/icon-eggless-veg.svg"
                                 alt="100% Eggless"
-                                className="w-3.5 h-3.5 shrink-0 self-center"
+                                className="w-3.5 h-3.5 shrink-0"
                               />
-                              <span
-                                className={`menu-row-title text-base sm:text-lg leading-[1.28] ${
-                                  isSelected
-                                    ? "text-[var(--cherry)]"
-                                    : "text-night"
-                                }`}
-                              >
-                                {item.name}
-                              </span>
-                              {item.weightOrSize && (
-                                <span className="hidden sm:inline font-data text-base leading-none tracking-[0.05em] text-night/55 shrink-0">
-                                  {item.weightOrSize}
+                              <span className="min-w-0 flex-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                                <span
+                                  className={`menu-row-title text-base sm:text-lg leading-[1.28] ${
+                                    isSelected
+                                      ? "text-[var(--cherry)]"
+                                      : "text-night"
+                                  }`}
+                                >
+                                  {item.name}
                                 </span>
-                              )}
-
-                              <span
-                                aria-hidden="true"
-                                className="hidden sm:block flex-1 border-b border-dotted border-night/38 mx-2 mb-1"
-                              />
-                            </button>
-
-                            <div className="flex items-center gap-3 shrink-0">
-                              <span className="menu-row-price-wrap font-data text-[1.6rem] leading-none text-night tabular-nums">
-                                {cake ? (
-                                  <span className="menu-row-price-flip">
-                                    <span className="menu-row-price-face">
-                                      {formatInrPrice(item)}
-                                    </span>
-                                    <span
-                                      aria-hidden="true"
-                                      className="menu-row-price-face menu-row-price-back text-[1.25rem]"
-                                    >
-                                      ~8 slices
-                                    </span>
-                                  </span>
-                                ) : (
-                                  <span className="whitespace-nowrap">
-                                    {formatInrPrice(item)}
+                                {weightLabel && (
+                                  <span className="hidden sm:inline font-data text-sm leading-none tracking-[0.05em] text-night/55 shrink-0">
+                                    {weightLabel.toUpperCase()}
                                   </span>
                                 )}
                               </span>
 
-                              <a
-                                href={buildOrderUrl(item)}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={() => playPop()}
-                                className="hidden lg:inline-flex items-center gap-1 link-icing link-icing-light text-sm text-[var(--cherry)] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
-                              >
-                                WhatsApp →
-                              </a>
+                              <span
+                                aria-hidden="true"
+                                className="hidden sm:block flex-1 min-w-[20px] max-w-[140px] border-b border-dotted border-night/35 mx-1"
+                              />
 
-                              <button
-                                type="button"
-                                aria-label={`Toggle details for ${item.name}`}
-                                onClick={() => {
-                                  playPop();
-                                  setExpandedMobileId((prev) =>
-                                    prev === item.id ? null : item.id
-                                  );
-                                }}
-                                className="lg:hidden p-1 text-night/60"
-                              >
-                                <ChevronDown
-                                  className={`w-4 h-4 transition-transform duration-200 ${
-                                    isMobileExpanded ? "rotate-180" : ""
-                                  }`}
-                                />
-                              </button>
-                            </div>
+                              <span className="font-data text-2xl sm:text-[1.6rem] leading-none text-night tabular-nums shrink-0 pl-1">
+                                {formatInrPrice(item)}
+                              </span>
+
+                              <ChevronDown
+                                aria-hidden="true"
+                                className={`lg:hidden w-4 h-4 shrink-0 text-night/55 transition-transform duration-200 ml-1 ${
+                                  isMobileExpanded ? "rotate-180" : ""
+                                }`}
+                              />
+                            </button>
+
+                            <a
+                              href={buildOrderUrl(item)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={() => playPop()}
+                              className="hidden lg:inline-flex shrink-0 items-center gap-1 link-icing link-icing-light text-sm text-[var(--cherry)] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity ml-2"
+                            >
+                              WhatsApp →
+                            </a>
                           </div>
 
                           <AnimatePresence initial={false}>
@@ -399,10 +417,10 @@ export function MenuCatalog() {
                                   <p className="text-sm text-[var(--muted-on-light)] max-w-sm leading-relaxed">
                                     {item.description}
                                   </p>
-                                  <div className="flex items-center gap-3">
-                                    {item.weightOrSize && (
+                                  <div className="flex flex-wrap items-center justify-center gap-3">
+                                    {weightLabel && (
                                       <span className="font-data text-base leading-none tracking-[0.06em] text-night/65">
-                                        {item.weightOrSize.toUpperCase()}
+                                        {weightLabel.toUpperCase()}
                                       </span>
                                     )}
                                     <a
@@ -428,64 +446,66 @@ export function MenuCatalog() {
               ))}
             </div>
 
+            {/* Clean sticky preview card */}
             <aside
               aria-label="Selected dish preview"
-              className="hidden lg:block lg:col-span-5 lg:sticky lg:top-[144px]"
+              className="hidden lg:block lg:col-span-5 lg:sticky lg:top-[136px]"
             >
               <div
                 data-cursor="taste →"
-                className="group overflow-hidden border border-night/18 bg-[#FAF0DE] transition-colors duration-500 hover:border-[var(--halo)] shadow-[0_24px_56px_-30px_rgba(21,13,24,0.32)]"
+                className="overflow-hidden border border-night/18 bg-[var(--buttercream)] shadow-[0_24px_56px_-30px_rgba(0,0,0,0.28)]"
               >
                 <div className="flex items-center justify-between border-b border-night/14 px-5 py-3 font-data text-base leading-none tracking-[0.08em] text-night/70">
                   <span>{activeItem.category.toUpperCase()}</span>
-                  <span>
-                    {(activeItem.weightOrSize || "PREPARED FRESH").toUpperCase()}
-                  </span>
+                  <span>{activeMetaLabel.toUpperCase()}</span>
                 </div>
 
                 <div
-                  onMouseMove={handlePreviewMouseMove}
-                  onMouseLeave={handlePreviewMouseLeave}
-                  className="relative aspect-[4/3] w-full overflow-hidden flex items-center justify-center [perspective:950px]"
+                  className="relative aspect-[4/3] w-full overflow-hidden flex items-center justify-center"
                   style={{
                     background: activePreview.isCutout
-                      ? "radial-gradient(circle at 50% 54%, #FFFBF2 0%, #EFE0C6 70%, #E6D3B3 100%)"
-                      : "#150D18",
+                      ? previewTheme.hoverGradient
+                      : "var(--night)",
                   }}
                 >
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100"
-                    style={{ background: previewTheme.hoverGradient }}
-                  />
+                  {activePreview.isCutout && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 opacity-85"
+                      style={{ background: previewTheme.spotGlow }}
+                    />
+                  )}
 
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-90"
-                    style={{ background: previewTheme.spotGlow }}
-                  />
-
-                  <img
-                    src={previewTheme.garnishes[0]}
-                    alt=""
-                    aria-hidden="true"
-                    draggable={false}
-                    className="pointer-events-none absolute top-4 left-5 z-20 w-14 h-14 object-contain opacity-0 scale-50 -rotate-12 transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:-rotate-6 drop-shadow-[0_12px_18px_rgba(0,0,0,0.45)]"
-                  />
-                  <img
-                    src={previewTheme.garnishes[1]}
-                    alt=""
-                    aria-hidden="true"
-                    draggable={false}
-                    className="pointer-events-none absolute top-5 right-5 z-20 w-12 h-12 object-contain opacity-0 scale-50 rotate-12 transition-all duration-500 delay-75 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:rotate-12 drop-shadow-[0_12px_18px_rgba(0,0,0,0.45)]"
-                  />
-                  <img
-                    src={previewTheme.garnishes[2]}
-                    alt=""
-                    aria-hidden="true"
-                    draggable={false}
-                    className="pointer-events-none absolute bottom-4 right-6 z-20 w-14 h-14 object-contain opacity-0 scale-50 rotate-6 transition-all duration-500 delay-100 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:translate-x-1 group-hover:translate-y-1 group-hover:rotate-12 drop-shadow-[0_12px_18px_rgba(0,0,0,0.45)]"
-                  />
+                  {activePreview.isCutout && (
+                    <>
+                      <div
+                        aria-hidden="true"
+                        style={{ animationDuration: "4.4s", animationDelay: "0s" }}
+                        className="pointer-events-none absolute top-4 left-5 z-20 animate-float-slow"
+                      >
+                        <img
+                          src={previewTheme.garnishes[0]}
+                          alt=""
+                          aria-hidden="true"
+                          draggable={false}
+                          className="w-12 h-12 object-contain opacity-90 -rotate-12 drop-shadow-[0_10px_14px_rgba(0,0,0,0.35)]"
+                        />
+                      </div>
+                      <div
+                        aria-hidden="true"
+                        style={{ animationDuration: "5.2s", animationDelay: "1.1s" }}
+                        className="pointer-events-none absolute bottom-4 right-5 z-20 animate-float-slow"
+                      >
+                        <img
+                          src={previewTheme.garnishes[1]}
+                          alt=""
+                          aria-hidden="true"
+                          draggable={false}
+                          className="w-12 h-12 object-contain opacity-90 rotate-12 drop-shadow-[0_10px_14px_rgba(0,0,0,0.35)]"
+                        />
+                      </div>
+                    </>
+                  )}
 
                   <AnimatePresence mode="wait">
                     <motion.div
@@ -493,47 +513,42 @@ export function MenuCatalog() {
                       initial={
                         prefersReduced
                           ? { opacity: 1 }
-                          : { opacity: 0, scale: 1.04 }
+                          : { opacity: 0, scale: 0.96 }
                       }
                       animate={{ opacity: 1, scale: 1 }}
                       exit={
                         prefersReduced
                           ? { opacity: 0 }
-                          : { opacity: 0, scale: 0.98 }
+                          : { opacity: 0, scale: 0.96 }
                       }
-                      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
                       className="relative z-10 h-full w-full flex items-center justify-center"
                     >
-                      <div
-                        ref={stageTiltRef}
-                        className="relative h-full w-full flex items-center justify-center transition-transform duration-200 ease-out will-change-transform [transform-style:preserve-3d]"
-                      >
-                        {activePreview.isCutout ? (
-                          <>
-                            <div
-                              aria-hidden="true"
-                              className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 h-8 w-56 rounded-full transition-transform duration-300 group-hover:scale-110"
-                              style={{
-                                background:
-                                  "radial-gradient(ellipse, rgba(21,13,24,0.34) 0%, transparent 72%)",
-                              }}
-                            />
-                            <img
-                              src={activePreview.src}
-                              alt={activeItem.name}
-                              draggable={false}
-                              className="relative z-10 h-[84%] w-[84%] object-contain drop-shadow-[0_16px_26px_rgba(0,0,0,0.32)]"
-                            />
-                          </>
-                        ) : (
+                      {activePreview.isCutout ? (
+                        <>
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 h-8 w-52 rounded-full"
+                            style={{
+                              background:
+                                "radial-gradient(ellipse, rgba(0,0,0,0.38) 0%, transparent 72%)",
+                            }}
+                          />
                           <img
                             src={activePreview.src}
                             alt={activeItem.name}
                             draggable={false}
-                            className="h-full w-full object-cover"
+                            className="relative z-10 h-[82%] w-[82%] object-contain drop-shadow-[0_16px_26px_rgba(0,0,0,0.32)]"
                           />
-                        )}
-                      </div>
+                        </>
+                      ) : (
+                        <img
+                          src={activePreview.src}
+                          alt={activeItem.name}
+                          draggable={false}
+                          className="h-full w-full object-cover"
+                        />
+                      )}
                     </motion.div>
                   </AnimatePresence>
                 </div>

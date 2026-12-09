@@ -433,27 +433,45 @@ export function SevenWonders() {
                           className="pointer-events-none absolute inset-0 rounded-full transition-transform duration-500 group-hover:scale-110"
                         />
 
-                        <img
-                          src={wonder.garnishes[0]}
-                          alt=""
+                        <div
                           aria-hidden="true"
-                          draggable={false}
-                          className="pointer-events-none hidden lg:block absolute top-6 left-4 z-20 w-16 h-16 object-contain opacity-0 scale-75 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:-translate-x-6 group-hover:-translate-y-5 group-hover:-rotate-12"
-                        />
-                        <img
-                          src={wonder.garnishes[1]}
-                          alt=""
+                          style={{ animationDuration: "4.6s", animationDelay: "0s" }}
+                          className="pointer-events-none hidden lg:block absolute top-6 left-4 z-20 animate-float-slow"
+                        >
+                          <img
+                            src={wonder.garnishes[0]}
+                            alt=""
+                            aria-hidden="true"
+                            draggable={false}
+                            className="w-16 h-16 object-contain opacity-0 scale-75 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:-translate-x-6 group-hover:-translate-y-5 group-hover:-rotate-12"
+                          />
+                        </div>
+                        <div
                           aria-hidden="true"
-                          draggable={false}
-                          className="pointer-events-none hidden lg:block absolute top-8 right-4 z-20 w-20 h-20 object-contain opacity-0 scale-75 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:translate-x-6 group-hover:-translate-y-5 group-hover:rotate-12"
-                        />
-                        <img
-                          src={wonder.garnishes[2]}
-                          alt=""
+                          style={{ animationDuration: "5.3s", animationDelay: "0.9s" }}
+                          className="pointer-events-none hidden lg:block absolute top-8 right-4 z-20 animate-float-slow"
+                        >
+                          <img
+                            src={wonder.garnishes[1]}
+                            alt=""
+                            aria-hidden="true"
+                            draggable={false}
+                            className="w-20 h-20 object-contain opacity-0 scale-75 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:translate-x-6 group-hover:-translate-y-5 group-hover:rotate-12"
+                          />
+                        </div>
+                        <div
                           aria-hidden="true"
-                          draggable={false}
-                          className="pointer-events-none hidden lg:block absolute bottom-6 right-6 z-0 w-24 h-24 object-contain opacity-0 scale-75 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-95 group-hover:scale-100 group-hover:translate-x-5 group-hover:translate-y-5"
-                        />
+                          style={{ animationDuration: "4.9s", animationDelay: "1.6s" }}
+                          className="pointer-events-none hidden lg:block absolute bottom-6 right-6 z-0 animate-float-slow"
+                        >
+                          <img
+                            src={wonder.garnishes[2]}
+                            alt=""
+                            aria-hidden="true"
+                            draggable={false}
+                            className="w-24 h-24 object-contain opacity-0 scale-75 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-95 group-hover:scale-100 group-hover:translate-x-5 group-hover:translate-y-5"
+                          />
+                        </div>
 
                         <div
                           aria-hidden="true"

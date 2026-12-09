@@ -78,27 +78,45 @@ function LookbookCard({
           style={{ background: hoverTheme.spotGlow }}
         />
 
-        <img
-          src={hoverTheme.garnishes[0]}
-          alt=""
+        <div
           aria-hidden="true"
-          draggable={false}
-          className="pointer-events-none absolute top-3 left-4 z-20 w-13 h-13 object-contain opacity-0 scale-50 -rotate-12 transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:-rotate-6 drop-shadow-[0_12px_18px_rgba(0,0,0,0.45)]"
-        />
-        <img
-          src={hoverTheme.garnishes[1]}
-          alt=""
+          style={{ animationDuration: "4.5s", animationDelay: "0s" }}
+          className="pointer-events-none absolute top-3 left-4 z-20 animate-float-slow"
+        >
+          <img
+            src={hoverTheme.garnishes[0]}
+            alt=""
+            aria-hidden="true"
+            draggable={false}
+            className="w-13 h-13 object-contain opacity-0 scale-50 -rotate-12 transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:-rotate-6 drop-shadow-[0_12px_18px_rgba(0,0,0,0.45)]"
+          />
+        </div>
+        <div
           aria-hidden="true"
-          draggable={false}
-          className="pointer-events-none absolute top-3 right-4 z-20 w-12 h-12 object-contain opacity-0 scale-50 rotate-12 transition-all duration-500 delay-75 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:rotate-12 drop-shadow-[0_12px_18px_rgba(0,0,0,0.45)]"
-        />
-        <img
-          src={hoverTheme.garnishes[2]}
-          alt=""
+          style={{ animationDuration: "5.2s", animationDelay: "0.8s" }}
+          className="pointer-events-none absolute top-3 right-4 z-20 animate-float-slow"
+        >
+          <img
+            src={hoverTheme.garnishes[1]}
+            alt=""
+            aria-hidden="true"
+            draggable={false}
+            className="w-12 h-12 object-contain opacity-0 scale-50 rotate-12 transition-all duration-500 delay-75 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:rotate-12 drop-shadow-[0_12px_18px_rgba(0,0,0,0.45)]"
+          />
+        </div>
+        <div
           aria-hidden="true"
-          draggable={false}
-          className="pointer-events-none absolute bottom-2 right-5 z-20 w-13 h-13 object-contain opacity-0 scale-50 rotate-6 transition-all duration-500 delay-100 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:translate-x-1 group-hover:translate-y-1 group-hover:rotate-12 drop-shadow-[0_12px_18px_rgba(0,0,0,0.45)]"
-        />
+          style={{ animationDuration: "4.8s", animationDelay: "1.5s" }}
+          className="pointer-events-none absolute bottom-2 right-5 z-20 animate-float-slow"
+        >
+          <img
+            src={hoverTheme.garnishes[2]}
+            alt=""
+            aria-hidden="true"
+            draggable={false}
+            className="w-13 h-13 object-contain opacity-0 scale-50 rotate-6 transition-all duration-500 delay-100 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:translate-x-1 group-hover:translate-y-1 group-hover:rotate-12 drop-shadow-[0_12px_18px_rgba(0,0,0,0.45)]"
+          />
+        </div>
 
         <div
           ref={tiltRef}

@@ -587,38 +587,14 @@ html[data-theme="midnight"] .candle-glow-text {
 }
 
 .menu-row-link:hover .menu-row-title,
-.menu-row-link:focus-within .menu-row-title {
-  transform: translateX(10px);
+.menu-row-link[data-selected="true"] .menu-row-title {
   color: var(--accent-light, var(--cherry));
 }
 
-.menu-row-price-wrap {
-  perspective: 520px;
-}
-
-.menu-row-price-flip {
-  display: inline-grid;
-  transform-style: preserve-3d;
-  transition: transform 420ms var(--ease-expo);
-}
-
-.menu-row-link[data-cake="true"]:hover .menu-row-price-flip,
-.menu-row-link[data-cake="true"]:focus-within .menu-row-price-flip {
-  transform: rotateX(180deg);
-}
-
-.menu-row-price-face {
-  grid-area: 1 / 1;
-  backface-visibility: hidden;
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-end;
-  white-space: nowrap;
-}
-
-.menu-row-price-back {
-  transform: rotateX(180deg);
-  color: var(--accent-light, var(--cherry));
+@media (hover: hover) {
+  .menu-row-link:hover .menu-row-title {
+    transform: translateX(6px);
+  }
 }
 
 .link-footer {
@@ -1025,7 +1001,6 @@ html[data-theme="midnight"] .bg-after-hours {
   .link-copy:hover .link-copy-icon,
   .menu-row-title,
   .menu-row-link:hover .menu-row-title,
-  .menu-row-price-flip,
   .icing-btn,
   .icing-btn::before,
   .icing-btn svg,

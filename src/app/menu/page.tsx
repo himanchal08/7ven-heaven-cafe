@@ -47,10 +47,10 @@ export default function MenuPage() {
           data-floor="03"
           data-floor-label="THE COUNTER"
           aria-label="The Counter Menu Header"
-          className="relative bg-[var(--buttercream)] text-night pt-24 md:pt-28 pb-6 md:pb-8"
+          className="relative bg-[var(--buttercream)] text-night pt-20 md:pt-24 pb-4 md:pb-6"
         >
-          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-4">
-            <div className="flex flex-col lg:flex-row items-center lg:items-end justify-between gap-3 lg:gap-6 text-center lg:text-left">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-2.5">
+            <div className="flex flex-col lg:flex-row items-center lg:items-end justify-between gap-2.5 lg:gap-6 text-center lg:text-left">
               <PipedPageHeadline
                 lines={["THE COUNTER"]}
                 surface="light"
@@ -58,22 +58,22 @@ export default function MenuPage() {
                 className="max-w-[780px] mx-auto lg:mx-0"
               />
               <p
-                className="font-display accent-word leading-[1.14] lg:pb-2 shrink-0"
-                style={{ fontSize: "clamp(1.75rem, 3.6vw, 3.2rem)" }}
+                className="font-display accent-word leading-[1.12] lg:pb-1.5 shrink-0"
+                style={{ fontSize: "clamp(1.65rem, 3.2vw, 2.85rem)" }}
               >
                 fresh till
                 <br className="hidden lg:inline" /> midnight.
               </p>
             </div>
 
-            <div className="flex items-center justify-center lg:justify-start gap-2 pt-1 lg:pl-10 text-night">
+            <div className="flex items-center justify-center lg:justify-start gap-2 lg:pl-10 text-night">
               <svg
-                width="30"
-                height="24"
+                width="28"
+                height="22"
                 viewBox="0 0 30 24"
                 fill="none"
                 aria-hidden="true"
-                className="shrink-0 -mb-2"
+                className="shrink-0 -mb-1.5"
               >
                 <path
                   d="M27 4 C16 5, 9 11, 7 20"
@@ -89,7 +89,7 @@ export default function MenuPage() {
                   strokeLinejoin="round"
                 />
               </svg>
-              <span className="font-scribble text-xl sm:text-2xl -rotate-2 text-night/85">
+              <span className="font-scribble text-lg sm:text-xl -rotate-1 text-night/85">
                 All eggless, always fresh
               </span>
             </div>
