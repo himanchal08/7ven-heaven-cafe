@@ -20,7 +20,6 @@ const OCCASION_SLOTS = [
 
 export function Manifesto() {
   const sectionRef = useRef<HTMLElement>(null);
-  const bgRef = useRef<HTMLImageElement>(null);
   const swipePathRef = useRef<SVGPathElement>(null);
   const paraRef = useRef<HTMLParagraphElement>(null);
   const garnishScrollRef = useRef<HTMLDivElement>(null);
@@ -38,24 +37,6 @@ export function Manifesto() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = gsap.context(() => {
-      if (bgRef.current) {
-        gsap.fromTo(
-          bgRef.current,
-          { yPercent: -8, scale: 1.08 },
-          {
-            yPercent: 8,
-            scale: 1.0,
-            ease: "none",
-            scrollTrigger: {
-              trigger: section,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
-            },
-          }
-        );
-      }
-
       if (garnishScrollRef.current) {
         gsap.fromTo(
           garnishScrollRef.current,
@@ -126,19 +107,6 @@ export function Manifesto() {
       aria-label="Midnight Manifesto"
       className="relative min-h-[85svh] w-full bg-night text-[var(--buttercream)] flex items-center py-24 md:py-36 overflow-hidden"
     >
-      <img
-        ref={bgRef}
-        src={assets.photos.pipingInscription.src}
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        className="pointer-events-none select-none absolute inset-0 h-full w-full object-cover opacity-[0.14] will-change-transform"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-night/80 via-night/55 to-night/90"
-      />
-
       <div
         aria-hidden="true"
         className="pointer-events-none hidden md:flex items-center justify-end absolute inset-y-0 right-0 left-0 z-10 mx-auto max-w-6xl pr-8 lg:pr-12"
