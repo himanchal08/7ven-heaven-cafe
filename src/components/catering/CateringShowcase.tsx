@@ -151,7 +151,7 @@ export function CateringShowcase() {
   return (
     <div ref={rootRef} className="bg-[var(--night)] text-[var(--buttercream)]">
       <section
-        data-floor="03"
+        data-floor="02"
         data-floor-label="BIG DAYS"
         aria-label="Catering hero"
         className="relative bg-after-hours pt-28 md:pt-32 pb-12 md:pb-16"

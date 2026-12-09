@@ -30,16 +30,17 @@ const NAV_LINKS = [
   { label: "HOME", href: "/" },
   { label: "THE 7 WONDERS", href: "/#seven-wonders" },
   { label: "MENU", href: "/menu" },
+  { label: "CAKES", href: "/cakes" },
   { label: "CATERING", href: "/catering" },
   { label: "VISIT", href: "/visit" },
-  { label: "POLICIES", href: "/legal" },
+  { label: "POLICIES", href: "/policies" },
 ] as const;
 
 const ASCEND_SEQUENCE = [
   { code: "B1", label: "BASEMENT ONE" },
-  { code: "01", label: "FIND HEAVEN" },
+  { code: "02", label: "BIG DAYS" },
+  { code: "03", label: "THE LOOKBOOK" },
   { code: "04", label: "THE COUNTER" },
-  { code: "07", label: "THE STAIRS" },
   { code: "G", label: "HERO" },
 ] as const;
 

@@ -60,9 +60,11 @@ export function scrollToTarget(
 const ROUTE_FLOORS: Record<string, { code: string; label: string }> = {
   "/": { code: "G", label: "HERO" },
   "/menu": { code: "04", label: "THE COUNTER" },
-  "/catering": { code: "03", label: "BIG DAYS" },
+  "/cakes": { code: "03", label: "THE LOOKBOOK" },
+  "/catering": { code: "02", label: "BIG DAYS" },
   "/visit": { code: "B1", label: "FIND HEAVEN" },
-  "/legal": { code: "L", label: "FINE PRINT" },
+  "/policies": { code: "P", label: "FINE PRINT" },
+  "/legal": { code: "P", label: "FINE PRINT" },
 };
 
 interface LiftFloorContextValue {

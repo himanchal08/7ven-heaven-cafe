@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Flame } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
+import { CAKE_LOOKBOOK_DESIGNS } from "@/config/lookbook";
 import { IcingButton } from "@/components/ui/IcingButton";
 import { playCandleWhoosh, playPop } from "@/lib/motion/sound";
 import { showToast } from "@/lib/motion/floorStore";
@@ -62,6 +63,33 @@ export function CakeBuilder() {
   const [notes, setNotes] = useState("");
   const [candleLit, setCandleLit] = useState(false);
   const [openingWa, setOpeningWa] = useState(false);
+
+  // Sync from Lookbook (?design=<id>) query param on mount
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const designId = params.get("design");
+    if (!designId) return;
+    const match = CAKE_LOOKBOOK_DESIGNS.find((d) => d.id === designId);
+    if (!match) return;
+
+    setSelectedWonderName(`${match.title} (${match.category})`);
+    const sIdx = SPONGES.findIndex(
+      (s) => s.name === match.studioPreset.sponge
+    );
+    const fIdx = FROSTINGS.findIndex(
+      (f) => f.name === match.studioPreset.frosting
+    );
+    const wIdx = WEIGHTS.findIndex(
+      (w) => w.label === match.studioPreset.weight
+    );
+    if (sIdx >= 0) setSpongeIdx(sIdx);
+    if (fIdx >= 0) setFrostingIdx(fIdx);
+    if (wIdx >= 0) setWeightIdx(wIdx);
+    setTopping(match.studioPreset.topping);
+    setInscription(match.studioPreset.inscription);
+    setCandleLit(false);
+    showToast(`Loaded ${match.title} into Cake Studio`);
+  }, []);
 
   // Sync automatically when a user clicks "Make it mine" in SevenWonders
   useEffect(() => {

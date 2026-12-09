@@ -18,6 +18,7 @@ import { playPop, toggleSound, useSoundEnabled } from "@/lib/motion/sound";
 
 const NAV_LINKS = [
   { label: "MENU", href: "/menu" },
+  { label: "CAKES", href: "/cakes" },
   { label: "CATERING", href: "/catering" },
   { label: "VISIT", href: "/visit" },
 ] as const;
@@ -35,7 +36,11 @@ export function Navbar() {
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 60);
-      setOverLight(pathname === "/menu" || pathname === "/legal");
+      setOverLight(
+        pathname === "/menu" ||
+          pathname === "/policies" ||
+          pathname === "/legal"
+      );
     };
 
     onScroll();

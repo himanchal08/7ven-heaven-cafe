@@ -14,6 +14,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${BASE}/cakes`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: `${BASE}/catering`,
       lastModified,
       changeFrequency: "monthly",
@@ -26,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${BASE}/legal`,
+      url: `${BASE}/policies`,
       lastModified,
       changeFrequency: "yearly",
       priority: 0.3,
