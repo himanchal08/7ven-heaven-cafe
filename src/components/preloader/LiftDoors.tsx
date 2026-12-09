@@ -58,8 +58,9 @@ export function LiftDoors() {
     let rafId = 0;
     let litDoneTimer = 0;
     const startMs = performance.now();
-    const minFillDurationMs = 700;
-    const hardCapMs = 2600;
+    let prevMs = startMs;
+    const minFillDurationMs = 1550;
+    const hardCapMs = 3400;
 
     const fontsReady =
       document.fonts?.ready?.catch(() => undefined) ?? Promise.resolve();
@@ -82,28 +83,35 @@ export function LiftDoors() {
       if (cancelled || openedRef.current) return;
 
       const elapsed = now - startMs;
-      // Smoothly fill up to 88% while waiting for page/fonts, then sweep cleanly to 100% once loaded
+      const dtSec = Math.min(0.05, Math.max(0.001, (now - prevMs) / 1000));
+      prevMs = now;
+
+      // Smoothly fill up to 88% while assets load, then finish to 100% smoothly over minFillDurationMs
       const timeProgress = Math.min(1, elapsed / minFillDurationMs);
       let target = assetsReady
         ? Math.min(1, timeProgress)
-        : Math.min(0.88, elapsed / 1400);
+        : Math.min(0.88, elapsed / 1900);
 
       if (elapsed >= hardCapMs) {
         target = 1;
       }
 
+      const cap = assetsReady || elapsed >= hardCapMs ? 1 : 0.88;
+      const lerpAlpha = 1 - Math.exp(-dtSec * 12);
+
       setProgress((prev) => {
-        const next = Math.max(prev, Math.min(1, prev + (target - prev) * 0.22 + 0.008));
-        if (next >= 0.995 && assetsReady) return 1;
-        return Math.min(assetsReady ? 1 : 0.88, next);
+        const next = Math.max(prev, prev + (target - prev) * lerpAlpha);
+        return next >= 0.995 && (assetsReady || elapsed >= hardCapMs)
+          ? 1
+          : Math.min(cap, next);
       });
 
-      if (target >= 1 && assetsReady && elapsed >= minFillDurationMs) {
+      if (target >= 1 && (assetsReady || elapsed >= hardCapMs) && elapsed >= minFillDurationMs) {
         setProgress(1);
         setCandlesLit(true);
         litDoneTimer = window.setTimeout(() => {
-          if (!cancelled) triggerOpen(0.45);
-        }, 420);
+          if (!cancelled) triggerOpen(0.48);
+        }, 650);
         return;
       }
 
@@ -120,6 +128,8 @@ export function LiftDoors() {
   }, [prefersReduced]);
 
   if (!mounted) return null;
+
+  const pctInt = Math.round(progress * 100);
 
   // Map progress: Bottom Tier fills 0%->58%, Top Tier fills 44%->100%
   const bottomFill = Math.max(0, Math.min(1, progress / 0.58));
@@ -314,11 +324,16 @@ export function LiftDoors() {
               )}
             </svg>
 
-            <div className="w-48 sm:w-56 h-1.5 rounded-full bg-[var(--buttercream)]/18 overflow-hidden">
-              <div
-                className="h-full rounded-full bg-[#E6A83A]"
-                style={{ width: `${(progress * 100).toFixed(1)}%` }}
-              />
+            <div className="flex items-center gap-3 w-52 sm:w-64">
+              <div className="flex-1 h-1.5 rounded-full bg-[var(--buttercream)]/18 overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-[#E6A83A]"
+                  style={{ width: `${(progress * 100).toFixed(1)}%` }}
+                />
+              </div>
+              <span className="font-data text-xl leading-none tracking-[0.06em] text-[#E6A83A] tabular-nums min-w-[42px] text-right">
+                {pctInt}%
+              </span>
             </div>
           </motion.div>
         )}

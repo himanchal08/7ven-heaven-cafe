@@ -15,7 +15,7 @@ export const assets = {
     wordmarkSvg: "/assets/logos/logo-7ven-heaven-wordmark.svg",
     wordmarkDarkSvg: "/assets/logos/logo-7ven-heaven-wordmark-dark.svg",
     faviconSvg: "/assets/logos/favicon.svg",
-    ogImage: "/assets/og-image.png",
+    ogImage: "/og-image.jpg",
   },
 
   three: {

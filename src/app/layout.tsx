@@ -3,6 +3,8 @@ import { DynaPuff, Quicksand, VT323, Caveat_Brush } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/siteConfig";
 import { getSiteUrl } from "@/lib/siteUrl";
+import { OG_IMAGE_META, buildBakeryJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { MotionProvider } from "@/lib/motion/MotionProvider";
 import { GlobalChrome } from "@/components/GlobalChrome";
 
@@ -94,62 +96,17 @@ export const metadata: Metadata = {
     siteName: siteConfig.fullName,
     title: OG_TITLE,
     description: OG_DESC,
-    images: [
-      {
-        url: "/assets/og-image.png",
-        width: 1200,
-        height: 630,
-        type: "image/png",
-        alt: "7ven Heaven Cafe: 100% Eggless Cakes Till Midnight, Civil Lines, Jhansi",
-      },
-    ],
+    images: [OG_IMAGE_META],
   },
   twitter: {
     card: "summary_large_image",
     title: OG_TITLE,
     description: OG_DESC,
-    images: ["/assets/og-image.png"],
+    images: [OG_IMAGE_META.url],
   },
 };
 
-const BAKERY_JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "Bakery",
-  name: siteConfig.fullName,
-  description: OG_DESC,
-  url: SITE_URL,
-  image: `${SITE_URL}/assets/og-image.png`,
-  telephone: "+91-12345-67898",
-  priceRange: "₹₹",
-  servesCuisine: ["Bakery", "Eggless Cakes", "Desserts", "Cafe"],
-  foundingDate: String(siteConfig.established),
-  address: {
-    "@type": "PostalAddress",
-    streetAddress:
-      "1081, Semi Basement, Opposite Pramod Petrol Pump, Shivpuri Road, Civil Lines",
-    addressLocality: "Jhansi",
-    addressRegion: "UP",
-    postalCode: "284001",
-    addressCountry: "IN",
-  },
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday",
-      ],
-      opens: "10:00",
-      closes: "23:59",
-    },
-  ],
-  sameAs: [siteConfig.contact.swiggyUrl],
-};
+const BAKERY_JSON_LD = buildBakeryJsonLd(OG_DESC);
 
 export default function RootLayout({
   children,
@@ -162,10 +119,7 @@ export default function RootLayout({
       className={`${dynaPuff.variable} ${quicksand.variable} ${vt323.variable} ${caveatBrush.variable}`}
     >
       <body className="min-h-screen bg-[var(--night)] text-[var(--buttercream)] antialiased selection:bg-[var(--cherry)] selection:text-[var(--buttercream)]">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(BAKERY_JSON_LD) }}
-        />
+        <JsonLd id="bakery-jsonld" data={BAKERY_JSON_LD} />
         <MotionProvider>
           <GlobalChrome />
           {children}

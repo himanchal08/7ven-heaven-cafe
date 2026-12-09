@@ -294,19 +294,11 @@ body.no-scroll {
   }
 }
 
-.font-display,
-.font-shout {
+.font-display {
   font-family: var(--font-display), "DynaPuff", system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.08;
-}
-
-.font-whisper {
-  font-family: var(--font-display), "DynaPuff", system-ui, sans-serif;
-  font-weight: 600;
-  letter-spacing: 0;
-  line-height: 1.14;
 }
 
 .accent-word {
@@ -348,8 +340,7 @@ body.no-scroll {
 }
 
 .font-data,
-.font-led,
-.font-mono-label {
+.font-led {
   font-family: var(--font-mono), "VT323", ui-monospace, monospace;
   font-weight: 400;
   font-variant-numeric: tabular-nums;
@@ -404,8 +395,7 @@ html[data-theme="midnight"] .candle-glow-text {
   transition: transform 220ms var(--ease-bounce);
 }
 
-.surface-light .list-bakery li::before,
-.list-bakery-light li::before {
+.surface-light .list-bakery li::before {
   content: "●";
   color: var(--accent-light, var(--cherry));
   font-size: 0.68em;
@@ -414,42 +404,6 @@ html[data-theme="midnight"] .candle-glow-text {
 
 .list-bakery li:hover::before {
   transform: scale(1.35) rotate(18deg);
-}
-
-.list-steps {
-  list-style: none;
-  padding-left: 0;
-  counter-reset: bakery-step;
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-}
-
-.list-steps li {
-  position: relative;
-  padding-left: 2.95rem;
-  counter-increment: bakery-step;
-}
-
-.list-steps li::before {
-  content: counter(bakery-step, decimal-leading-zero);
-  position: absolute;
-  left: 0;
-  top: 0.05em;
-  font-family: var(--font-mono), "VT323", ui-monospace, monospace;
-  font-size: 1.35rem;
-  line-height: 1;
-  letter-spacing: 0.06em;
-  padding: 0.14rem 0.44rem;
-  border-radius: 0.35rem;
-  border: 1px solid var(--halo);
-  color: var(--halo);
-}
-
-.surface-light .list-steps li::before,
-.list-steps-light li::before {
-  border-color: var(--accent-light, var(--cherry));
-  color: var(--accent-light, var(--cherry));
 }
 
 /* =========================================================
@@ -759,7 +713,6 @@ footer .text-caption {
   transform: translateX(4px);
 }
 
-.icing-btn-cherry,
 .btn-cherry-icing {
   background-color: var(--cherry);
   color: var(--cherry-ink, var(--buttercream));
@@ -767,13 +720,10 @@ footer .text-caption {
   box-shadow: 0 4px 0 var(--cherry-deep);
 }
 
-.icing-btn-cherry::before,
 .btn-cherry-icing::before {
   background-color: var(--buttercream);
 }
 
-.icing-btn-cherry:hover,
-.icing-btn-cherry:focus-visible,
 .btn-cherry-icing:hover,
 .btn-cherry-icing:focus-visible {
   transform: translateY(-2px);
@@ -782,7 +732,6 @@ footer .text-caption {
   border-color: var(--buttercream);
 }
 
-.icing-btn-cherry:active,
 .btn-cherry-icing:active {
   transform: translateY(2px) scale(0.95);
   box-shadow: 0 0 0 var(--cherry-deep);
@@ -806,27 +755,6 @@ footer .text-caption {
 }
 
 .icing-btn-ghost-dark:active {
-  transform: translateY(1px) scale(0.96);
-}
-
-.icing-btn-ghost-light {
-  background-color: transparent;
-  color: var(--night);
-  border: 1.5px solid var(--line-light);
-}
-
-.icing-btn-ghost-light::before {
-  background-color: var(--night);
-}
-
-.icing-btn-ghost-light:hover,
-.icing-btn-ghost-light:focus-visible {
-  transform: translateY(-2px);
-  color: var(--buttercream);
-  border-color: var(--night);
-}
-
-.icing-btn-ghost-light:active {
   transform: translateY(1px) scale(0.96);
 }
 
@@ -910,15 +838,6 @@ html[data-theme="midnight"] .bg-after-hours {
 
 .animate-float-slow {
   animation: floatSlow 5.4s ease-in-out infinite;
-}
-
-.visit-thumb-strip {
-  background: rgba(21, 13, 24, 0.85);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(246, 234, 215, 0.25);
-  border-radius: 1rem;
-  padding: 0.4rem;
 }
 
 .no-scrollbar {

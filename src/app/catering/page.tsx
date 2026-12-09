@@ -1,43 +1,27 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CateringShowcase } from "@/components/catering/CateringShowcase";
 import { CateringInquiryForm } from "@/components/CateringInquiryForm";
 import { IcingDripDivider } from "@/components/ui/IcingDripDivider";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Event Catering & Bulk Cakes | 7ven Heaven Cafe, Jhansi",
   description:
     "Custom eggless multi-tier cakes, brownie boxes & party trays for birthdays, weddings & fests in Jhansi.",
-  alternates: { canonical: "/catering" },
-  openGraph: {
-    type: "website",
-    url: "/catering",
-    title: "Event Catering & Bulk Cakes | 7ven Heaven Cafe, Jhansi",
-    description:
-      "Custom eggless multi-tier cakes, brownie boxes & party trays for birthdays, weddings & fests in Jhansi.",
-    images: [
-      {
-        url: "/assets/og-image.png",
-        width: 1200,
-        height: 630,
-        type: "image/png",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Event Catering & Bulk Cakes | 7ven Heaven Cafe, Jhansi",
-    description:
-      "Custom eggless multi-tier cakes, brownie boxes & party trays for birthdays, weddings & fests in Jhansi.",
-    images: ["/assets/og-image.png"],
-  },
-};
+  path: "/catering",
+});
 
 export default function CateringPage() {
   return (
     <div className="flex min-h-screen flex-col bg-[var(--night)]">
+      <JsonLd
+        id="catering-breadcrumb-jsonld"
+        data={buildBreadcrumbJsonLd("Event Catering", "/catering")}
+      />
       <Navbar />
 
       <main className="flex-1">

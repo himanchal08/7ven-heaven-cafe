@@ -96,7 +96,7 @@ export function Hero() {
     }
 
     window.addEventListener("7h:doors-open", triggerOnce, { once: true });
-    const fallbackId = window.setTimeout(triggerOnce, 1050);
+    const fallbackId = window.setTimeout(triggerOnce, 3600);
 
     return () => {
       cancelled = true;

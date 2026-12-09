@@ -1,8 +1,14 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import { usePathname } from "next/navigation";
-import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -18,7 +24,20 @@ import { useIstClock } from "./useIstClock";
 
 gsap.registerPlugin(ScrollTrigger);
 
-let lenisInstance: Lenis | null = null;
+interface LenisLike {
+  scrollTo: (
+    target: string | HTMLElement | number,
+    options?: { offset?: number; duration?: number }
+  ) => void;
+  stop: () => void;
+  start: () => void;
+  on: (event: "scroll", cb: () => void) => void;
+  off?: (event: "scroll", cb: () => void) => void;
+  raf: (timeMs: number) => void;
+  destroy: () => void;
+}
+
+let lenisInstance: LenisLike | null = null;
 const lockReasons = new Set<string>();
 
 export function setScrollLock(reason: string, locked: boolean) {
@@ -70,70 +89,35 @@ const ROUTE_FLOORS: Record<string, { code: string; label: string }> = {
   "/legal": { code: "P", label: "POLICIES & CARE" },
 };
 
-interface LiftFloorContextValue {
-  floor: FloorState;
-  setFloor: (code: string, label: string) => void;
+interface LiftMenuContextValue {
   menuOpen: boolean;
   openMenu: () => void;
   closeMenu: () => void;
   toggleMenu: () => void;
 }
 
-const LiftFloorContext = createContext<LiftFloorContextValue | null>(null);
+const LiftMenuContext = createContext<LiftMenuContextValue | null>(null);
+
+export interface LiftFloorContextValue extends LiftMenuContextValue {
+  floor: FloorState;
+  setFloor: (code: string, label: string) => void;
+}
 
 export function useLiftFloor(): LiftFloorContextValue {
-  const ctx = useContext(LiftFloorContext);
-  const fallbackFloor = useFloorState();
-  if (ctx) return ctx;
+  const ctx = useContext(LiftMenuContext);
+  const floor = useFloorState();
   return {
-    floor: fallbackFloor,
+    floor,
     setFloor: setCurrentFloor,
-    menuOpen: false,
-    openMenu: () => {},
-    closeMenu: () => {},
-    toggleMenu: () => {},
+    menuOpen: ctx?.menuOpen ?? false,
+    openMenu: ctx?.openMenu ?? (() => {}),
+    closeMenu: ctx?.closeMenu ?? (() => {}),
+    toggleMenu: ctx?.toggleMenu ?? (() => {}),
   };
 }
 
-export function MotionProvider({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
+function MidnightThemeSync() {
   const clock = useIstClock();
-  const floor = useFloorState();
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const openMenu = useCallback(() => setMenuOpen(true), []);
-  const closeMenu = useCallback(() => setMenuOpen(false), []);
-  const toggleMenu = useCallback(() => setMenuOpen((prev) => !prev), []);
-
-  useEffect(() => {
-    if (pathname === "/links") return;
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReduced) return;
-
-    const lenis = new Lenis({
-      lerp: 0.14,
-      wheelMultiplier: 1.05,
-      smoothWheel: true,
-      syncTouch: false,
-    });
-    lenisInstance = lenis;
-
-    lenis.on("scroll", ScrollTrigger.update);
-
-    const tick = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(500, 33);
-
-    return () => {
-      gsap.ticker.remove(tick);
-      lenis.destroy();
-      lenisInstance = null;
-    };
-  }, [pathname]);
 
   useEffect(() => {
     setSitePalette(getSavedPalette(), false);
@@ -149,6 +133,61 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
     }
   }, [clock.mounted, clock.isMidnightAuto]);
 
+  return null;
+}
+
+export function MotionProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const openMenu = useCallback(() => setMenuOpen(true), []);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const toggleMenu = useCallback(() => setMenuOpen((prev) => !prev), []);
+
+  useEffect(() => {
+    if (pathname === "/links") return;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReduced) return;
+
+    let cancelled = false;
+    let tick: ((time: number) => void) | null = null;
+    let activeLenis: LenisLike | null = null;
+
+    import("lenis").then(({ default: Lenis }) => {
+      if (cancelled) return;
+      const lenis = new Lenis({
+        lerp: 0.14,
+        wheelMultiplier: 1.05,
+        smoothWheel: true,
+        syncTouch: false,
+      }) as LenisLike;
+      activeLenis = lenis;
+      lenisInstance = lenis;
+
+      lenis.on("scroll", ScrollTrigger.update);
+
+      tick = (time: number) => {
+        lenis.raf(time * 1000);
+      };
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(500, 33);
+    });
+
+    return () => {
+      cancelled = true;
+      if (tick) gsap.ticker.remove(tick);
+      if (activeLenis) {
+        activeLenis.off?.("scroll", ScrollTrigger.update);
+        activeLenis.destroy();
+      }
+      if (lenisInstance === activeLenis) {
+        lenisInstance = null;
+      }
+    };
+  }, [pathname]);
+
   useEffect(() => {
     setMenuOpen(false);
     const base = ROUTE_FLOORS[pathname] ?? {
@@ -156,6 +195,8 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
       label: "WRONG FLOOR",
     };
     setCurrentFloor(base.code, base.label);
+
+    if (pathname === "/links") return;
 
     const triggers: ScrollTrigger[] = [];
     const timer = window.setTimeout(() => {
@@ -192,21 +233,20 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
     };
   }, [pathname]);
 
-  const contextValue = useMemo<LiftFloorContextValue>(
+  const contextValue = useMemo<LiftMenuContextValue>(
     () => ({
-      floor,
-      setFloor: setCurrentFloor,
       menuOpen,
       openMenu,
       closeMenu,
       toggleMenu,
     }),
-    [floor, menuOpen, openMenu, closeMenu, toggleMenu]
+    [menuOpen, openMenu, closeMenu, toggleMenu]
   );
 
   return (
-    <LiftFloorContext.Provider value={contextValue}>
+    <LiftMenuContext.Provider value={contextValue}>
+      <MidnightThemeSync />
       {children}
-    </LiftFloorContext.Provider>
+    </LiftMenuContext.Provider>
   );
 }

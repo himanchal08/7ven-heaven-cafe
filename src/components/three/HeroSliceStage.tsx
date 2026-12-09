@@ -26,6 +26,11 @@ export function HeroSliceStage() {
     let ry = 0;
     let px = 0;
     let py = 0;
+    let cachedRect: DOMRect | null = stage.getBoundingClientRect();
+
+    const refreshRect = () => {
+      cachedRect = stage.getBoundingClientRect();
+    };
 
     const update = () => {
       card.style.transform = `perspective(1100px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
@@ -42,7 +47,9 @@ export function HeroSliceStage() {
     };
 
     const onMove = (e: MouseEvent) => {
-      const rect = stage.getBoundingClientRect();
+      const rect = cachedRect ?? stage.getBoundingClientRect();
+      cachedRect = rect;
+      if (!rect.width || !rect.height) return;
       px = (e.clientX - rect.left) / rect.width - 0.5;
       py = (e.clientY - rect.top) / rect.height - 0.5;
       ry = px * 18;
@@ -58,12 +65,18 @@ export function HeroSliceStage() {
       if (!rafId) rafId = window.requestAnimationFrame(update);
     };
 
-    stage.addEventListener("mousemove", onMove);
-    stage.addEventListener("mouseleave", onLeave);
+    stage.addEventListener("mouseenter", refreshRect, { passive: true });
+    stage.addEventListener("mousemove", onMove, { passive: true });
+    stage.addEventListener("mouseleave", onLeave, { passive: true });
+    window.addEventListener("resize", refreshRect, { passive: true });
+    window.addEventListener("scroll", refreshRect, { passive: true });
 
     return () => {
+      stage.removeEventListener("mouseenter", refreshRect);
       stage.removeEventListener("mousemove", onMove);
       stage.removeEventListener("mouseleave", onLeave);
+      window.removeEventListener("resize", refreshRect);
+      window.removeEventListener("scroll", refreshRect);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, []);

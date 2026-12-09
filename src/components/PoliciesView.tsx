@@ -30,7 +30,7 @@ export function PoliciesView() {
             >
               kept plain.
             </p>
-            <p className="pt-2 font-data text-lg leading-snug tracking-[0.08em] text-[#6B5852]">
+            <p className="pt-2 font-data text-lg leading-snug tracking-[0.08em] text-[var(--muted-on-light)]">
               LAST UPDATED: DEC 2026 // 7VEN HEAVEN CAFE // CIVIL LINES, JHANSI
             </p>
           </div>
@@ -153,7 +153,7 @@ export function PoliciesView() {
                   please inform our bakers before placing an order.
                 </p>
 
-                <p className="pt-2 font-data text-lg leading-snug tracking-[0.06em] text-[#6B5852]">
+                <p className="pt-2 font-data text-lg leading-snug tracking-[0.06em] text-[var(--muted-on-light)]">
                   FSSAI COMPLIANCE: 7VEN HEAVEN CAFE, CIVIL LINES, JHANSI ·
                   FSSAI REGISTERED (CERTIFICATE DISPLAYED AT OUR B1 COUNTER)
                 </p>

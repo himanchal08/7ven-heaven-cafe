@@ -1,16 +1,29 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowUp, Copy } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
 import { assets } from "@/config/assets";
-import { StackACakeGame } from "@/components/StackACakeGame";
 import { PipedFooterWordmark } from "@/components/PipedFooterWordmark";
 import { IcingButton } from "@/components/ui/IcingButton";
 import { scrollToTarget } from "@/lib/motion/MotionProvider";
 import { playLiftDing, playPop } from "@/lib/motion/sound";
 import { setCurrentFloor, showToast } from "@/lib/motion/floorStore";
+
+const StackACakeGame = dynamic(
+  () => import("@/components/StackACakeGame").then((m) => m.StackACakeGame),
+  {
+    ssr: false,
+    loading: () => (
+      <div
+        aria-hidden="true"
+        className="h-[430px] rounded-2xl border border-[var(--line-dark)] bg-[var(--night-deep)]/80"
+      />
+    ),
+  }
+);
 
 interface FooterProps {
   topScallopColor?: string;

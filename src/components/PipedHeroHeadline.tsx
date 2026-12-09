@@ -240,7 +240,7 @@ export function PipedHeroHeadline({
     }
 
     window.addEventListener("7h:doors-open", startAnim, { once: true });
-    const fallbackId = window.setTimeout(startAnim, 1050);
+    const fallbackId = window.setTimeout(startAnim, 3600);
 
     return () => {
       cancelled = true;

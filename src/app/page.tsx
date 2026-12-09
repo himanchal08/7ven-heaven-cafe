@@ -1,5 +1,7 @@
 import React from "react";
 import { siteConfig } from "@/config/siteConfig";
+import { buildFaqJsonLd, buildWebsiteJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/home/Hero";
@@ -15,6 +17,8 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 export default function HomePage() {
   return (
     <div className="flex min-h-screen flex-col bg-[var(--night)]">
+      <JsonLd id="website-jsonld" data={buildWebsiteJsonLd()} />
+      <JsonLd id="home-faq-jsonld" data={buildFaqJsonLd(siteConfig.faqs)} />
       <Navbar />
 
       <main className="flex-1">

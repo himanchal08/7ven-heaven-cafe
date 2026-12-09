@@ -151,6 +151,7 @@ export function PipedFooterWordmark({
   const dodgedRef = useRef<Set<number>>(new Set());
   const pointerRafRef = useRef<number>(0);
   const lastClientRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
+  const cachedRectRef = useRef<DOMRect | null>(null);
 
   const layout = useMemo(() => {
     const allPaths: { id: string; d: string }[] = [];
@@ -278,8 +279,16 @@ export function PipedFooterWordmark({
       });
     }, wrapperRef);
 
+    const refreshRect = () => {
+      cachedRectRef.current = svgRef.current?.getBoundingClientRect() ?? null;
+    };
+    window.addEventListener("resize", refreshRect, { passive: true });
+    window.addEventListener("scroll", refreshRect, { passive: true });
+
     return () => {
       ctx.revert();
+      window.removeEventListener("resize", refreshRect);
+      window.removeEventListener("scroll", refreshRect);
       if (pointerRafRef.current) {
         window.cancelAnimationFrame(pointerRafRef.current);
       }
@@ -290,7 +299,8 @@ export function PipedFooterWordmark({
     pointerRafRef.current = 0;
     const svg = svgRef.current;
     if (!svg) return;
-    const rect = svg.getBoundingClientRect();
+    const rect = cachedRectRef.current ?? svg.getBoundingClientRect();
+    cachedRectRef.current = rect;
     if (!rect.width || !rect.height) return;
 
     const pointerX =
@@ -341,6 +351,10 @@ export function PipedFooterWordmark({
     });
   };
 
+  const handlePointerEnter = () => {
+    cachedRectRef.current = svgRef.current?.getBoundingClientRect() ?? null;
+  };
+
   const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
     if (!enableCursorDodge || !svgRef.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -385,6 +399,7 @@ export function PipedFooterWordmark({
         className="w-full h-auto overflow-visible"
         fill="none"
         aria-hidden="true"
+        onPointerEnter={handlePointerEnter}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
       >

@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Menu, Moon, Sun, TreePine, Volume2, VolumeX } from "lucide-react";
 import { assets } from "@/config/assets";
 import { LiftDisplay } from "./chrome/LiftDisplay";
-import { LiftMenuOverlay } from "./LiftMenuOverlay";
 import { IcingButton } from "./ui/IcingButton";
 import {
   scrollToTarget,
@@ -20,6 +20,11 @@ import {
 import { getPaletteSpec, type SitePaletteId } from "@/config/themes";
 import { useIstClock } from "@/lib/motion/useIstClock";
 import { playPop, toggleSound, useSoundEnabled } from "@/lib/motion/sound";
+
+const LiftMenuOverlay = dynamic(
+  () => import("./LiftMenuOverlay").then((m) => m.LiftMenuOverlay),
+  { ssr: false }
+);
 
 const NAV_LINKS = [
   { label: "MENU", href: "/menu" },
@@ -46,7 +51,10 @@ export function Navbar() {
     (isLightHero && pathname === "/");
 
   useEffect(() => {
+    let rafId = 0;
+
     const syncSurface = () => {
+      rafId = 0;
       const nextScrolled = window.scrollY > 60;
       setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
 
@@ -64,12 +72,17 @@ export function Navbar() {
       setOverLightSection((prev) => (prev === hit ? prev : hit));
     };
 
+    const scheduleSync = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(syncSurface);
+    };
+
     syncSurface();
-    window.addEventListener("scroll", syncSurface, { passive: true });
-    window.addEventListener("resize", syncSurface, { passive: true });
+    window.addEventListener("scroll", scheduleSync, { passive: true });
+    window.addEventListener("resize", scheduleSync, { passive: true });
     return () => {
-      window.removeEventListener("scroll", syncSurface);
-      window.removeEventListener("resize", syncSurface);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", scheduleSync);
+      window.removeEventListener("resize", scheduleSync);
     };
   }, [pathname, paletteId]);
 

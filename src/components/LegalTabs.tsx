@@ -66,7 +66,7 @@ export function LegalTabs() {
               className={`group inline-flex items-center gap-2.5 font-data text-lg leading-none tracking-[0.06em] transition-colors ${
                 isActive
                   ? "text-night"
-                  : "text-[#6B5852] hover:text-night"
+                  : "text-[var(--muted-on-light)] hover:text-night"
               }`}
             >
               <span
@@ -85,10 +85,10 @@ export function LegalTabs() {
       </nav>
 
       <div className="hidden lg:block border-t border-night/14 pt-5 space-y-1.5 text-caption">
-        <p className="font-data text-base leading-none tracking-[0.08em] text-[#6B5852]">
+        <p className="font-data text-base leading-none tracking-[0.08em] text-[var(--muted-on-light)]">
           NEED CLARITY?
         </p>
-        <p className="text-sm text-[#6B5852] leading-relaxed">
+        <p className="text-sm text-[var(--muted-on-light)] leading-relaxed">
           Call or WhatsApp{" "}
           <a
             href={siteConfig.contact.phoneHref}

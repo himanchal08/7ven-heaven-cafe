@@ -1,6 +1,12 @@
 import React from "react";
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
+import {
+  buildBreadcrumbJsonLd,
+  buildMenuJsonLd,
+  buildPageMetadata,
+} from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { PipedPageHeadline } from "@/components/PipedPageHeadline";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -8,38 +14,21 @@ import { MenuCatalog } from "@/components/MenuCatalog";
 import { IcingButton } from "@/components/ui/IcingButton";
 import { IcingDripDivider } from "@/components/ui/IcingDripDivider";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Menu & INR Prices | 7ven Heaven Cafe, Civil Lines, Jhansi",
   description:
     "30+ eggless classic & exotic cakes, brownies, ice cream, pizzas & shakes in INR at 7ven Heaven Cafe, Jhansi.",
-  alternates: { canonical: "/menu" },
-  openGraph: {
-    type: "website",
-    url: "/menu",
-    title: "Menu & INR Prices | 7ven Heaven Cafe, Civil Lines, Jhansi",
-    description:
-      "30+ eggless classic & exotic cakes, brownies, ice cream, pizzas & shakes in INR at 7ven Heaven Cafe, Jhansi.",
-    images: [
-      {
-        url: "/assets/og-image.png",
-        width: 1200,
-        height: 630,
-        type: "image/png",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Menu & INR Prices | 7ven Heaven Cafe, Civil Lines, Jhansi",
-    description:
-      "30+ eggless classic & exotic cakes, brownies, ice cream, pizzas & shakes in INR at 7ven Heaven Cafe, Jhansi.",
-    images: ["/assets/og-image.png"],
-  },
-};
+  path: "/menu",
+});
 
 export default function MenuPage() {
   return (
     <div className="flex min-h-screen flex-col bg-[var(--buttercream)] text-night">
+      <JsonLd
+        id="menu-breadcrumb-jsonld"
+        data={buildBreadcrumbJsonLd("Menu", "/menu")}
+      />
+      <JsonLd id="menu-catalog-jsonld" data={buildMenuJsonLd()} />
       <Navbar />
 
       <main className="surface-light flex-1">
