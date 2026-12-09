@@ -57,20 +57,6 @@ export function LiftDoors() {
       return;
     }
 
-    let isRepeat = false;
-    try {
-      isRepeat = window.sessionStorage.getItem("7h_lift_seen") === "1";
-    } catch {
-      isRepeat = false;
-    }
-
-    if (isRepeat) {
-      (window as Window & { __7hDoorsOpened?: boolean }).__7hDoorsOpened = true;
-      setMounted(false);
-      window.dispatchEvent(new CustomEvent("7h:doors-open"));
-      return;
-    }
-
     let cancelled = false;
     const timers: number[] = [];
 
@@ -84,16 +70,16 @@ export function LiftDoors() {
             window.addEventListener("load", onLoad, { once: true });
           });
     const minTick = new Promise<void>((res) => {
-      timers.push(window.setTimeout(() => setStepIdx(1), 180));
+      timers.push(window.setTimeout(() => setStepIdx(1), 220));
       timers.push(
         window.setTimeout(() => {
           setStepIdx(2);
           res();
-        }, 380)
+        }, 460)
       );
     });
     const maxWait = new Promise<void>((res) => {
-      timers.push(window.setTimeout(res, 780));
+      timers.push(window.setTimeout(res, 850));
     });
 
     Promise.race([Promise.all([fontsReady, windowReady, minTick]), maxWait]).then(

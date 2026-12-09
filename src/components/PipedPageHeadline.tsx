@@ -239,10 +239,10 @@ export function PipedPageHeadline({
 
   const handleLetterEnter = (e: React.MouseEvent<SVGGElement>) => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const inner = e.currentTarget.querySelector(".piped-letter-inner");
-    if (!inner) return;
-    gsap.killTweensOf(inner);
-    gsap.to(inner, {
+    const hoverTarget = e.currentTarget.querySelector(".piped-letter-hover");
+    if (!hoverTarget) return;
+    gsap.killTweensOf(hoverTarget);
+    gsap.to(hoverTarget, {
       y: -12,
       scaleX: 1.06,
       scaleY: 0.94,
@@ -252,9 +252,9 @@ export function PipedPageHeadline({
   };
 
   const handleLetterLeave = (e: React.MouseEvent<SVGGElement>) => {
-    const inner = e.currentTarget.querySelector(".piped-letter-inner");
-    if (!inner) return;
-    gsap.to(inner, {
+    const hoverTarget = e.currentTarget.querySelector(".piped-letter-hover");
+    if (!hoverTarget) return;
+    gsap.to(hoverTarget, {
       y: 0,
       scaleX: 1,
       scaleY: 1,
@@ -390,7 +390,8 @@ export function PipedPageHeadline({
                   onMouseEnter={handleLetterEnter}
                   onMouseLeave={handleLetterLeave}
                 >
-                  <g className="piped-letter-inner">
+                  <g className="piped-letter-hover">
+                    <g className="piped-letter-inner">
                     {ltr.strokeIds.map((pid, sIdx) => (
                       <g key={pid} className="piped-stroke" data-stroke={sIdx}>
                         <use
@@ -542,6 +543,7 @@ export function PipedPageHeadline({
                         )}
                       </g>
                     )}
+                    </g>
                   </g>
                 </g>
               ))}

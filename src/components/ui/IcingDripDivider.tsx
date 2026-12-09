@@ -231,6 +231,10 @@ export function IcingDripDivider({
     [seedBase]
   );
 
+  if (roleMode === "stairs-to-wonders" && isLightHero) {
+    return null;
+  }
+
   return (
     <div
       aria-hidden="true"

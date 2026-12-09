@@ -139,10 +139,10 @@ export function Staircase() {
             p,
             {
               strokeDashoffset: 0,
-              duration: 0.28,
+              duration: 0.48,
               ease: "power2.out",
             },
-            idx * 0.14
+            idx * 0.34
           );
           if (idx < DESCENT_STEPS.length - 1) {
             tl.call(
@@ -153,7 +153,7 @@ export function Staircase() {
                 setCurrentFloor(step.floor, step.stat);
               },
               undefined,
-              idx * 0.14 + 0.16
+              idx * 0.34 + 0.24
             );
           }
         });
@@ -161,15 +161,15 @@ export function Staircase() {
         if (handrailRef.current) {
           tl.to(
             handrailRef.current,
-            { strokeDashoffset: 0, duration: 0.95, ease: "power2.out" },
-            0.12
+            { strokeDashoffset: 0, duration: 2.1, ease: "power2.out" },
+            0.2
           );
         }
         if (doorwayRef.current) {
           tl.to(
             doorwayRef.current,
-            { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" },
-            0.78
+            { strokeDashoffset: 0, duration: 0.8, ease: "power2.out" },
+            1.95
           );
         }
       }, section);
@@ -182,7 +182,7 @@ export function Staircase() {
           io.disconnect();
         }
       },
-      { threshold: 0.22 }
+      { threshold: 0.46, rootMargin: "-6% 0px -6% 0px" }
     );
     io.observe(section);
 

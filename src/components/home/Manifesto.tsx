@@ -10,6 +10,11 @@ import { ScribbleArrow } from "@/components/type/Scribble";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const MANIFESTO_WORDS =
+  "Birthdays at 11:58. Breakups at 10:40. Board-exam survival at 9. Whatever it is,".split(
+    " "
+  );
+
 const OCCASION_SLOTS = [
   "birthdays",
   "breakups",
@@ -31,18 +36,24 @@ export function Manifesto() {
 
     const ctx = gsap.context(() => {
       if (paraRef.current) {
-        gsap.from(paraRef.current, {
-          y: 20,
-          opacity: 0,
-          duration: 0.68,
-          ease: "power2.out",
-          clearProps: "transform",
-          scrollTrigger: {
-            trigger: paraRef.current,
-            start: "top 84%",
-            once: true,
-          },
-        });
+        const words = paraRef.current.querySelectorAll("[data-manifesto-word]");
+        if (words.length > 0) {
+          gsap.fromTo(
+            words,
+            { opacity: 0.18 },
+            {
+              opacity: 1,
+              stagger: 0.1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: section,
+                start: "top 78%",
+                end: "center 36%",
+                scrub: true,
+              },
+            }
+          );
+        }
       }
 
       if (garnishScrollRef.current) {
@@ -170,11 +181,18 @@ export function Manifesto() {
 
         <p
           ref={paraRef}
-          className="font-display text-[var(--buttercream)] leading-[1.22] md:max-w-[70%]"
+          className="font-display text-[var(--buttercream)] leading-[1.24] md:max-w-[70%]"
           style={{ fontSize: "clamp(1.85rem, 4.1vw, 3.55rem)" }}
         >
-          Birthdays at 11:58. Breakups at 10:40. Board-exam survival at 9.
-          Whatever it is,
+          {MANIFESTO_WORDS.map((word, idx) => (
+            <span
+              key={`${word}-${idx}`}
+              data-manifesto-word
+              className="inline-block mr-[0.26em] last:mr-0"
+            >
+              {word}
+            </span>
+          ))}
         </p>
 
         <div

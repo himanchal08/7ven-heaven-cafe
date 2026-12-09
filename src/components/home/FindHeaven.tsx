@@ -268,16 +268,18 @@ export function FindHeaven() {
 
             <div
               data-fh-card
-              className="rounded-2xl border border-[var(--line-dark)] bg-[var(--night-elevated)]/85 p-5 sm:p-6 space-y-5"
+              className="rounded-2xl border border-[var(--line-dark)] bg-[var(--night-elevated)]/85 p-5 sm:p-6 space-y-5 text-center sm:text-left"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--line-dark)]">
-                <span className="inline-flex items-center gap-2 font-data text-lg leading-none tracking-[0.08em] text-[var(--halo)]">
-                  <span>MON - SUN · 10:00 AM - 12:00 AM</span>
-                  <span className="rounded bg-[var(--cherry)] px-2 py-0.5 font-data text-xs leading-none text-[var(--buttercream)]">
+              <div className="flex flex-col sm:flex-row items-center sm:justify-between gap-2.5 pb-3 border-b border-[var(--line-dark)]">
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 font-data text-base sm:text-lg leading-none tracking-[0.08em] text-[var(--halo)]">
+                  <span className="whitespace-nowrap">
+                    MON - SUN · 10:00 AM - 12:00 AM
+                  </span>
+                  <span className="shrink-0 whitespace-nowrap rounded bg-[var(--cherry)] px-2 py-0.5 font-data text-xs leading-none text-[var(--buttercream)]">
                     OPEN DAILY
                   </span>
-                </span>
-                <span className="inline-flex items-center gap-1.5 font-data text-base leading-none text-[var(--buttercream)]/85">
+                </div>
+                <span className="inline-flex items-center justify-center gap-1.5 font-data text-base leading-none text-[var(--buttercream)]/85 whitespace-nowrap">
                   <span className="status-dot-live" aria-hidden="true" />
                   {clock.countdownText}
                 </span>
@@ -323,7 +325,7 @@ export function FindHeaven() {
                 <Link
                   href="/visit"
                   onClick={() => playPop()}
-                  className="link-icing text-sm text-[var(--buttercream)] ml-auto"
+                  className="link-icing text-sm text-[var(--buttercream)] sm:ml-auto"
                 >
                   <span>Visit Guide &amp; Clock</span>
                   <ArrowRight className="w-3.5 h-3.5" />

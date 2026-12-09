@@ -252,10 +252,10 @@ export function PipedHeroHeadline({
 
   const handleLetterEnter = (e: React.MouseEvent<SVGGElement>) => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const inner = e.currentTarget.querySelector(".piped-letter-inner");
-    if (!inner) return;
-    gsap.killTweensOf(inner);
-    gsap.to(inner, {
+    const hoverTarget = e.currentTarget.querySelector(".piped-letter-hover");
+    if (!hoverTarget) return;
+    gsap.killTweensOf(hoverTarget);
+    gsap.to(hoverTarget, {
       y: -12,
       scaleX: 1.06,
       scaleY: 0.94,
@@ -265,9 +265,9 @@ export function PipedHeroHeadline({
   };
 
   const handleLetterLeave = (e: React.MouseEvent<SVGGElement>) => {
-    const inner = e.currentTarget.querySelector(".piped-letter-inner");
-    if (!inner) return;
-    gsap.to(inner, {
+    const hoverTarget = e.currentTarget.querySelector(".piped-letter-hover");
+    if (!hoverTarget) return;
+    gsap.to(hoverTarget, {
       y: 0,
       scaleX: 1,
       scaleY: 1,
@@ -425,7 +425,8 @@ export function PipedHeroHeadline({
                   onMouseEnter={handleLetterEnter}
                   onMouseLeave={handleLetterLeave}
                 >
-                  <g className="piped-letter-inner" data-line={line.lineNum}>
+                  <g className="piped-letter-hover">
+                    <g className="piped-letter-inner" data-line={line.lineNum}>
                     {ltr.strokeIds.map((pid, sIdx) => (
                       <g key={pid} className="piped-stroke" data-stroke={sIdx}>
                         <use
@@ -577,6 +578,7 @@ export function PipedHeroHeadline({
                         )}
                       </g>
                     )}
+                    </g>
                   </g>
                 </g>
               ))}

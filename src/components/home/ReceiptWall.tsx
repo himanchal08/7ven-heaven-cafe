@@ -84,7 +84,7 @@ export function ReceiptWall() {
           </span>
         </div>
 
-        <div className="h-96 overflow-y-auto snap-y snap-mandatory space-y-3 rounded-2xl border border-night/15 bg-buttercream-deep/35 p-3 no-scrollbar md:h-auto md:overflow-visible md:border-0 md:bg-transparent md:p-0 md:space-y-0 md:grid md:grid-cols-3 md:gap-5 md:py-1.5">
+        <div className="h-96 overflow-y-auto snap-y snap-mandatory space-y-3 rounded-2xl border border-night/15 bg-buttercream-deep/35 p-3 no-scrollbar md:h-auto md:overflow-visible md:border-0 md:bg-transparent md:p-0 md:space-y-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-5 md:py-1.5">
           {siteConfig.testimonials.slice(0, 5).map((t, idx) => {
             const meta = RECEIPT_META[idx % RECEIPT_META.length];
             const cardRot = prefersReduced ? 0 : meta.rot;
@@ -128,26 +128,26 @@ export function ReceiptWall() {
             whileHover={
               prefersReduced ? undefined : { y: -4, scale: 1.02, rotate: 0 }
             }
-            className="relative snap-start h-full min-h-[19rem] md:min-h-0 md:h-auto shrink-0 flex flex-col justify-between bg-[#FFFDF8] border border-night/20 rounded-xl md:rounded-none p-3.5 pb-4 shadow-[0_16px_30px_-14px_rgba(21,13,24,0.24)] transition-transform duration-300 md:rotate-[2.2deg] hover:md:rotate-0"
+            className="relative snap-start h-full min-h-[19rem] md:min-h-0 md:h-auto shrink-0 flex flex-col justify-between gap-2.5 bg-[#FFFDF8] border border-night/20 rounded-xl md:rounded-none p-3.5 pb-4 shadow-[0_16px_30px_-14px_rgba(21,13,24,0.24)] transition-transform duration-300 md:rotate-[2.2deg] hover:md:rotate-0"
           >
             <span
               aria-hidden="true"
               className="pointer-events-none absolute -top-2.5 left-1/2 -translate-x-1/2 h-5 w-16 -rotate-2 bg-halo/65 border border-night/10 shadow-sm"
             />
-            <div className="overflow-hidden aspect-[16/9] bg-night">
+            <div className="flex-1 min-h-0 overflow-hidden aspect-[4/3] md:aspect-[16/10] rounded-md md:rounded-none bg-night">
               <img
                 src={assets.photos.teamPortrait.src}
                 alt={assets.photos.teamPortrait.alt}
                 loading="lazy"
                 draggable={false}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-top"
               />
             </div>
-            <figcaption className="mt-2.5 flex items-baseline justify-between gap-2 px-1">
-              <span className="font-scribble text-lg text-night">
+            <figcaption className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-1 shrink-0">
+              <span className="font-scribble text-base xl:text-lg text-night">
                 the Civil Lines crew
               </span>
-              <span className="font-data text-sm leading-none tracking-[0.08em] text-cherry">
+              <span className="font-data text-xs leading-none tracking-[0.06em] text-cherry whitespace-nowrap">
                 OPEN TILL 12 AM
               </span>
             </figcaption>
