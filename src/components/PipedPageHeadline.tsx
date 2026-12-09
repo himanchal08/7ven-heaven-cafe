@@ -152,12 +152,18 @@ export function PipedPageHeadline({
     let tl: gsap.core.Timeline | null = null;
 
     ctx = gsap.context(() => {
+      const hasRosetteDots = Boolean(svg.querySelector(".piped-rosette-dot"));
+      const hasSprinkles =
+        showSprinkles && Boolean(svg.querySelector(".piped-sprinkle"));
+
       gsap.set(".piped-letter-inner", { y: -84, rotate: -3.5, opacity: 0 });
-      gsap.set(".piped-rosette-dot", {
-        scale: 0,
-        transformOrigin: "27px 146px",
-      });
-      if (showSprinkles) {
+      if (hasRosetteDots) {
+        gsap.set(".piped-rosette-dot", {
+          scale: 0,
+          transformOrigin: "27px 146px",
+        });
+      }
+      if (hasSprinkles) {
         gsap.set(".piped-sprinkle", { opacity: 0, y: -10, scale: 0.25 });
       }
 
@@ -173,18 +179,20 @@ export function PipedPageHeadline({
         clearProps: "transform,opacity",
       });
 
-      tl.to(
-        ".piped-rosette-dot",
-        {
-          scale: 1,
-          duration: 0.4,
-          ease: "back.out(2.2)",
-          clearProps: "transform",
-        },
-        "-=0.28"
-      );
+      if (hasRosetteDots) {
+        tl.to(
+          ".piped-rosette-dot",
+          {
+            scale: 1,
+            duration: 0.4,
+            ease: "back.out(2.2)",
+            clearProps: "transform",
+          },
+          "-=0.28"
+        );
+      }
 
-      if (showSprinkles) {
+      if (hasSprinkles) {
         tl.to(
           ".piped-sprinkle",
           {
@@ -281,10 +289,21 @@ export function PipedPageHeadline({
             cy="28%"
             r="70%"
           >
-            <stop offset="0%" stopColor="#FFFDF5" />
-            <stop offset="48%" stopColor="#F6E6C2" />
-            <stop offset="82%" stopColor="#D4B07F" />
-            <stop offset="100%" stopColor="#A67E4F" />
+            {isLightSurface ? (
+              <>
+                <stop offset="0%" stopColor="#855242" />
+                <stop offset="48%" stopColor="#4A271E" />
+                <stop offset="82%" stopColor="#2A130E" />
+                <stop offset="100%" stopColor="#160907" />
+              </>
+            ) : (
+              <>
+                <stop offset="0%" stopColor="#FFFDF5" />
+                <stop offset="48%" stopColor="#F6E6C2" />
+                <stop offset="82%" stopColor="#D4B07F" />
+                <stop offset="100%" stopColor="#A67E4F" />
+              </>
+            )}
           </radialGradient>
 
           <linearGradient
@@ -385,54 +404,54 @@ export function PipedPageHeadline({
                         <use
                           href={`#${pid}`}
                           stroke={isLightSurface ? "#150D18" : "#08020B"}
-                          strokeWidth={isLightSurface ? 44 : 42}
-                          opacity={isLightSurface ? 0.24 : 0.22}
+                          strokeWidth="42"
+                          opacity={isLightSurface ? 0.16 : 0.22}
                           transform="translate(3.5, 7.5)"
                         />
                         <use
                           href={`#${pid}`}
                           stroke={isLightSurface ? "#150D18" : "#08020B"}
-                          strokeWidth={isLightSurface ? 40 : 37}
-                          opacity={isLightSurface ? 0.4 : 0.34}
+                          strokeWidth="37"
+                          opacity={isLightSurface ? 0.25 : 0.34}
                           transform="translate(2.5, 5.5)"
                         />
                         <use
                           href={`#${pid}`}
-                          stroke={isLightSurface ? "#855D30" : "#A67E4F"}
-                          strokeWidth={isLightSurface ? 39.5 : 38}
+                          stroke={isLightSurface ? "#1A0B09" : "#A67E4F"}
+                          strokeWidth="38"
                           transform="translate(1.2, 1.8)"
                         />
                         <use
                           href={`#${pid}`}
-                          stroke="#F6E6C4"
+                          stroke={isLightSurface ? "#3D2019" : "#F6E6C4"}
                           strokeWidth="34.5"
                           transform="translate(-0.7, -0.7)"
                         />
                         <use
                           href={`#${pid}`}
-                          stroke="#B38A58"
+                          stroke={isLightSurface ? "#1B0C09" : "#B38A58"}
                           strokeWidth="27"
-                          opacity="0.58"
+                          opacity={isLightSurface ? 0.8 : 0.58}
                           transform="translate(0.9, 1.1)"
                         />
                         <use
                           href={`#${pid}`}
-                          stroke="#FFF9EB"
+                          stroke={isLightSurface ? "#63392D" : "#FFF9EB"}
                           strokeWidth="19.5"
                           transform="translate(-0.8, -0.8)"
                         />
                         <use
                           href={`#${pid}`}
-                          stroke="#BA9362"
+                          stroke={isLightSurface ? "#22100C" : "#BA9362"}
                           strokeWidth="12.5"
-                          opacity="0.62"
+                          opacity={isLightSurface ? 0.76 : 0.62}
                           transform="translate(0.6, 0.8)"
                         />
                         <use
                           href={`#${pid}`}
-                          stroke="#FFFFFF"
-                          strokeWidth="5.5"
-                          opacity="0.72"
+                          stroke={isLightSurface ? "#C48E78" : "#FFFFFF"}
+                          strokeWidth={isLightSurface ? 5 : 5.5}
+                          opacity={isLightSurface ? 0.72 : 0.72}
                           transform="translate(-1.0, -1.1)"
                         />
                       </g>
@@ -443,28 +462,28 @@ export function PipedPageHeadline({
                         <path
                           d={ROSETTE_DOT_PATH}
                           fill={isLightSurface ? "#150D18" : "#08020B"}
-                          opacity={isLightSurface ? 0.42 : 0.35}
+                          opacity={isLightSurface ? 0.28 : 0.35}
                           transform="translate(3, 6.5)"
                         />
                         <path
                           d={ROSETTE_DOT_PATH}
                           fill={`url(#${uid}-rosetteGrad)`}
-                          stroke={isLightSurface ? "#855D30" : "#A67E4F"}
+                          stroke={isLightSurface ? "#1A0B09" : "#A67E4F"}
                           strokeWidth="1.5"
                         />
                         <circle
                           cx="24"
                           cy="142"
                           r="9.5"
-                          fill="#FFFDF6"
-                          opacity="0.65"
+                          fill={isLightSurface ? "#C48E78" : "#FFFDF6"}
+                          opacity={isLightSurface ? 0.45 : 0.65}
                         />
                         <circle
                           cx="23"
                           cy="141"
                           r="4.2"
-                          fill="#FFFFFF"
-                          opacity="0.85"
+                          fill={isLightSurface ? "#F2D4C4" : "#FFFFFF"}
+                          opacity={isLightSurface ? 0.7 : 0.85}
                         />
                       </g>
                     )}
