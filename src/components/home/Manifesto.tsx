@@ -4,7 +4,6 @@ import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { assets } from "@/config/assets";
-import { useReveal } from "@/lib/motion/useReveal";
 import { playPop } from "@/lib/motion/sound";
 import { SlotWord } from "@/components/type/SlotWord";
 import { ScribbleArrow } from "@/components/type/Scribble";
@@ -25,18 +24,27 @@ export function Manifesto() {
   const garnishScrollRef = useRef<HTMLDivElement>(null);
   const garnishTiltRef = useRef<HTMLDivElement>(null);
 
-  useReveal(paraRef, {
-    mode: "scrub-words",
-    start: "top 82%",
-    end: "bottom 42%",
-  });
-
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = gsap.context(() => {
+      if (paraRef.current) {
+        gsap.from(paraRef.current, {
+          y: 20,
+          opacity: 0,
+          duration: 0.68,
+          ease: "power2.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: paraRef.current,
+            start: "top 84%",
+            once: true,
+          },
+        });
+      }
+
       if (garnishScrollRef.current) {
         gsap.fromTo(
           garnishScrollRef.current,
@@ -105,7 +113,7 @@ export function Manifesto() {
       data-floor="05"
       data-floor-label="MIDNIGHT CLUB"
       aria-label="Midnight Manifesto"
-      className="relative min-h-[85svh] w-full bg-night text-[var(--buttercream)] flex items-center py-24 md:py-36 overflow-hidden"
+      className="relative w-full bg-night text-[var(--buttercream)] flex items-center py-14 sm:py-18 md:py-24 overflow-hidden"
     >
       <div
         aria-hidden="true"
@@ -151,7 +159,7 @@ export function Manifesto() {
       </div>
 
       <div className="relative z-20 mx-auto w-full max-w-6xl px-5 sm:px-8 md:px-12 space-y-10 sm:space-y-14 text-center md:text-left">
-        <div className="flex flex-col sm:flex-row items-center sm:justify-between gap-2 border-b border-[var(--line-dark)] pb-4">
+        <div className="flex flex-col sm:flex-row items-center sm:justify-between gap-2 pb-1">
           <span className="font-data text-lg sm:text-xl leading-none tracking-[0.08em] text-[var(--halo)]">
             THE MIDNIGHT MANIFESTO
           </span>
@@ -162,7 +170,7 @@ export function Manifesto() {
 
         <p
           ref={paraRef}
-          className="font-display candle-glow-text text-[var(--buttercream)] leading-[1.22] md:max-w-[70%]"
+          className="font-display text-[var(--buttercream)] leading-[1.22] md:max-w-[70%]"
           style={{ fontSize: "clamp(1.85rem, 4.1vw, 3.55rem)" }}
         >
           Birthdays at 11:58. Breakups at 10:40. Board-exam survival at 9.

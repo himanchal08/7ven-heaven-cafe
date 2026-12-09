@@ -1,15 +1,9 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
-import { Box, Sparkles } from "lucide-react";
+import React, { useEffect, useRef } from "react";
 import { assets } from "@/config/assets";
 import { scrollToTarget } from "@/lib/motion/MotionProvider";
 import { playPop } from "@/lib/motion/sound";
-
-const GlbSliceCanvas = dynamic(() => import("./GlbSliceCanvas"), {
-  ssr: false,
-});
 
 export function HeroSliceStage() {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -17,18 +11,8 @@ export function HeroSliceStage() {
   const cherryTopRef = useRef<HTMLImageElement>(null);
   const cherryLowRef = useRef<HTMLImageElement>(null);
   const sprinklesRef = useRef<HTMLImageElement>(null);
-  const [viewMode, setViewMode] = useState<"studio" | "3d">("studio");
-  const [canLoad3d, setCanLoad3d] = useState(false);
 
   const slot = assets.three.heroSlice;
-
-  useEffect(() => {
-    if (!slot.glb) return;
-    if (window.innerWidth < 1024) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setTimeout(() => setCanLoad3d(true), 600);
-    return () => window.clearTimeout(id);
-  }, [slot.glb]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -111,10 +95,8 @@ export function HeroSliceStage() {
         ref={tiltRef}
         data-cursor="taste →"
         onClick={() => {
-          if (viewMode === "studio") {
-            playPop();
-            scrollToTarget("#order-cake");
-          }
+          playPop();
+          scrollToTarget("#order-cake");
         }}
         role="button"
         tabIndex={0}
@@ -127,17 +109,13 @@ export function HeroSliceStage() {
         }}
         className="relative z-10 h-[92%] w-[92%] flex items-center justify-center transition-transform duration-300 ease-out will-change-transform animate-float-slow cursor-pointer"
       >
-        {viewMode === "3d" && slot.glb && canLoad3d ? (
-          <GlbSliceCanvas url={slot.glb} />
-        ) : (
-          <img
-            src={slot.fallbackImage}
-            alt={slot.alt}
-            fetchPriority="high"
-            draggable={false}
-            className="h-full w-full object-contain"
-          />
-        )}
+        <img
+          src={slot.fallbackImage}
+          alt={slot.alt}
+          fetchPriority="high"
+          draggable={false}
+          className="h-full w-full object-contain"
+        />
       </div>
 
       <img
@@ -164,43 +142,6 @@ export function HeroSliceStage() {
         draggable={false}
         className="pointer-events-none absolute bottom-6 right-0 sm:-right-3 z-0 w-16 sm:w-24 xl:w-28 h-auto object-contain opacity-85 rotate-6 transition-transform duration-200 ease-out will-change-transform"
       />
-
-      {slot.glb && canLoad3d && (
-        <div className="absolute -bottom-1 right-2 z-30 inline-flex items-center rounded-full border border-[var(--line-dark)] bg-[var(--night-deep)]/90 p-1 backdrop-blur-md">
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              playPop();
-              setViewMode("studio");
-            }}
-            className={`inline-flex items-center gap-1 rounded-full px-3 py-1 font-data text-base leading-none tracking-[0.06em] transition-colors cursor-pointer ${
-              viewMode === "studio"
-                ? "bg-[var(--buttercream)] text-[var(--night)]"
-                : "text-[var(--buttercream)]/70 hover:text-[var(--buttercream)]"
-            }`}
-          >
-            <Sparkles className="w-3 h-3" />
-            SLICE
-          </button>
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              playPop();
-              setViewMode("3d");
-            }}
-            className={`inline-flex items-center gap-1 rounded-full px-3 py-1 font-data text-base leading-none tracking-[0.06em] transition-colors cursor-pointer ${
-              viewMode === "3d"
-                ? "bg-[var(--halo)] text-[var(--night)]"
-                : "text-[var(--buttercream)]/70 hover:text-[var(--buttercream)]"
-            }`}
-          >
-            <Box className="w-3 h-3" />
-            3D
-          </button>
-        </div>
-      )}
     </div>
   );
 }

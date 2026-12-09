@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Copy, ExternalLink, Phone } from "lucide-react";
+import { ArrowRight, Copy, ExternalLink, Phone } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
 import { assets } from "@/config/assets";
 import { useIstClock } from "@/lib/motion/useIstClock";
@@ -47,16 +48,6 @@ export function FindHeaven() {
   const galleryFrameRef = useRef<HTMLDivElement>(null);
   const clock = useIstClock();
   const [activePhotoIdx, setActivePhotoIdx] = useState(0);
-  const [galleryPaused, setGalleryPaused] = useState(false);
-
-  useEffect(() => {
-    if (galleryPaused) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => {
-      setActivePhotoIdx((prev) => (prev + 1) % CAFE_GALLERY.length);
-    }, 3600);
-    return () => window.clearInterval(id);
-  }, [galleryPaused]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -187,7 +178,7 @@ export function FindHeaven() {
       className="relative bg-after-hours text-[var(--buttercream)] py-20 md:py-28 overflow-x-clip"
     >
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12 space-y-12">
-        <div className="flex flex-col md:flex-row items-center md:items-end justify-between gap-5 md:gap-6 border-b border-[var(--line-dark)] pb-6 text-center md:text-left">
+        <div className="flex flex-col md:flex-row items-center md:items-end justify-between gap-5 md:gap-6 text-center md:text-left">
           <div className="space-y-2.5">
             <span
               data-fh-header
@@ -219,10 +210,6 @@ export function FindHeaven() {
           <div className="lg:col-span-6 space-y-6">
             <div
               ref={galleryFrameRef}
-              onMouseEnter={() => setGalleryPaused(true)}
-              onMouseLeave={() => setGalleryPaused(false)}
-              onFocus={() => setGalleryPaused(true)}
-              onBlur={() => setGalleryPaused(false)}
               className="grid grid-cols-1 sm:grid-cols-2 gap-4"
             >
               <div className="relative overflow-hidden rounded-2xl border border-[var(--line-dark)] bg-[var(--night-elevated)] aspect-[16/11] sm:col-span-2">
@@ -284,8 +271,11 @@ export function FindHeaven() {
               className="rounded-2xl border border-[var(--line-dark)] bg-[var(--night-elevated)]/85 p-5 sm:p-6 space-y-5"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--line-dark)]">
-                <span className="font-data text-lg leading-none tracking-[0.08em] text-[var(--halo)]">
-                  MON - SUN · 10:00 AM - 12:00 AM
+                <span className="inline-flex items-center gap-2 font-data text-lg leading-none tracking-[0.08em] text-[var(--halo)]">
+                  <span>MON - SUN · 10:00 AM - 12:00 AM</span>
+                  <span className="rounded bg-[var(--cherry)] px-2 py-0.5 font-data text-xs leading-none text-[var(--buttercream)]">
+                    OPEN DAILY
+                  </span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 font-data text-base leading-none text-[var(--buttercream)]/85">
                   <span className="status-dot-live" aria-hidden="true" />
@@ -293,45 +283,16 @@ export function FindHeaven() {
                 </span>
               </div>
 
-              <div className="divide-y divide-[var(--line-dark)]">
-                {siteConfig.hours.weekly.map((row) => {
-                  const isToday =
-                    clock.weekday &&
-                    row.day.toLowerCase() === clock.weekday.toLowerCase();
-                  return (
-                    <div
-                      key={row.day}
-                      className={`flex items-center justify-between py-2.5 text-sm sm:text-base ${
-                        isToday
-                          ? "font-bold text-[var(--buttercream)]"
-                          : "text-[var(--muted-on-dark)]"
-                      }`}
-                    >
-                      <span className="flex items-center gap-2">
-                        {isToday && (
-                          <span
-                            aria-hidden="true"
-                            className="h-2 w-2 rounded-full bg-[var(--cherry)]"
-                          />
-                        )}
-                        {row.day}
-                        {isToday && (
-                          <span className="rounded bg-[var(--cherry)] px-2 py-0.5 font-data text-sm leading-none text-[var(--buttercream)]">
-                            TODAY
-                          </span>
-                        )}
-                      </span>
-                      <span className="font-data text-lg leading-none">{row.hours}</span>
-                    </div>
-                  );
-                })}
+              <div className="space-y-2 text-center sm:text-left">
+                <p className="text-sm sm:text-base font-semibold text-[var(--buttercream)] leading-[1.6]">
+                  {siteConfig.address.full}
+                </p>
+                <p className="text-xs sm:text-sm text-[var(--muted-on-dark)] leading-[1.65]">
+                  Right across Pramod Petrol Pump on Shivpuri Road. Walk 7 steps down into the cozy semi-basement counter.
+                </p>
               </div>
 
-              <p className="text-sm sm:text-base text-prose-dark leading-[1.7] text-center sm:text-left pt-1">
-                {siteConfig.address.full}
-              </p>
-
-              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 pt-2">
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 sm:gap-4 pt-1">
                 <IcingButton
                   href={siteConfig.address.mapsUrl}
                   external
@@ -358,6 +319,15 @@ export function FindHeaven() {
                   <Phone className="w-3.5 h-3.5 text-[var(--halo)]" />
                   CALL
                 </a>
+
+                <Link
+                  href="/visit"
+                  onClick={() => playPop()}
+                  className="link-icing text-sm text-[var(--buttercream)] ml-auto"
+                >
+                  <span>Visit Guide &amp; Clock</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
               </div>
             </div>
           </div>

@@ -4,10 +4,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { RotateCcw } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
 import { assets } from "@/config/assets";
-import { playPop } from "@/lib/motion/sound";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,21 +26,7 @@ const TONE_CLASSES: Record<string, string> = {
 export function ReceiptWall() {
   const prefersReduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
-  const boardRef = useRef<HTMLDivElement>(null);
-  const [resetKey, setResetKey] = useState(0);
-  const [canDrag, setCanDrag] = useState(false);
   const [rating, setRating] = useState("4.8");
-
-  useEffect(() => {
-    const mq = window.matchMedia("(pointer: fine) and (min-width: 768px)");
-    const sync = () => {
-      setCanDrag(mq.matches);
-      setResetKey((k) => k + 1);
-    };
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -74,10 +58,10 @@ export function ReceiptWall() {
       data-floor="03"
       data-floor-label="RECEIPT WALL"
       aria-label="Reviews from Jhansi"
-      className="surface-light relative bg-[var(--buttercream)] text-night py-10 md:py-14 border-t border-[var(--line-light)] overflow-x-clip"
+      className="surface-light relative bg-[var(--buttercream)] text-night py-12 md:py-16 overflow-x-clip"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12 space-y-6 md:space-y-7">
-        <div className="flex flex-col md:flex-row items-center md:items-end justify-between gap-4 border-b border-[var(--line-light)] pb-4 text-center md:text-left">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12 space-y-7 md:space-y-9">
+        <div className="flex flex-col md:flex-row items-center md:items-end justify-between gap-4 text-center md:text-left">
           <div className="space-y-2">
             <span className="inline-flex items-center gap-2 rounded-full bg-night px-3.5 py-1 font-data text-base sm:text-lg leading-none tracking-[0.08em] text-[var(--halo)]">
               <span>{rating} ★</span>
@@ -92,70 +76,33 @@ export function ReceiptWall() {
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center md:justify-end gap-3.5">
-            <span className="hidden md:inline-block font-scribble text-xl text-[var(--cherry)] -rotate-1">
-              drag &amp; toss these counter notes
-            </span>
-            {canDrag && (
-              <button
-                type="button"
-                onClick={() => {
-                  playPop();
-                  setResetKey((k) => k + 1);
-                }}
-                className="inline-flex items-center gap-2 rounded-full border border-[var(--line-light)] bg-[#FFFBF2] px-3.5 py-1.5 font-data text-base leading-none tracking-[0.08em] text-night hover:border-night transition-colors cursor-pointer"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                TIDY DESK
-              </button>
-            )}
-          </div>
+          <span className="hidden md:inline-block font-scribble text-xl text-[var(--cherry)] -rotate-1">
+            straight from the counter
+          </span>
+          <span className="md:hidden font-scribble text-lg text-[var(--cherry)]">
+            scroll notes inside ↓
+          </span>
         </div>
 
-        <div
-          ref={boardRef}
-          key={resetKey}
-          className="relative flex md:grid md:grid-cols-3 gap-4 md:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none no-scrollbar py-1.5"
-        >
+        <div className="h-96 overflow-y-auto snap-y snap-mandatory space-y-3 rounded-2xl border border-night/15 bg-buttercream-deep/35 p-3 no-scrollbar md:h-auto md:overflow-visible md:border-0 md:bg-transparent md:p-0 md:space-y-0 md:grid md:grid-cols-3 md:gap-5 md:py-1.5">
           {siteConfig.testimonials.slice(0, 5).map((t, idx) => {
             const meta = RECEIPT_META[idx % RECEIPT_META.length];
-            const cardRot = canDrag && !prefersReduced ? meta.rot : 0;
+            const cardRot = prefersReduced ? 0 : meta.rot;
             return (
               <motion.article
-                key={`${t.author}-${resetKey}`}
-                data-cursor="drag"
-                drag={canDrag && !prefersReduced}
-                dragConstraints={boardRef}
-                dragElastic={0.18}
+                key={t.author}
                 whileHover={
-                  canDrag && !prefersReduced
-                    ? { scale: 1.03, rotate: 0 }
-                    : undefined
+                  prefersReduced ? undefined : { y: -4, scale: 1.02, rotate: 0 }
                 }
-                whileDrag={{ scale: 1.05, rotate: 0, zIndex: 40 }}
-                initial={
-                  prefersReduced
-                    ? { opacity: 1, y: 0, rotate: cardRot }
-                    : { opacity: 0, y: 18, rotate: cardRot }
-                }
-                whileInView={{ opacity: 1, y: 0, rotate: cardRot }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{
-                  type: "spring",
-                  stiffness: 280,
-                  damping: 24,
-                  delay: canDrag ? idx * 0.04 : 0,
-                }}
-                className={`relative shrink-0 w-[82vw] sm:w-[320px] md:w-auto snap-center flex flex-col justify-between gap-3 rounded-sm border p-4 shadow-[0_14px_28px_-14px_rgba(21,13,24,0.2)] text-left select-none ${
-                  canDrag ? "cursor-grab active:cursor-grabbing" : ""
-                } ${TONE_CLASSES[meta.tone]}`}
+                className={`relative snap-start h-full min-h-[19rem] md:min-h-0 md:h-auto shrink-0 flex flex-col justify-between gap-3 rounded-xl md:rounded-sm border p-5 md:p-4 shadow-[0_14px_28px_-14px_rgba(21,13,24,0.2)] text-left transition-transform duration-300 md:[transform:rotate(var(--card-rot))] hover:md:[transform:rotate(0deg)] ${TONE_CLASSES[meta.tone]}`}
+                style={{ "--card-rot": `${cardRot}deg` } as React.CSSProperties}
               >
                 <div className="flex items-center justify-between border-b border-dashed border-night/25 pb-2 font-data text-sm leading-none tracking-[0.08em] text-night/70">
                   <span>7VEN HEAVEN · B1</span>
                   <span>{meta.orderNo}</span>
                 </div>
 
-                <blockquote className="text-left border-l-[3px] border-dashed border-[var(--cherry)]/65 pl-3 font-scribble text-[1.12rem] sm:text-[1.18rem] leading-[1.35] text-night">
+                <blockquote className="text-left border-l-[3px] border-dashed border-[var(--cherry)]/65 pl-3 font-scribble text-xl sm:text-[1.25rem] md:text-[1.18rem] leading-[1.36] text-night">
                   “{t.quote}”
                 </blockquote>
 
@@ -178,28 +125,10 @@ export function ReceiptWall() {
           })}
 
           <motion.figure
-            key={`team-polaroid-${resetKey}`}
-            data-cursor="drag"
-            drag={canDrag && !prefersReduced}
-            dragConstraints={boardRef}
-            dragElastic={0.18}
             whileHover={
-              canDrag && !prefersReduced
-                ? { scale: 1.03, rotate: 0 }
-                : undefined
+              prefersReduced ? undefined : { y: -4, scale: 1.02, rotate: 0 }
             }
-            whileDrag={{ scale: 1.05, rotate: 0, zIndex: 40 }}
-            initial={
-              prefersReduced
-                ? { opacity: 1, y: 0, rotate: canDrag ? 2.4 : 0 }
-                : { opacity: 0, y: 18, rotate: canDrag ? 2.4 : 0 }
-            }
-            whileInView={{ opacity: 1, y: 0, rotate: canDrag ? 2.4 : 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ type: "spring", stiffness: 280, damping: 24 }}
-            className={`relative shrink-0 w-[82vw] sm:w-[320px] md:w-auto snap-center flex flex-col justify-between bg-[#FFFDF8] border border-night/20 p-3 pb-3.5 shadow-[0_16px_30px_-14px_rgba(21,13,24,0.24)] select-none ${
-              canDrag ? "cursor-grab active:cursor-grabbing" : ""
-            }`}
+            className="relative snap-start h-full min-h-[19rem] md:min-h-0 md:h-auto shrink-0 flex flex-col justify-between bg-[#FFFDF8] border border-night/20 rounded-xl md:rounded-none p-3.5 pb-4 shadow-[0_16px_30px_-14px_rgba(21,13,24,0.24)] transition-transform duration-300 md:rotate-[2.2deg] hover:md:rotate-0"
           >
             <span
               aria-hidden="true"

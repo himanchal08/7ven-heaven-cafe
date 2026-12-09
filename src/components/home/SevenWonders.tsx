@@ -199,6 +199,7 @@ export function SevenWonders() {
   const wrapRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const mobileTrackRef = useRef<HTMLDivElement>(null);
+  const wonderStRef = useRef<ScrollTrigger | null>(null);
   const [activeIdx, setActiveIdx] = useState(0);
   const paletteId = useSitePalette();
   const paletteSpec = getPaletteSpec(paletteId);
@@ -217,15 +218,15 @@ export function SevenWonders() {
           const totalPanels = SEVEN_WONDERS.length;
           let lastIdx = 0;
 
-          gsap.to(track, {
+          const tween = gsap.to(track, {
             xPercent: -100 * (totalPanels - 1),
             ease: "none",
             scrollTrigger: {
               trigger: wrap,
               start: "top top",
-              end: () => `+=${Math.max(2400, window.innerWidth * 3.8)}`,
+              end: () => `+=${Math.max(1900, window.innerWidth * 2.4)}`,
               pin: true,
-              scrub: true,
+              scrub: 0.65,
               anticipatePin: 1,
               invalidateOnRefresh: true,
               onUpdate: (self) => {
@@ -240,6 +241,8 @@ export function SevenWonders() {
               },
             },
           });
+
+          wonderStRef.current = tween.scrollTrigger ?? null;
         }
       );
 
@@ -276,8 +279,24 @@ export function SevenWonders() {
       );
     }, wrap);
 
-    return () => ctx.revert();
+    return () => {
+      wonderStRef.current = null;
+      ctx.revert();
+    };
   }, []);
+
+  const jumpToWonder = (targetIdx: number) => {
+    const clamped = Math.max(0, Math.min(SEVEN_WONDERS.length - 1, targetIdx));
+    playPop();
+    const st = wonderStRef.current;
+    if (st) {
+      const progress = clamped / (SEVEN_WONDERS.length - 1);
+      const targetY = st.start + (st.end - st.start) * progress;
+      scrollToTarget(targetY, 0);
+    } else {
+      setActiveIdx(clamped);
+    }
+  };
 
   const handleMakeItMine = (wonder: WonderSpec) => {
     playPop();
@@ -310,11 +329,7 @@ export function SevenWonders() {
       }`}
     >
       <div className="hidden lg:flex h-[100svh] flex-col justify-between pt-[76px] pb-5">
-        <div
-          className={`mx-auto w-full max-w-[1440px] px-12 flex items-end justify-between border-b pb-4 shrink-0 transition-colors duration-500 ${
-            isLightStage ? "border-[var(--line-light)]" : "border-[var(--line-dark)]"
-          }`}
-        >
+        <div className="mx-auto w-full max-w-[1440px] px-12 flex items-end justify-between pb-2 shrink-0">
           <div className="flex items-baseline gap-4">
             <span
               className={`font-data text-xl leading-none tracking-[0.08em] ${
@@ -508,27 +523,25 @@ export function SevenWonders() {
           </div>
         </div>
 
-        <div
-          className={`mx-auto w-full max-w-[1440px] px-8 xl:px-12 flex items-center justify-between pt-3 border-t shrink-0 transition-colors duration-500 ${
-            isLightStage ? "border-[var(--line-light)]" : "border-[var(--line-dark)]"
-          }`}
-        >
+        <div className="mx-auto w-full max-w-[1440px] px-8 xl:px-12 flex items-center justify-between pt-2 shrink-0">
           <div className="flex items-center gap-3.5 xl:gap-5">
             {SEVEN_WONDERS.map((w, idx) => (
-              <span
+              <button
                 key={w.id}
-                className={`font-data text-base xl:text-lg leading-none tracking-[0.06em] transition-colors ${
+                type="button"
+                onClick={() => jumpToWonder(idx)}
+                className={`font-data text-base xl:text-lg leading-none tracking-[0.06em] transition-colors cursor-pointer ${
                   idx === activeIdx
                     ? isLightStage
                       ? "text-[var(--cherry)]"
                       : "text-[var(--halo)]"
                     : isLightStage
-                      ? "text-night/42"
-                      : "text-[var(--buttercream)]/38"
+                      ? "text-night/45 hover:text-night"
+                      : "text-[var(--buttercream)]/45 hover:text-[var(--buttercream)]"
                 }`}
               >
                 {w.num} · {w.name.split(" ")[0]}
-              </span>
+              </button>
             ))}
           </div>
           <span
@@ -544,7 +557,7 @@ export function SevenWonders() {
       <div className="lg:hidden bg-[var(--night)] text-[var(--buttercream)] py-16 px-5 sm:px-8 space-y-8">
         <div
           data-wonder-mobile-header
-          className="flex flex-col sm:flex-row items-center sm:items-end justify-between gap-4 border-b border-[var(--line-dark)] pb-5 text-center sm:text-left"
+          className="flex flex-col sm:flex-row items-center sm:items-end justify-between gap-4 pb-2 text-center sm:text-left"
         >
           <div className="space-y-1.5">
             <span className="font-data text-lg leading-none tracking-[0.08em] text-[var(--halo)]">

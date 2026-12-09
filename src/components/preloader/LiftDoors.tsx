@@ -64,18 +64,49 @@ export function LiftDoors() {
       isRepeat = false;
     }
 
-    const timers: number[] = [];
-
     if (isRepeat) {
-      setStepIdx(2);
-      timers.push(window.setTimeout(() => triggerOpen(0.32), 80));
-    } else {
-      timers.push(window.setTimeout(() => setStepIdx(1), 260));
-      timers.push(window.setTimeout(() => setStepIdx(2), 540));
-      timers.push(window.setTimeout(() => triggerOpen(0.58), 820));
+      (window as Window & { __7hDoorsOpened?: boolean }).__7hDoorsOpened = true;
+      setMounted(false);
+      window.dispatchEvent(new CustomEvent("7h:doors-open"));
+      return;
     }
 
+    let cancelled = false;
+    const timers: number[] = [];
+
+    const fontsReady =
+      document.fonts?.ready?.catch(() => undefined) ?? Promise.resolve();
+    const windowReady =
+      document.readyState === "complete"
+        ? Promise.resolve()
+        : new Promise<void>((res) => {
+            const onLoad = () => res();
+            window.addEventListener("load", onLoad, { once: true });
+          });
+    const minTick = new Promise<void>((res) => {
+      timers.push(window.setTimeout(() => setStepIdx(1), 180));
+      timers.push(
+        window.setTimeout(() => {
+          setStepIdx(2);
+          res();
+        }, 380)
+      );
+    });
+    const maxWait = new Promise<void>((res) => {
+      timers.push(window.setTimeout(res, 780));
+    });
+
+    Promise.race([Promise.all([fontsReady, windowReady, minTick]), maxWait]).then(
+      () => {
+        if (!cancelled) {
+          setStepIdx(2);
+          triggerOpen(0.42);
+        }
+      }
+    );
+
     return () => {
+      cancelled = true;
       timers.forEach((id) => window.clearTimeout(id));
     };
   }, [prefersReduced]);
@@ -83,26 +114,27 @@ export function LiftDoors() {
   if (!mounted) return null;
 
   const current = SEQUENCE[stepIdx] ?? SEQUENCE[2];
+  const pct = stepIdx === 0 ? "34%" : stepIdx === 1 ? "68%" : "100%";
 
   return (
     <div
       role="status"
       aria-label="Descending to 7ven Heaven Cafe"
-      onClick={() => triggerOpen(0.36)}
+      onClick={() => triggerOpen(0.32)}
       className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden cursor-pointer select-none"
     >
       <div
         ref={leftDoorRef}
-        className="absolute inset-y-0 left-0 w-1/2 bg-[var(--buttercream)] border-r border-night/20 flex items-center justify-end will-change-transform"
+        className="absolute inset-y-0 left-0 w-1/2 bg-[var(--night)] border-r border-[var(--line-dark)] flex items-center justify-end will-change-transform"
       >
-        <div className="h-28 w-[3px] rounded-l-full bg-night/25 mr-3" />
+        <div className="h-24 w-[2px] rounded-l-full bg-[var(--halo)]/30 mr-3" />
       </div>
 
       <div
         ref={rightDoorRef}
-        className="absolute inset-y-0 right-0 w-1/2 bg-[var(--buttercream)] border-l border-night/20 flex items-center justify-start will-change-transform"
+        className="absolute inset-y-0 right-0 w-1/2 bg-[var(--night)] border-l border-[var(--line-dark)] flex items-center justify-start will-change-transform"
       >
-        <div className="h-28 w-[3px] rounded-r-full bg-night/25 ml-3" />
+        <div className="h-24 w-[2px] rounded-r-full bg-[var(--halo)]/30 ml-3" />
       </div>
 
       <AnimatePresence>
@@ -110,33 +142,43 @@ export function LiftDoors() {
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.92 }}
-            transition={{ duration: 0.22 }}
-            className="relative z-10 flex flex-col items-center gap-3.5 px-8 py-7 rounded-xl border border-[var(--halo)]/40 bg-night shadow-[0_24px_70px_rgba(21,13,24,0.45)]"
+            exit={{ opacity: 0, scale: 0.94 }}
+            transition={{ duration: 0.28 }}
+            className="relative z-10 flex flex-col items-center gap-3.5 px-8 py-7 rounded-2xl border border-[var(--halo)]/35 bg-[var(--night-deep)] shadow-[0_24px_70px_rgba(0,0,0,0.6)] min-w-[260px]"
           >
-            <span className="font-data text-base leading-none tracking-[0.1em] text-[var(--buttercream)]/70">
-              GOING DOWN · CIVIL LINES
-            </span>
+            <div className="flex items-center gap-2 font-data text-sm leading-none tracking-[0.1em] text-[var(--buttercream)]/70">
+              <span className="h-3.5 w-3.5 rounded-full border-2 border-[var(--halo)]/35 border-t-[var(--halo)] animate-spin" />
+              <span>LOADING FLOOR B1</span>
+            </div>
 
             <div className="flex items-center gap-3">
-              <span className="font-data text-xl leading-none text-[var(--halo)]">▼</span>
+              <span className="font-data text-xl leading-none text-[var(--halo)]">
+                ▼
+              </span>
               <AnimatePresence mode="wait">
                 <motion.span
                   key={current.code}
-                  initial={{ y: 14, opacity: 0 }}
+                  initial={{ y: 12, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: -14, opacity: 0 }}
+                  exit={{ y: -12, opacity: 0 }}
                   transition={{ duration: 0.16 }}
-                  className="font-data text-6xl sm:text-7xl leading-none text-[var(--halo)] [text-shadow:0_0_18px_rgba(255,194,61,0.45)] min-w-[84px] text-center"
+                  className="font-data text-6xl leading-none text-[var(--halo)] min-w-[76px] text-center"
                 >
                   {current.code}
                 </motion.span>
               </AnimatePresence>
             </div>
 
-            <span className="font-data text-lg leading-none tracking-[0.1em] text-[var(--buttercream)]/90">
+            <span className="font-data text-base leading-none tracking-[0.1em] text-[var(--buttercream)]/88">
               {current.label}
             </span>
+
+            <div className="w-full h-1 rounded-full bg-[var(--line-dark)] overflow-hidden mt-1">
+              <div
+                className="h-full bg-[var(--halo)] transition-all duration-300 ease-out"
+                style={{ width: pct }}
+              />
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

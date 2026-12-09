@@ -8,7 +8,6 @@ import { assets } from "@/config/assets";
 import { setCurrentFloor, useSitePalette } from "@/lib/motion/floorStore";
 import { getPaletteSpec } from "@/config/themes";
 import { playPop } from "@/lib/motion/sound";
-import { scrollToTarget } from "@/lib/motion/MotionProvider";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -96,7 +95,6 @@ export function Staircase() {
   const pathRefs = useRef<(SVGPathElement | null)[]>([]);
   const handrailRef = useRef<SVGPathElement>(null);
   const doorwayRef = useRef<SVGPathElement>(null);
-  const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const [activeIdx, setActiveIdx] = useState(0);
   const paletteId = useSitePalette();
   const isDarkSurface = getPaletteSpec(paletteId).isLightHero;
@@ -104,105 +102,93 @@ export function Staircase() {
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
+    const paths = pathRefs.current.filter(Boolean) as SVGPathElement[];
+    paths.forEach((p) => {
+      const len = p.getTotalLength();
+      gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+    });
 
-      const setupStairTimeline = (endOffset: string, scrubAmount: number) => {
-        const paths = pathRefs.current.filter(Boolean) as SVGPathElement[];
-        paths.forEach((p) => {
-          const len = p.getTotalLength();
-          gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
-        });
+    if (handrailRef.current) {
+      const hLen = handrailRef.current.getTotalLength();
+      gsap.set(handrailRef.current, {
+        strokeDasharray: hLen,
+        strokeDashoffset: hLen,
+      });
+    }
+    if (doorwayRef.current) {
+      const dLen = doorwayRef.current.getTotalLength();
+      gsap.set(doorwayRef.current, {
+        strokeDasharray: dLen,
+        strokeDashoffset: dLen,
+      });
+    }
 
-        if (handrailRef.current) {
-          const hLen = handrailRef.current.getTotalLength();
-          gsap.set(handrailRef.current, {
-            strokeDasharray: hLen,
-            strokeDashoffset: hLen,
-          });
-        }
-        if (doorwayRef.current) {
-          const dLen = doorwayRef.current.getTotalLength();
-          gsap.set(doorwayRef.current, {
-            strokeDasharray: dLen,
-            strokeDashoffset: dLen,
-          });
-        }
+    let played = false;
+    let ctx: gsap.Context | null = null;
 
-        let lastReported = -1;
-
-        const tl = gsap.timeline({
-          onUpdate: () => {
-            const t = tl.time();
-            // Each step path drops 50px + runs 42px to its dot out of 134px (~0.686),
-            // so switching at 0.66 keeps the active beacon locked to the stroke tip.
-            const idx =
-              t < 0.66
-                ? 0
-                : Math.min(DESCENT_STEPS.length - 1, Math.floor(t + 0.34));
-            if (idx !== lastReported) {
-              lastReported = idx;
-              setActiveIdx(idx);
-              const step = DESCENT_STEPS[idx];
-              setCurrentFloor(step.floor, step.stat);
-            }
-          },
-          scrollTrigger: {
-            trigger: section,
-            start: "top top",
-            end: endOffset,
-            scrub: scrubAmount,
-            pin: true,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          },
-        });
+    const playEntrance = () => {
+      if (played) return;
+      played = true;
+      ctx = gsap.context(() => {
+        const tl = gsap.timeline();
 
         paths.forEach((p, idx) => {
           tl.to(
             p,
             {
               strokeDashoffset: 0,
-              duration: 1,
-              ease: "none",
+              duration: 0.28,
+              ease: "power2.out",
             },
-            idx,
+            idx * 0.14
           );
+          if (idx < DESCENT_STEPS.length - 1) {
+            tl.call(
+              () => {
+                const nextIdx = idx + 1;
+                setActiveIdx(nextIdx);
+                const step = DESCENT_STEPS[nextIdx];
+                setCurrentFloor(step.floor, step.stat);
+              },
+              undefined,
+              idx * 0.14 + 0.16
+            );
+          }
         });
 
         if (handrailRef.current) {
           tl.to(
             handrailRef.current,
-            { strokeDashoffset: 0, duration: 5.5, ease: "none" },
-            0.3,
+            { strokeDashoffset: 0, duration: 0.95, ease: "power2.out" },
+            0.12
           );
         }
         if (doorwayRef.current) {
           tl.to(
             doorwayRef.current,
-            { strokeDashoffset: 0, duration: 1.2, ease: "none" },
-            5.8
+            { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" },
+            0.78
           );
         }
+      }, section);
+    };
 
-        timelineRef.current = tl;
-      };
-
-      mm.add(
-        "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
-        () => setupStairTimeline("+=2800", 0.8)
-      );
-
-      mm.add(
-        "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
-        () => setupStairTimeline("+=1400", 0.6)
-      );
-    }, section);
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          playEntrance();
+          io.disconnect();
+        }
+      },
+      { threshold: 0.22 }
+    );
+    io.observe(section);
 
     return () => {
-      timelineRef.current = null;
-      ctx.revert();
+      io.disconnect();
+      ctx?.revert();
     };
   }, []);
 
@@ -211,21 +197,6 @@ export function Staircase() {
     const step = DESCENT_STEPS[idx];
     setActiveIdx(idx);
     setCurrentFloor(step.floor, step.stat);
-
-    const tl = timelineRef.current;
-    const st = tl?.scrollTrigger;
-    if (tl && st) {
-      const duration = tl.duration() || 7;
-      const targetTime =
-        idx === 0
-          ? 0.02
-          : idx === DESCENT_STEPS.length - 1
-            ? duration * 0.99
-            : idx - 1 + 0.85;
-      const progress = Math.max(0, Math.min(1, targetTime / duration));
-      const targetY = st.start + (st.end - st.start) * progress;
-      scrollToTarget(targetY, 0);
-    }
   };
 
   const current = DESCENT_STEPS[activeIdx] ?? DESCENT_STEPS[0];
@@ -237,18 +208,14 @@ export function Staircase() {
       data-floor="07"
       data-floor-label="THE STAIRS"
       aria-label="Seven steps down to 7ven Heaven"
-      className={`relative min-h-[100svh] w-full flex items-center pt-[74px] pb-6 lg:py-12 overflow-hidden transition-colors duration-400 ${
+      className={`relative w-full py-14 sm:py-18 lg:py-24 overflow-hidden transition-colors duration-400 ${
         isDarkSurface
           ? "bg-[var(--night)] text-[var(--buttercream)]"
           : "surface-light bg-[var(--buttercream)] text-night"
       }`}
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-12">
-        <div
-          className={`flex flex-col sm:flex-row items-center sm:justify-between gap-1.5 sm:gap-4 border-b pb-3 lg:pb-4 mb-4 lg:mb-10 text-center sm:text-left ${
-            isDarkSurface ? "border-[var(--line-dark)]" : "border-night/15"
-          }`}
-        >
+        <div className="flex flex-col sm:flex-row items-center sm:justify-between gap-1.5 sm:gap-4 mb-5 lg:mb-8 text-center sm:text-left">
           <span
             className={`font-data text-lg sm:text-xl leading-none tracking-[0.08em] ${
               isDarkSurface ? "text-[var(--buttercream)]/75" : "text-night/75"
@@ -486,11 +453,7 @@ export function Staircase() {
               </AnimatePresence>
             </div>
 
-            <div
-              className={`w-full pt-3 lg:pt-5 border-t ${
-                isDarkSurface ? "border-[var(--line-dark)]" : "border-night/15"
-              }`}
-            >
+            <div className="w-full pt-2 lg:pt-4">
               <div className="flex items-center justify-center lg:justify-between mb-2 lg:mb-3">
                 <p
                   className={`font-data text-base leading-none tracking-[0.08em] ${
@@ -499,7 +462,7 @@ export function Staircase() {
                       : "text-night/55"
                   }`}
                 >
-                  SELECT STEP OR SCROLL ↓
+                  SELECT A STEP
                 </p>
               </div>
               <div className="flex flex-wrap justify-center lg:justify-start gap-1.5">

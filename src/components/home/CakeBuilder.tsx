@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Flame } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
 import { CAKE_LOOKBOOK_DESIGNS } from "@/config/lookbook";
+import { SEVEN_WONDERS } from "./SevenWonders";
 import { assets } from "@/config/assets";
 import { IcingButton } from "@/components/ui/IcingButton";
 import { playCandleWhoosh, playPop } from "@/lib/motion/sound";
@@ -198,6 +199,7 @@ export function CakeBuilder() {
   const frosting = FROSTINGS[frostingIdx];
   const weight = WEIGHTS[weightIdx];
   const phoneCheck = validateIndianPhone(phone);
+  const hasPhoneInput = phone.trim().length > 0;
   const availableSlots = STORE_TIME_SLOTS.filter(
     (s) => !isSlotUnavailable(s.minutes, date, minDate, istMinutesNow)
   );
@@ -237,7 +239,7 @@ export function CakeBuilder() {
     e.preventDefault();
     setPhoneTouched(true);
 
-    if (!phoneCheck.valid) {
+    if (hasPhoneInput && !phoneCheck.valid) {
       showToast(phoneCheck.error);
       return;
     }
@@ -274,7 +276,7 @@ export function CakeBuilder() {
       `• Topping: ${topping}`,
       `• Piped Message: "${inscription.trim() || "None"}"`,
       `• Name: ${name}`,
-      `• Phone / WhatsApp: ${phoneCheck.formatted}`,
+      hasPhoneInput ? `• Phone / WhatsApp: ${phoneCheck.formatted}` : null,
       `• Date & Time: ${formatIsoDateShort(date)} at ${time}`,
       notes ? `• Theme / Allergy Notes: ${notes}` : null,
     ]
@@ -297,7 +299,7 @@ export function CakeBuilder() {
       className="surface-light relative bg-[var(--buttercream)] text-[var(--night)] py-20 md:py-28 scroll-mt-16"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
-        <div className="flex flex-col items-center text-center md:flex-row md:items-end md:text-left justify-between gap-6 border-b border-[var(--line-light)] pb-6 mb-10 md:mb-12">
+        <div className="flex flex-col items-center text-center md:flex-row md:items-end md:text-left justify-between gap-6 mb-8 md:mb-10">
           <div className="space-y-2.5">
             <span className="font-data text-lg sm:text-xl leading-none tracking-[0.08em] text-[var(--cherry)]">
               BUILD-A-CAKE STUDIO · 100% EGGLESS · CIVIL LINES
@@ -538,6 +540,45 @@ export function CakeBuilder() {
             className="lg:col-span-7 rounded-2xl border border-[var(--line-light)] bg-[#FFFBF4] p-6 sm:p-8 md:p-10 space-y-7 shadow-xl shadow-[var(--night)]/5"
           >
             <div>
+              <span className="block text-center sm:text-left font-data text-lg leading-none tracking-[0.08em] text-[var(--night)]/70 mb-2.5">
+                QUICK SIGNATURE PRESETS (1 TAP)
+              </span>
+              <div className="flex flex-wrap justify-center sm:justify-start gap-1.5">
+                {SEVEN_WONDERS.map((w) => {
+                  const fullName = `${w.name} ${w.whisper}`;
+                  const active = selectedWonderName === fullName;
+                  return (
+                    <button
+                      key={w.id}
+                      type="button"
+                      onClick={() => {
+                        playPop();
+                        setSelectedWonderName(fullName);
+                        const sIdx = SPONGES.findIndex(
+                          (s) => s.name === w.builderPreset.sponge
+                        );
+                        const fIdx = FROSTINGS.findIndex(
+                          (f) => f.name === w.builderPreset.frosting
+                        );
+                        if (sIdx >= 0) setSpongeIdx(sIdx);
+                        if (fIdx >= 0) setFrostingIdx(fIdx);
+                        setTopping(w.builderPreset.topping);
+                        setCandleLit(false);
+                      }}
+                      className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                        active
+                          ? "border-[var(--cherry)] bg-[var(--cherry)] text-[var(--buttercream)]"
+                          : "border-[var(--line-light)] bg-white text-[var(--night)]/80 hover:border-[var(--night)]"
+                      }`}
+                    >
+                      {w.name.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div>
               <span className="block text-center sm:text-left font-data text-lg leading-none tracking-[0.08em] text-[var(--night)]/70 mb-3">
                 01 · CHOOSE SPONGE (100% EGGLESS)
               </span>
@@ -733,29 +774,28 @@ export function CakeBuilder() {
 
                 <label className="block">
                   <span className="block text-xs font-bold mb-1.5">
-                    WhatsApp / phone (required)
+                    WhatsApp / phone (optional)
                   </span>
                   <input
                     type="tel"
                     inputMode="tel"
                     maxLength={16}
-                    required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     onBlur={() => setPhoneTouched(true)}
-                    aria-invalid={phoneTouched && !phoneCheck.valid}
+                    aria-invalid={phoneTouched && hasPhoneInput && !phoneCheck.valid}
                     placeholder="+91 98765 43210"
                     className={`w-full rounded-xl border bg-[var(--buttercream)]/60 px-4 py-3 text-sm font-medium focus:bg-white focus:outline-none ${
-                      phoneTouched && !phoneCheck.valid
+                      phoneTouched && hasPhoneInput && !phoneCheck.valid
                         ? "border-[var(--cherry)] focus:border-[var(--cherry)]"
                         : "border-[var(--line-light)] focus:border-[var(--night)]"
                     }`}
                   />
-                  {phoneTouched && !phoneCheck.valid ? (
+                  {phoneTouched && hasPhoneInput && !phoneCheck.valid ? (
                     <span className="mt-1.5 block text-xs font-semibold text-[var(--cherry)]">
                       {phoneCheck.error}
                     </span>
-                  ) : phoneCheck.valid ? (
+                  ) : hasPhoneInput && phoneCheck.valid ? (
                     <span className="mt-1.5 block font-data text-sm leading-none text-emerald-700">
                       ✓ {phoneCheck.formatted}
                     </span>

@@ -117,10 +117,10 @@ export function Navbar() {
             />
           </Link>
 
-          <div className="flex items-center gap-5 lg:gap-7">
+          <div className="flex items-center gap-4 lg:gap-7">
             <nav
               aria-label="Primary navigation"
-              className="hidden md:flex items-center gap-6 lg:gap-7"
+              className="hidden md:flex items-center gap-5 lg:gap-7"
             >
               {NAV_LINKS.map((item) => {
                 const active = pathname === item.href;
@@ -158,7 +158,7 @@ export function Navbar() {
             <div
               role="group"
               aria-label="Theme mode"
-              className={`hidden md:inline-flex items-center rounded-md border p-0.5 transition-colors ${
+              className={`hidden lg:inline-flex items-center rounded-md border p-0.5 transition-colors ${
                 isLightMode
                   ? "border-[var(--line-light)] bg-night/[0.04]"
                   : "border-[var(--line-dark)] bg-white/[0.03]"
@@ -212,7 +212,7 @@ export function Navbar() {
                 soundOn ? "Mute sound effects" : "Enable sound effects"
               }
               title={soundOn ? "Audio ON" : "Audio OFF"}
-              className={`hidden md:inline-flex h-9 w-9 items-center justify-center rounded-md border transition-colors cursor-pointer ${iconBtnTone}`}
+              className={`hidden lg:inline-flex h-9 w-9 items-center justify-center rounded-md border transition-colors cursor-pointer ${iconBtnTone}`}
             >
               {soundOn ? (
                 <Volume2
@@ -254,18 +254,22 @@ export function Navbar() {
                 type="button"
                 onClick={() => scrollToTarget("#order-cake", -72)}
                 variant="cherry"
-                className="px-4 sm:px-5 py-2 text-xs sm:text-sm whitespace-nowrap"
+                className="px-3.5 sm:px-5 py-1.5 sm:py-2 text-xs sm:text-sm whitespace-nowrap"
               >
-                <span>Order a cake</span>
+                <span>
+                  Order <span className="hidden sm:inline">a cake</span>
+                </span>
                 <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.5} />
               </IcingButton>
             ) : (
               <IcingButton
                 href="/#order-cake"
                 variant="cherry"
-                className="px-4 sm:px-5 py-2 text-xs sm:text-sm whitespace-nowrap"
+                className="px-3.5 sm:px-5 py-1.5 sm:py-2 text-xs sm:text-sm whitespace-nowrap"
               >
-                <span>Order a cake</span>
+                <span>
+                  Order <span className="hidden sm:inline">a cake</span>
+                </span>
                 <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.5} />
               </IcingButton>
             )}
