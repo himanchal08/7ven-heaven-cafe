@@ -1,11 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { ArrowRight, Flame } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
+import { IcingButton } from "@/components/ui/IcingButton";
+import { playCandleWhoosh, playPop } from "@/lib/motion/sound";
+import { showToast } from "@/lib/motion/floorStore";
 
 const OCCASIONS = [
   "Birthday",
-  "Wedding & Engagement",
+  "Wedding & Sangeet",
   "College Fest",
   "Office Party",
   "House Gathering",
@@ -21,10 +25,31 @@ export function CateringInquiryForm() {
   const [guestCount, setGuestCount] = useState<string>("30-60");
   const [venueArea, setVenueArea] = useState("");
   const [details, setDetails] = useState("");
+  const [openingWa, setOpeningWa] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    const onSelectCatering = (e: Event) => {
+      const detail = (
+        e as CustomEvent<{ occasion?: string; guests?: string }>
+      ).detail;
+      if (detail?.occasion) setOccasion(detail.occasion);
+      if (detail?.guests) setGuestCount(detail.guests);
+      showToast(`Selected ${detail?.occasion ?? "spread"} for event desk`);
+    };
+
+    window.addEventListener("7h:select-catering", onSelectCatering);
+    return () =>
+      window.removeEventListener("7h:select-catering", onSelectCatering);
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    playCandleWhoosh();
+    setOpeningWa(true);
+    setSubmitted(true);
+    showToast("Candle lit! Opening WhatsApp event desk 🕯️");
+
     const message = [
       `Hi 7ven Heaven Cafe! I'd like a catering / bulk dessert quote in Jhansi:`,
       `• Name: ${name}`,
@@ -38,156 +63,175 @@ export function CateringInquiryForm() {
       .filter(Boolean)
       .join("\n");
 
-    setSubmitted(true);
-    window.open(
-      siteConfig.contact.whatsappPrefill(message),
-      "_blank",
-      "noopener,noreferrer"
-    );
+    const url = siteConfig.contact.whatsappPrefill(message);
+    window.setTimeout(() => {
+      window.open(url, "_blank", "noopener,noreferrer");
+      setOpeningWa(false);
+    }, 450);
   };
 
+  const inputUnderline =
+    "w-full border-b border-[#150D18]/30 bg-transparent px-0 py-3 text-sm sm:text-base font-medium text-[#150D18] placeholder:text-[#150D18]/40 focus:border-[var(--cherry)] focus:outline-none transition-colors";
+
   return (
-    <div className="editorial-card p-6 sm:p-8 md:p-10 text-[#241410]">
-      <form onSubmit={handleSubmit} className="space-y-5">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <label className="block">
-            <span className="block text-sm font-bold mb-1.5">
-              Your name (required)
-            </span>
-            <input
-              type="text"
-              required
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Aarav Sharma"
-              className="w-full rounded-xl border border-[#241410]/25 bg-[#FBF5EB] px-4 py-3 text-sm font-medium placeholder:text-[#6B5852]/70 focus:border-[#6E1F35] focus:bg-white focus:outline-none transition-colors"
-            />
-          </label>
-
-          <label className="block">
-            <span className="block text-sm font-bold mb-1.5">
-              WhatsApp / Phone number (required)
-            </span>
-            <input
-              type="tel"
-              required
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              placeholder="+91 12345 67898"
-              className="w-full rounded-xl border border-[#241410]/25 bg-[#FBF5EB] px-4 py-3 text-sm font-medium placeholder:text-[#6B5852]/70 focus:border-[#6E1F35] focus:bg-white focus:outline-none transition-colors"
-            />
-          </label>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <label className="block">
-            <span className="block text-sm font-bold mb-1.5">Occasion</span>
-            <select
-              value={occasion}
-              onChange={(e) => setOccasion(e.target.value)}
-              className="w-full rounded-xl border border-[#241410]/25 bg-[#FBF5EB] px-4 py-3 text-sm font-semibold text-[#241410] focus:border-[#6E1F35] focus:bg-white focus:outline-none transition-colors"
-            >
-              {OCCASIONS.map((opt) => (
-                <option key={opt} value={opt}>
-                  {opt}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className="block">
-            <span className="block text-sm font-bold mb-1.5">
-              Event date (required)
-            </span>
-            <input
-              type="text"
-              required
-              value={eventDate}
-              onChange={(e) => setEventDate(e.target.value)}
-              placeholder="dd/mm/yyyy"
-              className="w-full rounded-xl border border-[#241410]/25 bg-[#FBF5EB] px-4 py-3 font-mono-label text-sm font-medium placeholder:text-[#6B5852]/70 focus:border-[#6E1F35] focus:bg-white focus:outline-none transition-colors"
-            />
-          </label>
-        </div>
-
-        <div>
-          <span className="block text-center sm:text-left text-sm font-bold mb-2">
-            Estimated guest count
+    <form
+      onSubmit={handleSubmit}
+      className="border-t border-[#150D18]/18 pt-8 sm:pt-10 space-y-8 text-[#150D18]"
+    >
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+        <label className="block">
+          <span className="block font-data text-[10px] tracking-[0.16em] text-[#150D18]/65 uppercase">
+            01 · Your Name (required)
           </span>
-          <div className="flex flex-wrap justify-center sm:justify-start gap-2.5">
-            {GUEST_COUNTS.map((count) => {
-              const active = guestCount === count;
-              return (
-                <button
-                  key={count}
-                  type="button"
-                  onClick={() => setGuestCount(count)}
-                  className={`rounded-full border px-4 py-2 font-mono-label text-sm font-bold transition-all cursor-pointer ${
-                    active
-                      ? "bg-[#6E1F35] border-[#6E1F35] text-[#FBF5EB] shadow-md shadow-[#6E1F35]/20"
-                      : "bg-[#FBF5EB] border-[#241410]/20 text-[#241410] hover:border-[#6E1F35] hover:text-[#6E1F35]"
-                  }`}
-                >
-                  {count}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+          <input
+            type="text"
+            required
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Aarav Sharma"
+            className={inputUnderline}
+          />
+        </label>
 
         <label className="block">
-          <span className="block text-sm font-bold mb-1.5">
-            Venue area in Jhansi
+          <span className="block font-data text-[10px] tracking-[0.16em] text-[#150D18]/65 uppercase">
+            02 · WhatsApp Number +91 (required)
+          </span>
+          <input
+            type="tel"
+            required
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            placeholder="+91 12345 67898"
+            className={inputUnderline}
+          />
+        </label>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+        <label className="block">
+          <span className="block font-data text-[10px] tracking-[0.16em] text-[#150D18]/65 uppercase">
+            03 · Occasion
+          </span>
+          <select
+            value={occasion}
+            onChange={(e) => setOccasion(e.target.value)}
+            className={`${inputUnderline} cursor-pointer`}
+          >
+            {OCCASIONS.map((opt) => (
+              <option key={opt} value={opt} className="bg-[#F6EAD7] text-[#150D18]">
+                {opt}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label className="block">
+          <span className="block font-data text-[10px] tracking-[0.16em] text-[#150D18]/65 uppercase">
+            04 · Event Date (required)
+          </span>
+          <input
+            type="text"
+            required
+            value={eventDate}
+            onChange={(e) => setEventDate(e.target.value)}
+            placeholder="dd/mm/yyyy"
+            className={`${inputUnderline} font-data`}
+          />
+        </label>
+      </div>
+
+      <div className="space-y-3">
+        <span className="block text-center sm:text-left font-data text-[10px] tracking-[0.16em] text-[#150D18]/65 uppercase">
+          05 · Estimated Guest Count
+        </span>
+        <div className="flex flex-wrap justify-center sm:justify-start gap-2.5">
+          {GUEST_COUNTS.map((count) => {
+            const active = guestCount === count;
+            return (
+              <button
+                key={count}
+                type="button"
+                onClick={() => {
+                  playPop();
+                  setGuestCount(count);
+                }}
+                className={`rounded-full border px-5 py-2 font-data text-xs tracking-[0.1em] transition-all cursor-pointer ${
+                  active
+                    ? "border-[#150D18] bg-[#150D18] text-[var(--halo)]"
+                    : "border-[#150D18]/25 bg-transparent text-[#150D18] hover:border-[#150D18]"
+                }`}
+              >
+                {count}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-8">
+        <label className="block">
+          <span className="block font-data text-[10px] tracking-[0.16em] text-[#150D18]/65 uppercase">
+            06 · Jhansi Venue Area
           </span>
           <input
             type="text"
             value={venueArea}
             onChange={(e) => setVenueArea(e.target.value)}
-            placeholder="e.g. Civil Lines, Sipri Bazar, Sadar Bazar, Elite Chauraha"
-            className="w-full rounded-xl border border-[#241410]/25 bg-[#FBF5EB] px-4 py-3 text-sm font-medium placeholder:text-[#6B5852]/70 focus:border-[#6E1F35] focus:bg-white focus:outline-none transition-colors"
+            placeholder="Civil Lines, Sipri Bazar, Sadar Bazar, Elite Chauraha"
+            className={inputUnderline}
           />
         </label>
 
         <label className="block">
-          <span className="block text-sm font-bold mb-1.5">
-            What would you like on the table?
+          <span className="block font-data text-[10px] tracking-[0.16em] text-[#150D18]/65 uppercase">
+            07 · Notes &amp; Table Requirements
           </span>
           <textarea
-            rows={4}
+            rows={3}
             value={details}
             onChange={(e) => setDetails(e.target.value)}
             placeholder="2 kg Red Velvet cake, 40 brownie boxes, grilled sandwich platters, or return treat boxes..."
-            className="w-full resize-none rounded-xl border border-[#241410]/25 bg-[#FBF5EB] p-4 text-sm font-medium placeholder:text-[#6B5852]/70 focus:border-[#6E1F35] focus:bg-white focus:outline-none transition-colors"
+            className={`${inputUnderline} resize-none`}
           />
         </label>
+      </div>
 
-        <div className="space-y-3 pt-1">
-          <button
-            type="submit"
-            className="brutal-btn w-full bg-[#6E1F35] text-[#FBF5EB] hover:bg-[#4C1324] py-4 px-6 text-base"
-          >
-            Send catering inquiry →
-          </button>
-
-          {submitted && (
-            <p className="rounded-xl bg-[#B5D38E]/30 border border-[#241410]/20 px-4 py-3 text-xs font-bold">
-              WhatsApp chat opened with your event inquiry! We&apos;ll reply
-              shortly with menu options and per-box pricing.
-            </p>
+      <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-5">
+        <IcingButton
+          type="submit"
+          variant="cherry"
+          className="w-full sm:w-auto px-8 py-4 text-sm sm:text-base"
+        >
+          {openingWa ? (
+            <>
+              <Flame className="w-4 h-4 candle-flicker" />
+              <span>Opening WhatsApp… ✓</span>
+            </>
+          ) : submitted ? (
+            <>
+              <Flame className="w-4 h-4" />
+              <span>Sent to Event Desk · Open again</span>
+            </>
+          ) : (
+            <>
+              <span>Send catering inquiry</span>
+              <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
+            </>
           )}
+        </IcingButton>
 
-          <p className="text-center sm:text-left text-xs text-[#6B5852]">
-            Prefer talking it through? Call or WhatsApp{" "}
-            <a
-              href={siteConfig.contact.phoneHref}
-              className="font-bold text-[#6E1F35] underline underline-offset-2"
-            >
-              {siteConfig.contact.phoneInternational}
-            </a>{" "}
-            between 10:00 AM and 12:00 AM.
-          </p>
-        </div>
-      </form>
-    </div>
+        <p className="text-center sm:text-right text-xs text-[var(--muted-on-light)] max-w-xs">
+          Prefer talking it through? Call{" "}
+          <a
+            href={siteConfig.contact.phoneHref}
+            className="font-semibold text-[var(--cherry)] underline underline-offset-4"
+          >
+            {siteConfig.contact.phoneInternational}
+          </a>{" "}
+          (10:00 AM - 12:00 AM).
+        </p>
+      </div>
+    </form>
   );
 }
