@@ -13,6 +13,13 @@ import {
   validateIndianPhone,
 } from "@/lib/formValidation";
 
+const SPREAD_OPTIONS = [
+  "House Party Box (₹2,499)",
+  "Birthday Spread (₹5,499)",
+  "Weddings & Gifting (CUSTOM)",
+  "Custom Spread",
+] as const;
+
 const OCCASIONS = [
   "Birthday",
   "Wedding & Sangeet",
@@ -24,6 +31,7 @@ const OCCASIONS = [
 const GUEST_COUNTS = ["15-30", "30-60", "60-120", "120+"] as const;
 
 export function CateringInquiryForm() {
+  const [selectedSpread, setSelectedSpread] = useState<string>("Custom Spread");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [occasion, setOccasion] = useState<string>("Birthday");
@@ -44,11 +52,18 @@ export function CateringInquiryForm() {
   useEffect(() => {
     const onSelectCatering = (e: Event) => {
       const detail = (
-        e as CustomEvent<{ occasion?: string; guests?: string }>
+        e as CustomEvent<{
+          spread?: string;
+          occasion?: string;
+          guests?: string;
+        }>
       ).detail;
+      if (detail?.spread) setSelectedSpread(detail.spread);
       if (detail?.occasion) setOccasion(detail.occasion);
       if (detail?.guests) setGuestCount(detail.guests);
-      showToast(`Selected ${detail?.occasion ?? "spread"} for event desk`);
+      showToast(
+        `Selected ${detail?.spread ?? detail?.occasion ?? "spread"} for event desk`
+      );
     };
 
     window.addEventListener("7h:select-catering", onSelectCatering);
@@ -83,6 +98,7 @@ export function CateringInquiryForm() {
 
     const message = [
       `Hi 7ven Heaven Cafe! I'd like a catering / bulk dessert quote in Jhansi:`,
+      `• Spread: ${selectedSpread}`,
       `• Name: ${name}`,
       `• WhatsApp / Phone: ${phoneCheck.formatted}`,
       `• Occasion: ${occasion}`,
@@ -107,8 +123,36 @@ export function CateringInquiryForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="border-t border-night/18 pt-8 sm:pt-10 space-y-8 text-night"
+      className="pt-4 sm:pt-6 space-y-8 text-night"
     >
+      <div className="space-y-3">
+        <span className="block text-center sm:text-left font-data text-lg leading-none tracking-[0.06em] text-night/70 uppercase">
+          00 · Selected Spread
+        </span>
+        <div className="flex flex-wrap justify-center sm:justify-start gap-2.5">
+          {SPREAD_OPTIONS.map((option) => {
+            const active = selectedSpread === option;
+            return (
+              <button
+                key={option}
+                type="button"
+                onClick={() => {
+                  playPop();
+                  setSelectedSpread(option);
+                }}
+                className={`rounded-full px-4 py-2 font-data text-base sm:text-lg leading-none tracking-[0.05em] transition-all cursor-pointer ${
+                  active
+                    ? "bg-[var(--cherry)] text-[var(--buttercream)] shadow-[0_3px_0_var(--cherry-deep)]"
+                    : "bg-night/[0.06] text-night hover:bg-night/[0.11]"
+                }`}
+              >
+                {option}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
         <label className="block">
           <span className="block font-data text-lg leading-none tracking-[0.06em] text-night/70 uppercase">
@@ -215,10 +259,10 @@ export function CateringInquiryForm() {
                   playPop();
                   setGuestCount(count);
                 }}
-                className={`rounded-full border px-5 py-2 font-data text-xl leading-none tracking-[0.06em] transition-all cursor-pointer ${
+                className={`rounded-full px-5 py-2 font-data text-xl leading-none tracking-[0.06em] transition-all cursor-pointer ${
                   active
-                    ? "border-night bg-night text-[var(--halo)]"
-                    : "border-night/25 bg-transparent text-night hover:border-night"
+                    ? "bg-night text-[var(--halo)]"
+                    : "bg-night/[0.06] text-night hover:bg-night/[0.11]"
                 }`}
               >
                 {count}

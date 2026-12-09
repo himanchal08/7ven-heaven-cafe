@@ -1,8 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import React from "react";
 import { ArrowRight } from "lucide-react";
 import { assets } from "@/config/assets";
 import { IcingButton } from "@/components/ui/IcingButton";
@@ -10,13 +8,12 @@ import { scrollToTarget } from "@/lib/motion/MotionProvider";
 import { PipedPageHeadline } from "@/components/PipedPageHeadline";
 import { playPop } from "@/lib/motion/sound";
 
-gsap.registerPlugin(ScrollTrigger);
-
-const CATERING_PANELS = [
+export const CATERING_SPREADS = [
   {
     num: "01",
     title: "HOUSE PARTY BOX",
     price: "₹2,499",
+    label: "House Party Box (₹2,499)",
     meta: "SERVES 15-25 · 100% EGGLESS · SWEET & SAVOURY",
     photo: assets.photos.boxingCake,
     desc: "1 kg Exotic Cake, 12 Warm Brownie Bites, 12 Veg Cheese Grilled Sandwich Halves, birthday candles, and a ready-to-serve counter pack.",
@@ -27,6 +24,7 @@ const CATERING_PANELS = [
     num: "02",
     title: "BIRTHDAY SPREAD",
     price: "₹5,499",
+    label: "Birthday Spread (₹5,499)",
     meta: "SERVES 30-60 · CUSTOM CENTERPIECE · 7 WONDERS",
     photo: assets.photos.counterDisplay,
     desc: "2 kg Custom Theme or Edible Photo Cake, 24 Assorted Mini Pastries & Cupcakes, 24 Crispy Mini Burgers, custom topper, and return treat boxes.",
@@ -37,6 +35,7 @@ const CATERING_PANELS = [
     num: "03",
     title: "WEDDINGS & GIFTING",
     price: "CUSTOM",
+    label: "Weddings & Gifting (CUSTOM)",
     meta: "60-300+ GUESTS · BESPOKE MENU · VENUE DELIVERY",
     photo: assets.photos.interiorWide,
     desc: "2-tier or 3-tier sculptural celebration cake, curated dessert & ice cream counter, ribbon-tied festive gift hampers, and scheduled Jhansi venue delivery.",
@@ -52,112 +51,29 @@ const PIPING_STEPS = [
 ] as const;
 
 export function CateringShowcase() {
-  const rootRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-
-      mm.add("(min-width: 1024px)", () => {
-        const frames = root.querySelectorAll<HTMLElement>("[data-cat-frame]");
-        frames.forEach((frame) => {
-          const img = frame.querySelector<HTMLElement>("[data-cat-img]");
-
-          gsap.fromTo(
-            frame,
-            { clipPath: "inset(18% 0% 0% 0%)" },
-            {
-              clipPath: "inset(0% 0% 0% 0%)",
-              ease: "none",
-              scrollTrigger: {
-                trigger: frame,
-                start: "top 92%",
-                end: "top 45%",
-                scrub: true,
-              },
-            }
-          );
-
-          if (img) {
-            gsap.fromTo(
-              img,
-              { scale: 1.12 },
-              {
-                scale: 1.0,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: frame,
-                  start: "top 92%",
-                  end: "bottom 35%",
-                  scrub: true,
-                },
-              }
-            );
-          }
-        });
-      });
-
-      mm.add("(max-width: 1023px)", () => {
-        gsap.from("[data-cat-panel]", {
-          y: 22,
-          opacity: 0,
-          duration: 0.65,
-          stagger: 0.1,
-          ease: "power3.out",
-          clearProps: "transform",
-          scrollTrigger: {
-            trigger: "[data-cat-grid]",
-            start: "top 86%",
-            once: true,
-          },
-        });
-      });
-
-      const arrows = root.querySelectorAll<SVGPathElement>("[data-piping-arrow]");
-      arrows.forEach((path) => {
-        const len = path.getTotalLength();
-        gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
-      });
-
-      if (arrows.length > 0) {
-        gsap.to(arrows, {
-          strokeDashoffset: 0,
-          duration: 0.75,
-          stagger: 0.16,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: "[data-piping-strip]",
-            start: "top 88%",
-            once: true,
-          },
-        });
-      }
-    }, root);
-
-    return () => ctx.revert();
-  }, []);
-
-  const handleSelectPackage = (occasion: string, guests: string) => {
+  const handleSelectPackage = (spread: (typeof CATERING_SPREADS)[number]) => {
     playPop();
     window.dispatchEvent(
-      new CustomEvent("7h:select-catering", { detail: { occasion, guests } })
+      new CustomEvent("7h:select-catering", {
+        detail: {
+          spread: spread.label,
+          occasion: spread.occasion,
+          guests: spread.guests,
+        },
+      })
     );
     scrollToTarget("#catering-form", -72);
   };
 
   return (
-    <div ref={rootRef} className="bg-[var(--night)] text-[var(--buttercream)]">
+    <div className="bg-[var(--night)] text-[var(--buttercream)]">
       <section
         data-floor="01"
         data-floor-label="BIG DAYS"
         aria-label="Catering hero"
-        className="relative bg-after-hours pt-28 md:pt-32 pb-12 md:pb-16"
+        className="relative bg-[var(--night)] pt-22 md:pt-28 pb-8 md:pb-12"
       >
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-5 text-center lg:text-left">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-4 text-center lg:text-left">
           <div className="flex flex-col lg:flex-row items-center lg:items-center justify-center lg:justify-start gap-2 sm:gap-5">
             <PipedPageHeadline
               lines={["BIG DAYS"]}
@@ -168,13 +84,13 @@ export function CateringShowcase() {
             />
             <span
               className="font-display accent-word leading-[1.04]"
-              style={{ fontSize: "clamp(2.3rem, 5.4vw, 4.4rem)" }}
+              style={{ fontSize: "clamp(2.2rem, 5vw, 4.1rem)" }}
             >
               sweetened.
             </span>
           </div>
 
-          <div className="space-y-2 max-w-2xl mx-auto lg:mx-0">
+          <div className="space-y-1.5 max-w-2xl mx-auto lg:mx-0">
             <p className="text-lead text-[var(--buttercream)]/92 mx-auto lg:mx-0">
               From intimate living rooms to the grand sangeet.
             </p>
@@ -187,21 +103,17 @@ export function CateringShowcase() {
 
       <section
         aria-label="Event catering spreads"
-        className="border-y border-[var(--line-dark)] bg-[var(--night)]"
+        className="bg-[var(--night)] py-4 sm:py-6"
       >
-        <div
-          data-cat-grid
-          className="mx-auto max-w-[1440px] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[var(--line-dark)]"
-        >
-          {CATERING_PANELS.map((panel) => (
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+          {CATERING_SPREADS.map((panel) => (
             <article
               key={panel.num}
-              data-cat-panel
-              className="flex flex-col justify-between gap-6 px-5 sm:px-8 lg:px-9 py-10 lg:py-12"
+              className="group flex flex-col justify-between gap-6 rounded-3xl bg-[var(--night-deep)]/65 hover:bg-[var(--night-deep)]/85 transition-colors duration-300 p-6 sm:p-7"
             >
               <div className="space-y-5">
-                <div className="flex items-start justify-center lg:justify-start gap-3.5 text-center lg:text-left">
-                  <span className="font-data text-4xl sm:text-5xl leading-none text-[var(--halo)] shrink-0">
+                <div className="flex flex-col items-center lg:items-start gap-2 text-center lg:text-left">
+                  <span className="font-data text-4xl sm:text-5xl leading-none text-[var(--halo)]">
                     {panel.num}
                   </span>
                   <div className="space-y-1.5">
@@ -217,16 +129,12 @@ export function CateringShowcase() {
                   </div>
                 </div>
 
-                <div
-                  data-cat-frame
-                  className="relative aspect-[4/3] w-full overflow-hidden border border-[var(--line-dark)] bg-[var(--night-deep)]"
-                >
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[var(--night)]">
                   <img
-                    data-cat-img
                     src={panel.photo.src}
                     alt={panel.title}
                     loading="lazy"
-                    className="h-full w-full object-cover will-change-transform"
+                    className="h-full w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                   />
                 </div>
 
@@ -235,11 +143,11 @@ export function CateringShowcase() {
                 </p>
               </div>
 
-              <div className="pt-2 text-center lg:text-left">
+              <div className="pt-1 text-center lg:text-left">
                 <button
                   type="button"
-                  onClick={() => handleSelectPackage(panel.occasion, panel.guests)}
-                  className="link-icing group inline-flex items-center gap-2 whitespace-nowrap text-sm text-[var(--buttercream)] cursor-pointer"
+                  onClick={() => handleSelectPackage(panel)}
+                  className="inline-flex items-center gap-2 rounded-full bg-[var(--buttercream)]/10 hover:bg-[var(--cherry)] px-5 py-2.5 font-display text-xs sm:text-sm text-[var(--buttercream)] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <span>Select this spread</span>
                   <ArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform group-hover:translate-x-1" />
@@ -251,9 +159,8 @@ export function CateringShowcase() {
       </section>
 
       <section
-        data-piping-strip
         aria-label="Event booking steps"
-        className="bg-[var(--night)] py-8 md:py-10"
+        className="bg-[var(--night)] pt-8 pb-10 md:pt-10 md:pb-12"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 flex flex-col lg:flex-row items-center justify-between gap-6">
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-3">
@@ -275,14 +182,12 @@ export function CateringShowcase() {
                     className="hidden sm:block text-[var(--halo)] shrink-0"
                   >
                     <path
-                      data-piping-arrow
                       d="M 2 7 C 11 5, 20 9, 30 7"
                       stroke="currentColor"
                       strokeWidth="1.5"
                       strokeLinecap="round"
                     />
                     <path
-                      data-piping-arrow
                       d="M 25 3 L 31 7 L 25 11"
                       stroke="currentColor"
                       strokeWidth="1.5"
