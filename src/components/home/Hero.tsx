@@ -162,7 +162,7 @@ export function Hero() {
               />
             </svg>
 
-            <p className="font-scribble text-xl xl:text-2xl leading-tight text-center text-[var(--halo)] -rotate-[5deg] px-1">
+            <p className="font-scribble text-xl xl:text-2xl leading-[1.32] text-center text-[var(--halo)] -rotate-[5deg] px-1">
               yes, it&apos;s a
               <br />
               basement.
@@ -199,7 +199,7 @@ export function Hero() {
               <span className="block overflow-hidden pb-1">
                 <span
                   ref={line1Ref}
-                  className="font-shout block leading-[0.84]"
+                  className="font-shout block leading-[0.94]"
                   style={{ fontSize: "clamp(3.8rem, 13vw, 11.8rem)" }}
                 >
                   HEAVEN IS
@@ -209,17 +209,17 @@ export function Hero() {
               <span className="block overflow-hidden py-1 -mt-1 sm:-mt-2">
                 <span
                   ref={line2Ref}
-                  className="font-whisper block text-[var(--buttercream)] leading-[0.9]"
+                  className="font-whisper block text-[var(--buttercream)] leading-[1.04]"
                   style={{ fontSize: "clamp(3.2rem, 11vw, 9.6rem)" }}
                 >
                   one floor
                 </span>
               </span>
 
-              <span className="block -mt-1 sm:-mt-3">
+              <span className="block -mt-1 sm:-mt-2">
                 <span
                   ref={line3Ref}
-                  className="font-shout block leading-[0.84]"
+                  className="font-shout block leading-[0.94]"
                   style={{ fontSize: "clamp(3.8rem, 13vw, 11.8rem)" }}
                 >
                   DOWNSTAIRS.

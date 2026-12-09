@@ -609,7 +609,7 @@ export function StackACakeGame() {
           aria-hidden="true"
           className="pointer-events-none hidden sm:flex items-center gap-2 absolute right-4 top-6 z-10 text-[var(--halo)] -rotate-3"
         >
-          <div className="text-right font-scribble text-base leading-tight">
+          <div className="text-right font-scribble text-base leading-[1.35]">
             <p>SCORE 7+ →</p>
             <p className="underline decoration-[var(--halo)]/70 underline-offset-4">
               {unlockedCode ? "CODE: STACK7" : "SECRET CODE"}

@@ -73,12 +73,17 @@ html.lenis body {
 
 body {
   font-family: var(--font-body, "Manrope", system-ui, sans-serif);
+  line-height: 1.68;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
   background-color: var(--night);
   color: var(--buttercream);
   transition: background-color 420ms ease, color 420ms ease;
+}
+
+p {
+  line-height: 1.7;
 }
 
 body.no-scroll {
@@ -90,7 +95,7 @@ body.no-scroll {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: -0.02em;
-  line-height: 0.88;
+  line-height: 1.06;
 }
 
 .font-whisper {
@@ -99,14 +104,14 @@ body.no-scroll {
   font-weight: 600;
   text-transform: none;
   letter-spacing: -0.01em;
-  line-height: 0.94;
+  line-height: 1.16;
 }
 
 .font-scribble {
   font-family: var(--font-scribble, "Kalam", cursive);
   font-weight: 400;
   letter-spacing: 0;
-  line-height: 1.18;
+  line-height: 1.38;
 }
 
 .font-data,
@@ -116,6 +121,7 @@ body.no-scroll {
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.06em;
+  line-height: 1.45;
 }
 
 .candle-glow-text {

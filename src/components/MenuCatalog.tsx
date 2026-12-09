@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { MessageCircle, Search, X } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, ChevronDown, Search, X } from "lucide-react";
 import {
   formatInrPrice,
   MENU_CATEGORIES,
@@ -13,40 +13,26 @@ import {
 import { assets } from "@/config/assets";
 import { playPop } from "@/lib/motion/sound";
 
-const CATEGORY_META: Record<
-  MenuCategory,
-  { code: string; subtitle: string; note?: string }
-> = {
-  "Classic Cakes": {
-    code: "01",
-    subtitle: "Light whipped cream & fresh fruit fillings · 100% eggless.",
-    note: "500G · 1 KG AVAILABLE",
-  },
-  "Exotic Cakes": {
-    code: "02",
-    subtitle:
-      "Rich ganaches, cream cheese frostings & signature Civil Lines flavours.",
-    note: "500G · SIGNATURE LINEUP",
-  },
-  "Pastries & Brownies": {
-    code: "03",
-    subtitle: "Single-serve slices & warm crinkle-top brownies heated on cue.",
-  },
-  "Ice Cream": {
-    code: "04",
-    subtitle: "Chilled scoops & loaded sundae cups served till midnight.",
-  },
-  "Café Savouries": {
-    code: "05",
-    subtitle: "Thin-crust pizzas, cheesy burgers, grilled sandwiches & pasta.",
-  },
-  "Shakes & Coffee": {
-    code: "06",
-    subtitle: "Thick cold shakes, iced coffee with scoops & table coolers.",
-  },
+const TAB_LABELS: Record<"All" | MenuCategory, string> = {
+  All: "ALL",
+  "Classic Cakes": "CLASSIC CAKES",
+  "Exotic Cakes": "EXOTIC CAKES",
+  "Pastries & Brownies": "BROWNIES & PASTRIES",
+  "Ice Cream": "ICE CREAM",
+  "Café Savouries": "CAFÉ SAVOURIES",
+  "Shakes & Coffee": "SHAKES & COFFEE",
 };
 
-function getPreviewImage(item: MenuItem): { src: string; isCutout: boolean } {
+const CATEGORY_NOTES: Record<MenuCategory, string> = {
+  "Classic Cakes": "500G · 1 KG AVAILABLE",
+  "Exotic Cakes": "500G · SIGNATURE LINEUP",
+  "Pastries & Brownies": "WARMED ON CUE",
+  "Ice Cream": "SCOOPS & SUNDAES",
+  "Café Savouries": "HOT FROM THE OVEN",
+  "Shakes & Coffee": "BLENDED FRESH",
+};
+
+function getPreviewAsset(item: MenuItem): { src: string; isCutout: boolean } {
   const map: Record<string, string> = {
     "triple-chocolate": assets.wonders.tripleChocolate.src,
     "red-velvet": assets.wonders.redVelvet.src,
@@ -57,7 +43,19 @@ function getPreviewImage(item: MenuItem): { src: string; isCutout: boolean } {
     "black-forest-classic": assets.wonders.blackForest.src,
   };
   if (map[item.id]) return { src: map[item.id], isCutout: true };
-  return { src: item.image, isCutout: false };
+  if (item.image.includes("/wonders/") || item.image.includes("/hero/")) {
+    return { src: item.image, isCutout: true };
+  }
+  return {
+    src: item.image || assets.three.heroSlice.fallbackImage,
+    isCutout: false,
+  };
+}
+
+function isCakeItem(item: MenuItem): boolean {
+  return (
+    item.category === "Classic Cakes" || item.category === "Exotic Cakes"
+  );
 }
 
 export function MenuCatalog() {
@@ -66,29 +64,14 @@ export function MenuCatalog() {
     "All"
   );
   const [query, setQuery] = useState("");
-  const [hoveredItem, setHoveredItem] = useState<MenuItem | null>(null);
-  const [pointer, setPointer] = useState({ x: 0, y: 0 });
+  const [activeId, setActiveId] = useState<string>(
+    siteConfig.menu.find((m) => m.id === "triple-chocolate")?.id ??
+      siteConfig.menu[0].id
+  );
+  const [expandedMobileId, setExpandedMobileId] = useState<string | null>(null);
+  const [flippedPriceId, setFlippedPriceId] = useState<string | null>(null);
 
   const normalizedQuery = query.trim().toLowerCase();
-
-  const categoryCounts = useMemo(() => {
-    const counts: Record<string, number> = { All: 0 };
-    for (const cat of MENU_CATEGORIES) {
-      if (cat !== "All") counts[cat] = 0;
-    }
-    for (const item of siteConfig.menu) {
-      const ok =
-        !normalizedQuery ||
-        item.name.toLowerCase().includes(normalizedQuery) ||
-        item.description.toLowerCase().includes(normalizedQuery) ||
-        item.category.toLowerCase().includes(normalizedQuery);
-      if (ok) {
-        counts.All += 1;
-        counts[item.category] = (counts[item.category] ?? 0) + 1;
-      }
-    }
-    return counts;
-  }, [normalizedQuery]);
 
   const visibleSections = useMemo(() => {
     const categories: MenuCategory[] =
@@ -99,7 +82,7 @@ export function MenuCatalog() {
     return categories
       .map((cat) => ({
         category: cat,
-        meta: CATEGORY_META[cat],
+        note: CATEGORY_NOTES[cat],
         items: siteConfig.menu.filter((item) => {
           if (item.category !== cat) return false;
           if (!normalizedQuery) return true;
@@ -113,156 +96,117 @@ export function MenuCatalog() {
       .filter((s) => s.items.length > 0);
   }, [activeCategory, normalizedQuery]);
 
-  const totalVisible = visibleSections.reduce(
-    (sum, s) => sum + s.items.length,
-    0
+  const flatVisible = useMemo(
+    () => visibleSections.flatMap((s) => s.items),
+    [visibleSections]
   );
 
-  const hoveredPreview = hoveredItem ? getPreviewImage(hoveredItem) : null;
+  const activeItem =
+    flatVisible.find((i) => i.id === activeId) ??
+    flatVisible[0] ??
+    siteConfig.menu[0];
+
+  const activePreview = getPreviewAsset(activeItem);
+
+  const buildOrderUrl = (item: MenuItem) =>
+    siteConfig.contact.whatsappPrefill(
+      `Hi 7ven Heaven Cafe! I'd like to order:\n• Item: ${item.name} (${formatInrPrice(item)}${item.weightOrSize ? ` · ${item.weightOrSize}` : ""})\n• Pickup / Delivery from Civil Lines counter.`
+    );
 
   return (
     <section
       aria-label="7ven Heaven Price Board"
-      onMouseMove={(e) => {
-        if (hoveredItem) {
-          setPointer({ x: e.clientX, y: e.clientY });
-        }
-      }}
-      className="relative bg-[var(--buttercream)] text-[var(--night)] pb-24 md:pb-32"
+      className="relative bg-[var(--buttercream)] text-[#150D18] pb-20 md:pb-28"
     >
-      {hoveredItem && hoveredPreview && !prefersReduced && (
-        <div
-          aria-hidden="true"
-          style={{
-            transform: `translate3d(${pointer.x + 26}px, ${pointer.y - 110}px, 0)`,
-          }}
-          className="pointer-events-none fixed left-0 top-0 z-40 hidden lg:flex h-52 w-52 items-center justify-center transition-opacity duration-150"
-        >
-          {hoveredPreview.isCutout ? (
-            <img
-              src={hoveredPreview.src}
-              alt=""
-              className="h-full w-full object-contain"
-            />
-          ) : (
-            <div className="h-44 w-44 overflow-hidden rounded-xl border border-[var(--night)]/20 bg-[var(--night)] shadow-2xl">
-              <img
-                src={hoveredPreview.src}
-                alt=""
-                className="h-full w-full object-cover"
-              />
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Sticky Bakery Price-Board Filter Rail (extends cleanly behind transparent fixed Navbar so rows never bleed through) */}
-      <div className="sticky top-0 z-30 bg-[var(--buttercream)] border-b border-[var(--line-light)] pt-[64px] md:pt-[72px] pb-4 shadow-[0_6px_18px_-10px_rgba(21,13,24,0.16)]">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12 space-y-3.5">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div className="relative w-full md:max-w-sm">
-              <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--night)]/50"
-                strokeWidth={2}
-              />
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search cakes, brownies, pizzas, shakes..."
-                aria-label="Search menu items"
-                className="w-full rounded-full border border-[var(--line-light)] bg-[#FFFBF4] pl-10 pr-9 py-2.5 text-sm font-medium text-[var(--night)] placeholder:text-[var(--night)]/45 focus:border-[var(--night)] focus:outline-none"
-              />
-              {query && (
-                <button
-                  type="button"
-                  aria-label="Clear search"
-                  onClick={() => setQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-[var(--night)]/60 hover:text-[var(--night)] cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              )}
-            </div>
-
-            <div className="flex items-center justify-center md:justify-end gap-4 font-led text-[11px]">
-              <span className="inline-flex items-center gap-1.5 text-[var(--muted-on-light)]">
-                <img
-                  src="/assets/svgs/icon-eggless-veg.svg"
-                  alt="100% Eggless"
-                  className="w-3.5 h-3.5"
-                />
-                100% EGGLESS · INR
-              </span>
-              <span className="rounded-md bg-[var(--night)] px-2.5 py-1 text-[var(--halo)]">
-                {totalVisible} {totalVisible === 1 ? "ITEM" : "ITEMS"}
-              </span>
-            </div>
-          </div>
-
+      <div className="sticky top-[64px] md:top-[72px] z-30 bg-[var(--buttercream)]/95 backdrop-blur-md border-y border-dashed border-[#150D18]/22">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
           <div
             role="tablist"
             aria-label="Filter menu by category"
-            className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-0.5"
+            className="no-scrollbar flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 lg:pb-0"
           >
-            {MENU_CATEGORIES.map((category) => {
+            {MENU_CATEGORIES.map((category, idx) => {
               const isActive = activeCategory === category;
-              const count = categoryCounts[category] ?? 0;
               return (
-                <button
-                  key={category}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => {
-                    playPop();
-                    setActiveCategory(category);
-                  }}
-                  className={`relative shrink-0 rounded-md border px-3.5 py-2 font-led text-[11px] tracking-[0.1em] cursor-pointer transition-colors ${
-                    isActive
-                      ? "border-[var(--night)] text-[var(--buttercream)]"
-                      : "border-[var(--line-light)] bg-[#FFFBF4] text-[var(--night)]/80 hover:border-[var(--night)] hover:text-[var(--night)]"
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="counterBoardTab"
-                      transition={
-                        prefersReduced
-                          ? { duration: 0 }
-                          : { type: "spring", stiffness: 440, damping: 34 }
-                      }
-                      className="absolute inset-0 z-0 rounded-[5px] bg-[var(--night)]"
-                    />
-                  )}
-                  <span className="relative z-10 inline-flex items-center gap-1.5 uppercase">
-                    {category}
+                <React.Fragment key={category}>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => {
+                      playPop();
+                      setActiveCategory(category);
+                    }}
+                    className={`relative shrink-0 px-2 py-2 font-data text-[11px] tracking-[0.14em] transition-colors cursor-pointer ${
+                      isActive
+                        ? "text-[#150D18] font-semibold"
+                        : "text-[#150D18]/60 hover:text-[#150D18]"
+                    }`}
+                  >
+                    {TAB_LABELS[category]}
+                    {isActive && (
+                      <motion.span
+                        layoutId="menuCategoryUnderline"
+                        transition={
+                          prefersReduced
+                            ? { duration: 0 }
+                            : { type: "spring", stiffness: 460, damping: 36 }
+                        }
+                        className="absolute inset-x-1 bottom-0 flex items-center justify-center"
+                      >
+                        <span className="block h-[2px] w-full bg-[var(--cherry)]" />
+                        <span className="absolute h-2 w-2 rounded-full bg-[var(--cherry)]" />
+                      </motion.span>
+                    )}
+                  </button>
+                  {idx < MENU_CATEGORIES.length - 1 && (
                     <span
-                      className={
-                        isActive
-                          ? "text-[var(--halo)]"
-                          : "text-[var(--night)]/45"
-                      }
+                      aria-hidden="true"
+                      className="text-[#150D18]/30 select-none text-xs"
                     >
-                      {count}
+                      ·
                     </span>
-                  </span>
-                </button>
+                  )}
+                </React.Fragment>
               );
             })}
+          </div>
+
+          <div className="relative w-full lg:w-64 xl:w-72 shrink-0">
+            <Search
+              className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#150D18]/50"
+              strokeWidth={2}
+            />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Filter flavours or bites..."
+              aria-label="Filter flavours or bites"
+              className="w-full border-b border-[#150D18]/30 bg-transparent pl-6 pr-7 py-1.5 font-data text-xs tracking-[0.04em] text-[#150D18] placeholder:text-[#150D18]/45 focus:border-[var(--cherry)] focus:outline-none transition-colors"
+            />
+            {query && (
+              <button
+                type="button"
+                aria-label="Clear search"
+                onClick={() => setQuery("")}
+                className="absolute right-0 top-1/2 -translate-y-1/2 p-1 text-[#150D18]/55 hover:text-[#150D18] cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
           </div>
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12 pt-12 md:pt-16 space-y-16">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 pt-10 md:pt-14">
         {visibleSections.length === 0 ? (
-          <div className="mx-auto max-w-md rounded-2xl border border-[var(--line-light)] bg-[#FFFBF4] p-10 text-center space-y-4">
-            <p className="font-shout text-3xl text-[var(--night)]">
+          <div className="mx-auto max-w-md border border-[#150D18]/20 bg-[#FFFBF4] rounded-xl p-10 text-center space-y-4">
+            <p className="font-shout text-3xl text-[#150D18]">
               NO MATCHES FOR “{query}”
             </p>
             <p className="text-sm text-[var(--muted-on-light)]">
-              Try searching for chocolate, paan, brownie, pizza, or shake, or
-              reset to browse the full counter.
+              Try searching for chocolate, paan, brownie, pizza, or shake.
             </p>
             <button
               type="button"
@@ -270,111 +214,299 @@ export function MenuCatalog() {
                 setQuery("");
                 setActiveCategory("All");
               }}
-              className="rounded-full bg-[var(--night)] px-5 py-2.5 font-led text-xs text-[var(--buttercream)] hover:bg-[var(--cherry)] transition-colors cursor-pointer"
+              className="rounded-full bg-[#150D18] px-5 py-2.5 font-data text-xs tracking-[0.12em] text-[var(--buttercream)] hover:bg-[var(--cherry)] transition-colors cursor-pointer"
             >
-              SHOW ALL 30 ITEMS
+              RESET FILTERS
             </button>
           </div>
         ) : (
-          visibleSections.map(({ category, meta, items }) => (
-            <div key={category} className="space-y-6">
-              <div className="flex flex-col items-center text-center sm:flex-row sm:items-end sm:text-left justify-between gap-3 border-b-2 border-[var(--night)] pb-4">
-                <div className="space-y-1">
-                  <span className="font-led text-[11px] tracking-[0.18em] text-[var(--cherry)]">
-                    BOARD {meta.code}
-                  </span>
-                  <h2 className="font-shout text-4xl sm:text-5xl text-[var(--night)]">
-                    {category}
-                  </h2>
-                  <p className="text-sm text-[var(--muted-on-light)]">
-                    {meta.subtitle}
-                  </p>
-                </div>
-                {meta.note && (
-                  <span className="self-center sm:self-auto rounded-md border border-[var(--night)]/20 bg-[#FFFBF4] px-3 py-1 font-led text-[10px] tracking-[0.14em] text-[var(--night)]">
-                    {meta.note}
-                  </span>
-                )}
-              </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-start">
+            <div className="lg:col-span-7 space-y-12">
+              {visibleSections.map(({ category, note, items }) => (
+                <div key={category} className="space-y-2">
+                  <div className="flex flex-col sm:flex-row items-center sm:items-baseline justify-between gap-1 pb-3 border-b border-[#150D18]/25 text-center sm:text-left">
+                    <h2 className="font-shout text-3xl sm:text-4xl text-[#150D18]">
+                      {category}
+                    </h2>
+                    <span className="font-data text-[10px] tracking-[0.16em] text-[#150D18]/55">
+                      {note}
+                    </span>
+                  </div>
 
-              <div className="divide-y divide-[var(--line-light)]">
-                {items.map((item) => {
-                  const preview = getPreviewImage(item);
-                  const waUrl = siteConfig.contact.whatsappPrefill(
-                    `Hi 7ven Heaven Cafe! I'd like to order:\n• Item: ${item.name} (${formatInrPrice(item)}${item.weightOrSize ? ` · ${item.weightOrSize}` : ""})\n• Pickup / Delivery from Civil Lines counter.`
-                  );
-                  return (
-                    <div
-                      key={item.id}
-                      onMouseEnter={(e) => {
-                        setHoveredItem(item);
-                        setPointer({ x: e.clientX, y: e.clientY });
-                      }}
-                      onMouseLeave={() => setHoveredItem(null)}
-                      className="group flex flex-col items-center text-center sm:flex-row sm:items-center sm:text-left justify-between gap-3.5 sm:gap-5 py-5 transition-colors hover:bg-[var(--night)]/[0.03] -mx-3 px-3 rounded-lg"
-                    >
-                      <div className="flex flex-col items-center sm:flex-row sm:items-center gap-3 sm:gap-4 min-w-0 flex-1">
-                        <div className="lg:hidden h-16 w-16 sm:h-14 sm:w-14 shrink-0 overflow-hidden rounded-lg border border-[var(--line-light)] bg-[#FFFBF4] p-1">
-                          <img
-                            src={preview.src}
-                            alt={item.name}
-                            loading="lazy"
-                            className={`h-full w-full ${
-                              preview.isCutout
-                                ? "object-contain"
-                                : "object-cover rounded"
-                            }`}
-                          />
-                        </div>
+                  <div>
+                    {items.map((item) => {
+                      const isSelected = activeItem.id === item.id;
+                      const isMobileExpanded = expandedMobileId === item.id;
+                      const cake = isCakeItem(item);
+                      const isPriceFlipped = cake && flippedPriceId === item.id;
+                      const rowPreview = getPreviewAsset(item);
 
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-baseline justify-center sm:justify-start gap-x-3 gap-y-1">
-                            <h3 className="font-shout text-xl sm:text-2xl text-[var(--night)] group-hover:text-[var(--cherry)] transition-colors">
-                              {item.name}
-                            </h3>
-                            {item.weightOrSize && (
-                              <span className="font-led text-[10px] tracking-[0.12em] text-[var(--night)]/55">
-                                [{item.weightOrSize}]
-                              </span>
-                            )}
-                            {item.badge && (
-                              <span className="font-scribble text-lg text-[var(--cherry)]">
-                                ★ {item.badge}
-                              </span>
-                            )}
-                          </div>
-                          <p className="mt-0.5 text-sm text-[var(--muted-on-light)] max-w-2xl mx-auto sm:mx-0">
-                            {item.description}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div
-                        aria-hidden="true"
-                        className="hidden xl:block flex-1 max-w-[160px] border-b border-dotted border-[var(--night)]/30"
-                      />
-
-                      <div className="flex items-center justify-center sm:justify-end gap-4 shrink-0">
-                        <span className="font-led text-base sm:text-lg text-[var(--night)]">
-                          {formatInrPrice(item)}
-                        </span>
-                        <a
-                          href={waUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() => playPop()}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--night)]/25 bg-[#FFFBF4] px-3.5 py-1.5 font-led text-[10px] tracking-[0.12em] text-[var(--night)] hover:border-[var(--cherry)] hover:bg-[var(--cherry)] hover:text-[var(--buttercream)] transition-colors"
+                      return (
+                        <div
+                          key={item.id}
+                          onMouseEnter={() => setActiveId(item.id)}
+                          onFocus={() => setActiveId(item.id)}
+                          className={`group border-b transition-colors duration-200 ${
+                            isSelected
+                              ? "border-[var(--cherry)] border-b-2"
+                              : "border-[#150D18]/22 hover:border-[var(--cherry)]"
+                          }`}
                         >
-                          <MessageCircle className="w-3.5 h-3.5" />
-                          ORDER
-                        </a>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
+                          <div className="flex items-center justify-between gap-2 sm:gap-3 py-4">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                playPop();
+                                setActiveId(item.id);
+                                setExpandedMobileId((prev) =>
+                                  prev === item.id ? null : item.id
+                                );
+                              }}
+                              aria-expanded={isMobileExpanded}
+                              className="flex flex-1 min-w-0 items-baseline text-left gap-2 cursor-pointer focus-visible:outline-none"
+                            >
+                              <img
+                                src="/assets/svgs/icon-eggless-veg.svg"
+                                alt="100% Eggless"
+                                className="w-3.5 h-3.5 shrink-0 self-center"
+                              />
+                              <span
+                                className={`font-body text-[15px] sm:text-lg font-semibold leading-snug transition-colors ${
+                                  isSelected
+                                    ? "text-[#150D18]"
+                                    : "text-[#150D18]/90 group-hover:text-[#150D18]"
+                                }`}
+                              >
+                                {item.name}
+                              </span>
+                              {item.weightOrSize && (
+                                <span className="hidden sm:inline font-data text-[10px] tracking-[0.08em] text-[#150D18]/50 shrink-0">
+                                  {item.weightOrSize}
+                                </span>
+                              )}
+
+                              <span
+                                aria-hidden="true"
+                                className="hidden sm:block flex-1 border-b border-dotted border-[#150D18]/38 mx-2 mb-1"
+                              />
+                            </button>
+
+                            <div className="flex items-center gap-3 shrink-0">
+                              <span
+                                onMouseEnter={() =>
+                                  cake && setFlippedPriceId(item.id)
+                                }
+                                onMouseLeave={() => setFlippedPriceId(null)}
+                                className="font-data text-sm sm:text-base font-semibold text-[#150D18] tabular-nums whitespace-nowrap"
+                              >
+                                {isPriceFlipped
+                                  ? "~8 slices"
+                                  : formatInrPrice(item)}
+                              </span>
+
+                              <a
+                                href={buildOrderUrl(item)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => playPop()}
+                                className="hidden lg:inline-flex items-center gap-1 font-data text-[10px] tracking-[0.12em] text-[var(--cherry)] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity hover:underline underline-offset-4"
+                              >
+                                WhatsApp →
+                              </a>
+
+                              <button
+                                type="button"
+                                aria-label={`Toggle details for ${item.name}`}
+                                onClick={() => {
+                                  playPop();
+                                  setExpandedMobileId((prev) =>
+                                    prev === item.id ? null : item.id
+                                  );
+                                }}
+                                className="lg:hidden p-1 text-[#150D18]/60"
+                              >
+                                <ChevronDown
+                                  className={`w-4 h-4 transition-transform duration-200 ${
+                                    isMobileExpanded ? "rotate-180" : ""
+                                  }`}
+                                />
+                              </button>
+                            </div>
+                          </div>
+
+                          <AnimatePresence initial={false}>
+                            {isMobileExpanded && (
+                              <motion.div
+                                initial={
+                                  prefersReduced
+                                    ? false
+                                    : { height: 0, opacity: 0 }
+                                }
+                                animate={{ height: "auto", opacity: 1 }}
+                                exit={
+                                  prefersReduced
+                                    ? undefined
+                                    : { height: 0, opacity: 0 }
+                                }
+                                transition={{
+                                  duration: 0.24,
+                                  ease: [0.16, 1, 0.3, 1],
+                                }}
+                                className="lg:hidden overflow-hidden"
+                              >
+                                <div className="pb-5 pt-1 flex flex-col items-center text-center gap-3.5">
+                                  <div className="h-32 w-32 flex items-center justify-center overflow-hidden rounded-xl">
+                                    <img
+                                      src={rowPreview.src}
+                                      alt={item.name}
+                                      loading="lazy"
+                                      className={`h-full w-full ${
+                                        rowPreview.isCutout
+                                          ? "object-contain"
+                                          : "object-cover rounded-xl border border-[#150D18]/15"
+                                      }`}
+                                    />
+                                  </div>
+                                  <p className="text-sm text-[var(--muted-on-light)] max-w-sm leading-relaxed">
+                                    {item.description}
+                                  </p>
+                                  <div className="flex items-center gap-3">
+                                    {item.weightOrSize && (
+                                      <span className="font-data text-[10px] tracking-[0.12em] text-[#150D18]/60">
+                                        {item.weightOrSize.toUpperCase()}
+                                      </span>
+                                    )}
+                                    <a
+                                      href={buildOrderUrl(item)}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      onClick={() => playPop()}
+                                      className="inline-flex items-center gap-1.5 rounded-full bg-[var(--cherry)] px-4 py-1.5 font-data text-[11px] tracking-[0.12em] text-[var(--buttercream)]"
+                                    >
+                                      <span>Order on WhatsApp</span>
+                                      <ArrowRight className="w-3.5 h-3.5" />
+                                    </a>
+                                  </div>
+                                </div>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
             </div>
-          ))
+
+            <aside
+              aria-label="Selected dish preview"
+              className="hidden lg:block lg:col-span-5 lg:sticky lg:top-[144px]"
+            >
+              <div
+                data-cursor="taste →"
+                className="overflow-hidden border border-[#150D18]/18 bg-[#FAF0DE] shadow-[0_24px_56px_-30px_rgba(21,13,24,0.32)]"
+              >
+                <div className="flex items-center justify-between border-b border-[#150D18]/14 px-5 py-3 font-data text-[10px] tracking-[0.16em] text-[#150D18]/65">
+                  <span>{activeItem.category.toUpperCase()}</span>
+                  <span>
+                    {(activeItem.weightOrSize || "PREPARED FRESH").toUpperCase()}
+                  </span>
+                </div>
+
+                <div
+                  className="relative aspect-[4/3] w-full overflow-hidden flex items-center justify-center"
+                  style={{
+                    background: activePreview.isCutout
+                      ? "radial-gradient(circle at 50% 54%, #FFFBF2 0%, #EFE0C6 70%, #E6D3B3 100%)"
+                      : "#150D18",
+                  }}
+                >
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeItem.id}
+                      initial={
+                        prefersReduced
+                          ? { opacity: 1 }
+                          : { opacity: 0, scale: 1.04 }
+                      }
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={
+                        prefersReduced
+                          ? { opacity: 0 }
+                          : { opacity: 0, scale: 0.98 }
+                      }
+                      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                      className="relative h-full w-full flex items-center justify-center"
+                    >
+                      {activePreview.isCutout ? (
+                        <>
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 h-8 w-56 rounded-full"
+                            style={{
+                              background:
+                                "radial-gradient(ellipse, rgba(21,13,24,0.24) 0%, transparent 72%)",
+                            }}
+                          />
+                          <img
+                            src={activePreview.src}
+                            alt={activeItem.name}
+                            draggable={false}
+                            className="relative z-10 h-[84%] w-[84%] object-contain"
+                          />
+                        </>
+                      ) : (
+                        <img
+                          src={activePreview.src}
+                          alt={activeItem.name}
+                          draggable={false}
+                          className="h-full w-full object-cover"
+                        />
+                      )}
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+
+                <div className="border-t border-[#150D18]/14 p-6 space-y-4">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h3 className="font-whisper text-3xl leading-[1.18] text-[#150D18]">
+                      {activeItem.name}
+                    </h3>
+                    <span className="font-data text-lg font-semibold text-[#150D18] shrink-0 tabular-nums">
+                      {formatInrPrice(activeItem)}
+                    </span>
+                  </div>
+
+                  <p className="text-sm text-[#150D18]/72 leading-relaxed">
+                    {activeItem.description}
+                  </p>
+
+                  <div className="flex items-center justify-between gap-3 pt-4 border-t border-dashed border-[#150D18]/18">
+                    <span className="inline-flex items-center gap-1.5 font-data text-[10px] tracking-[0.14em] text-[#150D18]/60">
+                      <img
+                        src="/assets/svgs/icon-eggless-veg.svg"
+                        alt="100% Eggless"
+                        className="w-3.5 h-3.5"
+                      />
+                      100% EGGLESS
+                    </span>
+
+                    <a
+                      href={buildOrderUrl(activeItem)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => playPop()}
+                      className="inline-flex items-center gap-2 rounded-full bg-[var(--cherry)] px-5 py-2 font-data text-[11px] tracking-[0.12em] text-[var(--buttercream)] hover:bg-[#150D18] transition-colors"
+                    >
+                      <span>Order on WhatsApp</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
         )}
       </div>
     </section>

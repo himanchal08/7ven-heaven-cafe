@@ -109,7 +109,7 @@ export function Manifesto() {
 
         <p
           ref={paraRef}
-          className="font-shout candle-glow-text text-[var(--buttercream)] leading-[0.98]"
+          className="font-shout candle-glow-text text-[var(--buttercream)] leading-[1.12]"
           style={{ fontSize: "clamp(2.2rem, 5.2vw, 4.75rem)" }}
         >
           Birthdays at 11:58. Breakups at 10:40. Board-exam survival at 9.

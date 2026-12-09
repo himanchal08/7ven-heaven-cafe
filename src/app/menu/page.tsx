@@ -1,12 +1,10 @@
 import React from "react";
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
-import { siteConfig } from "@/config/siteConfig";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { MenuCatalog } from "@/components/MenuCatalog";
 import { IcingButton } from "@/components/ui/IcingButton";
-import { IcingDripDivider } from "@/components/ui/IcingDripDivider";
 
 export const metadata: Metadata = {
   title: "Menu & INR Prices | 7ven Heaven Cafe, Civil Lines, Jhansi",
@@ -19,7 +17,14 @@ export const metadata: Metadata = {
     title: "Menu & INR Prices | 7ven Heaven Cafe, Civil Lines, Jhansi",
     description:
       "30+ eggless classic & exotic cakes, brownies, ice cream, pizzas & shakes in INR at 7ven Heaven Cafe, Jhansi.",
-    images: [{ url: "/assets/og-image.png", width: 1200, height: 630, type: "image/png" }],
+    images: [
+      {
+        url: "/assets/og-image.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -32,88 +37,87 @@ export const metadata: Metadata = {
 
 export default function MenuPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--night)]">
+    <div className="flex min-h-screen flex-col bg-[var(--buttercream)] text-[#150D18]">
       <Navbar />
 
       <main className="flex-1">
         <section
           data-floor="04"
           data-floor-label="THE COUNTER"
-          aria-label="The Counter Menu Hero"
-          className="relative bg-after-hours text-[var(--buttercream)] pt-28 md:pt-36 pb-16 md:pb-20"
+          aria-label="The Counter Menu Header"
+          className="relative bg-[var(--buttercream)] text-[#150D18] pt-24 md:pt-28 pb-6 md:pb-8"
         >
-          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12 space-y-6 text-center md:text-left">
-            <span className="inline-block font-led text-[11px] tracking-[0.2em] text-[var(--halo)]">
-              FLOOR C1 · 100% EGGLESS CAKES · CAFÉ BITES · ICE CREAM
-            </span>
-            <h1
-              className="font-shout candle-glow-text text-[var(--buttercream)]"
-              style={{ fontSize: "clamp(3rem, 8.5vw, 7.6rem)" }}
-            >
-              THE{" "}
-              <span className="font-whisper text-[var(--halo)]">midnight</span>{" "}
-              COUNTER.
-            </h1>
-            <p className="mx-auto md:mx-0 text-base sm:text-lg text-[var(--muted-on-dark)] max-w-2xl leading-relaxed">
-              Classic and exotic cakes in exact 500g, 1 kg, or custom
-              celebration weights, plus warm brownies, scoops, pizzas, and
-              shakes. Hover any item on desktop to preview. All prices in INR.
-            </p>
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-4">
+            <div className="flex flex-col lg:flex-row items-center lg:items-end justify-between gap-2 lg:gap-6 text-center lg:text-left">
+              <h1
+                className="font-shout text-[#150D18] leading-[0.96] tracking-[-0.02em]"
+                style={{ fontSize: "clamp(3.6rem, 11.4vw, 9.8rem)" }}
+              >
+                THE COUNTER
+              </h1>
+              <p
+                className="font-whisper text-[#150D18] leading-[1.08] lg:pb-2"
+                style={{ fontSize: "clamp(2.2rem, 5.2vw, 4.6rem)" }}
+              >
+                fresh till
+                <br className="hidden lg:inline" /> midnight.
+              </p>
+            </div>
+
+            <div className="flex items-center justify-center lg:justify-start gap-2 pt-1 lg:pl-14 text-[#150D18]">
+              <svg
+                width="30"
+                height="24"
+                viewBox="0 0 30 24"
+                fill="none"
+                aria-hidden="true"
+                className="shrink-0 -mb-2"
+              >
+                <path
+                  d="M27 4 C16 5, 9 11, 7 20"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M3.5 16 L7 20.5 L11.5 17"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span className="font-scribble text-lg sm:text-xl -rotate-2 text-[#150D18]/85">
+                All eggless, always fresh
+              </span>
+            </div>
           </div>
         </section>
 
-        <IcingDripDivider
-          topColor="var(--night)"
-          bottomColor="var(--buttercream)"
-        />
-
         <MenuCatalog />
 
-        <IcingDripDivider
-          topColor="var(--buttercream)"
-          bottomColor="var(--night)"
-        />
-
         <section
-          aria-label="Custom cake quote"
-          className="bg-after-hours text-[var(--buttercream)] py-20 md:py-28"
+          aria-label="Custom cake studio callout"
+          className="bg-[#150D18] text-[var(--buttercream)] border-t border-[var(--line-dark)] py-12 md:py-16"
         >
-          <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-6">
-            <span className="font-led text-[11px] tracking-[0.2em] text-[var(--halo)]">
-              BESPOKE COUNTER ORDERS · CIVIL LINES
-            </span>
-            <h2
-              className="font-shout candle-glow-text"
-              style={{ fontSize: "clamp(2.4rem, 5.2vw, 4.4rem)" }}
-            >
-              NEED A PHOTO CAKE OR{" "}
-              <span className="font-whisper text-[var(--halo)]">2-tier</span>{" "}
-              DESIGN?
-            </h2>
-            <p className="text-base sm:text-lg text-[var(--muted-on-dark)] max-w-xl mx-auto leading-relaxed">
-              Prices above are counter estimates for standard finishes. Build
-              your custom cake or send a reference photo on WhatsApp.
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-              <IcingButton
-                href="/#order-cake"
-                variant="cherry"
-                className="px-7 py-3.5 text-sm sm:text-base"
-              >
-                <span>Open Build-a-Cake Studio</span>
-                <ArrowRight className="w-4 h-4" />
-              </IcingButton>
-              <IcingButton
-                href={siteConfig.contact.whatsappPrefill(
-                  "Hi 7ven Heaven Cafe! I'd like a quote for a custom weight or theme cake."
-                )}
-                external
-                variant="ghost-dark"
-                className="px-7 py-3.5 text-sm sm:text-base"
-              >
-                <span>Chat on WhatsApp</span>
-              </IcingButton>
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+            <div className="space-y-1.5">
+              <span className="font-data text-[10px] tracking-[0.2em] text-[var(--halo)]">
+                BESPOKE COUNTER ORDERS · CIVIL LINES
+              </span>
+              <h2 className="font-whisper text-3xl sm:text-4xl text-[var(--buttercream)]">
+                Need 1 kg+, a photo cake, or a custom theme?
+              </h2>
             </div>
+
+            <IcingButton
+              href="/#order-cake"
+              variant="cherry"
+              className="px-6 py-3.5 text-sm whitespace-nowrap"
+            >
+              <span>Open Build-a-Cake Studio</span>
+              <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
+            </IcingButton>
           </div>
         </section>
       </main>

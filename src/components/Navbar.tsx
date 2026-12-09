@@ -37,12 +37,10 @@ export function Navbar() {
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const isButtercreamRoute = pathname === "/menu" || pathname === "/legal";
-
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 60);
-      setOverLight(isButtercreamRoute && y > 260);
+      setOverLight(pathname === "/menu" || (pathname === "/legal" && y > 260));
     };
 
     onScroll();
@@ -53,9 +51,11 @@ export function Navbar() {
   const isLightMode = overLight && !menuOpen;
 
   const headerSurface = !scrolled
-    ? "bg-transparent border-b border-transparent text-[var(--buttercream)]"
+    ? isLightMode
+      ? "bg-transparent border-b border-[var(--line-light)] text-[#150D18]"
+      : "bg-transparent border-b border-transparent text-[var(--buttercream)]"
     : isLightMode
-      ? "backdrop-blur-md bg-[#F6EAD7]/90 border-b border-[var(--line-light)] text-[#150D18]"
+      ? "backdrop-blur-md bg-[#F6EAD7]/92 border-b border-[var(--line-light)] text-[#150D18]"
       : "backdrop-blur-md bg-[#150D18]/85 border-b border-[var(--line-dark)] text-[var(--buttercream)]";
 
   const iconBtnTone = isLightMode

@@ -193,7 +193,7 @@ export function Footer({ showGame = true }: FooterProps) {
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-5">
                 <h2
-                  className="font-shout candle-glow-text text-[var(--buttercream)] leading-[0.86]"
+                  className="font-shout candle-glow-text text-[var(--buttercream)] leading-[1.02]"
                   style={{ fontSize: "clamp(3rem, 5.6vw, 5.2rem)" }}
                 >
                   YOU HAVE
