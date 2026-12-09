@@ -150,11 +150,11 @@ export function HeroSliceStage() {
       />
       <img
         ref={cherryLowRef}
-        src={assets.garnish.cherry}
+        src={assets.garnish.chocoCurl}
         alt=""
         aria-hidden="true"
         draggable={false}
-        className="pointer-events-none absolute bottom-12 left-0 sm:-left-4 z-20 w-10 sm:w-12 xl:w-14 h-auto object-contain -rotate-12 transition-transform duration-200 ease-out will-change-transform"
+        className="pointer-events-none absolute bottom-12 left-0 sm:-left-4 z-20 w-12 sm:w-14 xl:w-16 h-auto object-contain -rotate-12 transition-transform duration-200 ease-out will-change-transform"
       />
       <img
         ref={sprinklesRef}

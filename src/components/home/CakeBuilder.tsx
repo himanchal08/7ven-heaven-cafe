@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Flame } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
 import { CAKE_LOOKBOOK_DESIGNS } from "@/config/lookbook";
+import { assets } from "@/config/assets";
 import { IcingButton } from "@/components/ui/IcingButton";
 import { playCandleWhoosh, playPop } from "@/lib/motion/sound";
 import { showToast } from "@/lib/motion/floorStore";
@@ -32,6 +33,57 @@ const TOPPINGS = [
   "Fresh Fruit & Cherries",
   "Midnight Sprinkles",
 ] as const;
+
+interface ToppingGarnishSprite {
+  href: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  rot: number;
+}
+
+const TOPPING_META: Record<
+  string,
+  { thumb: string; sprites: ToppingGarnishSprite[] }
+> = {
+  "Chocolate Curls": {
+    thumb: assets.garnish.chocoCurl,
+    sprites: [
+      { href: assets.garnish.chocoCurl, x: 90, y: 66, w: 50, h: 42, rot: -14 },
+      { href: assets.garnish.whiteChocoCurl, x: 222, y: 68, w: 46, h: 38, rot: 16 },
+    ],
+  },
+  "Velvet Crumbs": {
+    thumb: assets.garnish.redVelvetCrumbs,
+    sprites: [
+      { href: assets.garnish.redVelvetCrumbs, x: 88, y: 72, w: 54, h: 34, rot: -8 },
+      { href: assets.garnish.redVelvetCrumbs, x: 218, y: 72, w: 54, h: 34, rot: 10 },
+    ],
+  },
+  "Rose Petals & Vark": {
+    thumb: assets.garnish.rosePetal,
+    sprites: [
+      { href: assets.garnish.rosePetal, x: 86, y: 68, w: 52, h: 40, rot: -12 },
+      { href: assets.garnish.paanPistachio, x: 222, y: 70, w: 50, h: 38, rot: 12 },
+    ],
+  },
+  "Fresh Fruit & Cherries": {
+    thumb: assets.garnish.cherry,
+    sprites: [
+      { href: assets.garnish.cherry, x: 88, y: 62, w: 42, h: 44, rot: -10 },
+      { href: assets.garnish.mangoCube, x: 122, y: 74, w: 34, h: 34, rot: 8 },
+      { href: assets.garnish.blueberries, x: 218, y: 70, w: 46, h: 38, rot: 10 },
+    ],
+  },
+  "Midnight Sprinkles": {
+    thumb: assets.garnish.sprinkles,
+    sprites: [
+      { href: assets.garnish.sprinkles, x: 88, y: 70, w: 52, h: 38, rot: -10 },
+      { href: assets.garnish.sprinkles, x: 220, y: 70, w: 52, h: 38, rot: 12 },
+    ],
+  },
+};
 
 const WEIGHTS = [
   { label: "500g", estimate: "₹650 - ₹800", layers: 2 },
@@ -324,120 +376,27 @@ export function CakeBuilder() {
                     strokeWidth="2.5"
                   />
 
-                  <g key={topping}>
-                    {topping === "Fresh Fruit & Cherries" && (
-                      <>
-                        <circle cx="116" cy="94" r="9" fill="#E1213A" />
-                        <circle cx="244" cy="94" r="9" fill="#E1213A" />
-                        <circle cx="154" cy="92" r="7" fill="#FFC23D" />
-                        <circle cx="208" cy="92" r="7" fill="#FFC23D" />
-                      </>
+                  <motion.g
+                    key={topping}
+                    initial={{ y: -14, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ type: "spring", stiffness: 360, damping: 20 }}
+                  >
+                    {(TOPPING_META[topping] ?? TOPPING_META["Chocolate Curls"]).sprites.map(
+                      (sp, spIdx) => (
+                        <image
+                          key={`${topping}-${spIdx}`}
+                          href={sp.href}
+                          x={sp.x}
+                          y={sp.y}
+                          width={sp.w}
+                          height={sp.h}
+                          preserveAspectRatio="xMidYMid meet"
+                          transform={`rotate(${sp.rot} ${sp.x + sp.w / 2} ${sp.y + sp.h / 2})`}
+                        />
+                      )
                     )}
-                    {topping === "Chocolate Curls" && (
-                      <>
-                        <rect
-                          x="108"
-                          y="87"
-                          width="24"
-                          height="9"
-                          rx="4"
-                          fill="#2B1510"
-                          transform="rotate(-12 120 92)"
-                        />
-                        <rect
-                          x="224"
-                          y="87"
-                          width="24"
-                          height="9"
-                          rx="4"
-                          fill="#2B1510"
-                          transform="rotate(14 236 92)"
-                        />
-                        <rect
-                          x="166"
-                          y="86"
-                          width="26"
-                          height="9"
-                          rx="4"
-                          fill="#5B301F"
-                        />
-                      </>
-                    )}
-                    {topping === "Rose Petals & Vark" && (
-                      <>
-                        <ellipse
-                          cx="118"
-                          cy="93"
-                          rx="11"
-                          ry="5"
-                          fill="#E55381"
-                          transform="rotate(-15 118 93)"
-                        />
-                        <ellipse
-                          cx="242"
-                          cy="93"
-                          rx="11"
-                          ry="5"
-                          fill="#E55381"
-                          transform="rotate(18 242 93)"
-                        />
-                        <polygon
-                          points="178,86 186,91 180,96 172,92"
-                          fill="#E8EDF2"
-                        />
-                      </>
-                    )}
-                    {topping === "Velvet Crumbs" && (
-                      <>
-                        <circle cx="112" cy="94" r="4" fill="#9E1B2E" />
-                        <circle cx="126" cy="91" r="3.5" fill="#C4253B" />
-                        <circle cx="234" cy="93" r="4" fill="#9E1B2E" />
-                        <circle cx="248" cy="95" r="3" fill="#C4253B" />
-                        <circle cx="160" cy="92" r="3.5" fill="#9E1B2E" />
-                        <circle cx="204" cy="92" r="3.5" fill="#C4253B" />
-                      </>
-                    )}
-                    {topping === "Midnight Sprinkles" && (
-                      <>
-                        <rect
-                          x="110"
-                          y="90"
-                          width="12"
-                          height="4"
-                          rx="2"
-                          fill="#FFC23D"
-                          transform="rotate(-24 116 92)"
-                        />
-                        <rect
-                          x="146"
-                          y="89"
-                          width="12"
-                          height="4"
-                          rx="2"
-                          fill="#E1213A"
-                          transform="rotate(18 152 91)"
-                        />
-                        <rect
-                          x="208"
-                          y="89"
-                          width="12"
-                          height="4"
-                          rx="2"
-                          fill="#F4C9D2"
-                          transform="rotate(-16 214 91)"
-                        />
-                        <rect
-                          x="238"
-                          y="91"
-                          width="12"
-                          height="4"
-                          rx="2"
-                          fill="#B5D38E"
-                          transform="rotate(28 244 93)"
-                        />
-                      </>
-                    )}
-                  </g>
+                  </motion.g>
                 </svg>
 
                 <div className="mt-2 w-full rounded-xl border border-[var(--halo)]/35 bg-[var(--night-elevated)] px-4 py-3 text-center">
@@ -568,6 +527,7 @@ export function CakeBuilder() {
               <div className="flex flex-wrap justify-center sm:justify-start gap-2">
                 {TOPPINGS.map((t) => {
                   const active = t === topping;
+                  const thumb = TOPPING_META[t]?.thumb;
                   return (
                     <button
                       key={t}
@@ -576,13 +536,21 @@ export function CakeBuilder() {
                         playPop();
                         setTopping(t);
                       }}
-                      className={`rounded-full border px-3.5 py-1.5 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                      className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                         active
                           ? "border-[var(--night)] bg-[var(--night)] text-[var(--buttercream)]"
                           : "border-[var(--line-light)] bg-white text-[var(--night)]/80 hover:border-[var(--night)]"
                       }`}
                     >
-                      {t}
+                      {thumb && (
+                        <img
+                          src={thumb}
+                          alt=""
+                          aria-hidden="true"
+                          className="h-5 w-5 shrink-0 object-contain"
+                        />
+                      )}
+                      <span>{t}</span>
                     </button>
                   );
                 })}
