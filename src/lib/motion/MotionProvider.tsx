@@ -165,8 +165,19 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
       ScrollTrigger.refresh();
     }, 120);
 
+    let resizeTimer: number | null = null;
+    const onResize = () => {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        ScrollTrigger.refresh();
+      }, 220);
+    };
+    window.addEventListener("resize", onResize, { passive: true });
+
     return () => {
       window.clearTimeout(timer);
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      window.removeEventListener("resize", onResize);
       triggers.forEach((t) => t.kill());
     };
   }, [pathname]);

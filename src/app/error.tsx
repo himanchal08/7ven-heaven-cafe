@@ -28,7 +28,7 @@ export default function GlobalError({
           🕯️
         </span>
 
-        <span className="rounded-md border border-[var(--cherry)]/50 bg-[var(--night-deep)] px-4 py-1.5 font-led text-xs tracking-[0.2em] text-[var(--sugar)]">
+        <span className="rounded-md border border-[var(--cherry)]/50 bg-[var(--night-deep)] px-4 py-1.5 font-led text-xs tracking-[0.2em] text-[#F4C9D2]">
           OVEN HICCUP · 500
         </span>
 

@@ -230,6 +230,38 @@ export function SevenWonders() {
           });
         }
       );
+
+      mm.add(
+        "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
+        () => {
+          gsap.from("[data-wonder-mobile-header]", {
+            y: 26,
+            opacity: 0,
+            duration: 0.7,
+            ease: "expo.out",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: wrap,
+              start: "top 82%",
+              once: true,
+            },
+          });
+
+          gsap.from("[data-wonder-mobile-card]", {
+            y: 34,
+            opacity: 0,
+            duration: 0.7,
+            stagger: 0.1,
+            ease: "power3.out",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: "[data-wonder-mobile-track]",
+              start: "top 85%",
+              once: true,
+            },
+          });
+        }
+      );
     }, wrap);
 
     return () => ctx.revert();
@@ -264,7 +296,7 @@ export function SevenWonders() {
         isLightStage ? "text-[#150D18]" : "text-[var(--buttercream)]"
       }`}
     >
-      <div className="hidden lg:flex h-[100svh] flex-col justify-between pt-20 pb-8">
+      <div className="hidden lg:flex h-[100svh] flex-col justify-between pt-[76px] pb-5">
         <div
           className={`mx-auto w-full max-w-[1440px] px-12 flex items-end justify-between border-b pb-4 shrink-0 transition-colors duration-500 ${
             isLightStage ? "border-[var(--line-light)]" : "border-[var(--line-dark)]"
@@ -361,7 +393,7 @@ export function SevenWonders() {
 
                       <p
                         className={`font-scribble text-xl xl:text-2xl -rotate-1 ${
-                          light ? "text-[#150D18]/80" : "text-[var(--sugar)]"
+                          light ? "text-[#150D18]/80" : "text-[#F4C9D2]"
                         }`}
                       >
                         “{wonder.note}”
@@ -407,7 +439,7 @@ export function SevenWonders() {
                             handleMakeItMine(wonder);
                           }
                         }}
-                        className="group relative flex h-[340px] w-[340px] xl:h-[460px] xl:w-[460px] items-center justify-center cursor-pointer"
+                        className="group relative flex h-[310px] w-[310px] xl:h-[430px] xl:w-[430px] items-center justify-center cursor-pointer"
                       >
                         <div
                           aria-hidden="true"
@@ -497,7 +529,10 @@ export function SevenWonders() {
       </div>
 
       <div className="lg:hidden bg-[var(--night)] text-[var(--buttercream)] py-16 px-5 sm:px-8 space-y-8">
-        <div className="flex flex-col sm:flex-row items-center sm:items-end justify-between gap-4 border-b border-[var(--line-dark)] pb-5 text-center sm:text-left">
+        <div
+          data-wonder-mobile-header
+          className="flex flex-col sm:flex-row items-center sm:items-end justify-between gap-4 border-b border-[var(--line-dark)] pb-5 text-center sm:text-left"
+        >
           <div>
             <span className="font-data text-[11px] tracking-[0.18em] text-[var(--halo)]">
               THE 7 WONDERS · 100% EGGLESS
@@ -529,6 +564,7 @@ export function SevenWonders() {
 
         <div
           ref={mobileTrackRef}
+          data-wonder-mobile-track
           className="no-scrollbar flex gap-5 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-4"
         >
           {SEVEN_WONDERS.map((wonder) => {
@@ -536,6 +572,7 @@ export function SevenWonders() {
             return (
               <article
                 key={wonder.id}
+                data-wonder-mobile-card
                 style={{ backgroundColor: wonder.bgColor }}
                 className={`snap-center sm:snap-start shrink-0 w-[86vw] sm:w-[400px] md:w-[440px] rounded-2xl border p-5 sm:p-6 flex flex-col justify-between gap-5 text-center sm:text-left ${
                   light

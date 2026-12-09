@@ -172,6 +172,79 @@ export function Staircase() {
           }
         }
       );
+
+      mm.add(
+        "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
+        () => {
+          const paths = pathRefs.current.filter(Boolean) as SVGPathElement[];
+          paths.forEach((p) => {
+            const len = p.getTotalLength();
+            gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+          });
+
+          if (handrailRef.current) {
+            const hLen = handrailRef.current.getTotalLength();
+            gsap.set(handrailRef.current, {
+              strokeDasharray: hLen,
+              strokeDashoffset: hLen,
+            });
+          }
+          if (doorwayRef.current) {
+            const dLen = doorwayRef.current.getTotalLength();
+            gsap.set(doorwayRef.current, {
+              strokeDasharray: dLen,
+              strokeDashoffset: dLen,
+            });
+          }
+
+          let lastReported = -1;
+
+          const mobileTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: section,
+              start: "top 80%",
+              end: "bottom 55%",
+              scrub: true,
+              invalidateOnRefresh: true,
+              onUpdate: (self) => {
+                const idx = Math.min(
+                  DESCENT_STEPS.length - 1,
+                  Math.floor(self.progress * DESCENT_STEPS.length)
+                );
+                if (idx !== lastReported) {
+                  lastReported = idx;
+                  setActiveIdx(idx);
+                  const step = DESCENT_STEPS[idx];
+                  setCurrentFloor(step.floor, step.stat);
+                }
+              },
+            },
+          });
+
+          paths.forEach((p, idx) => {
+            mobileTl.to(
+              p,
+              { strokeDashoffset: 0, duration: 1, ease: "none" },
+              idx * 0.75
+            );
+          });
+
+          if (handrailRef.current) {
+            mobileTl.to(
+              handrailRef.current,
+              { strokeDashoffset: 0, duration: 4.5, ease: "none" },
+              0.2
+            );
+          }
+          if (doorwayRef.current) {
+            mobileTl.to(
+              doorwayRef.current,
+              { strokeDashoffset: 0, duration: 1, ease: "none" },
+              4.6
+            );
+          }
+        }
+      );
     }, section);
 
     return () => ctx.revert();

@@ -57,6 +57,20 @@ export function ReceiptWall() {
           once: true,
         },
       });
+
+      gsap.from("[data-receipt-card]", {
+        y: 28,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.08,
+        ease: "power3.out",
+        clearProps: "opacity",
+        scrollTrigger: {
+          trigger: "[data-receipt-board]",
+          start: "top 84%",
+          once: true,
+        },
+      });
     }, section);
 
     return () => ctx.revert();
@@ -110,6 +124,7 @@ export function ReceiptWall() {
 
         <div
           ref={boardRef}
+          data-receipt-board
           key={resetKey}
           className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 py-4"
         >
@@ -118,6 +133,7 @@ export function ReceiptWall() {
             return (
               <motion.article
                 key={`${t.author}-${resetKey}`}
+                data-receipt-card
                 data-cursor="drag"
                 drag={canDrag && !prefersReduced}
                 dragConstraints={boardRef}
@@ -163,6 +179,7 @@ export function ReceiptWall() {
 
           <motion.figure
             key={`team-polaroid-${resetKey}`}
+            data-receipt-card
             data-cursor="drag"
             drag={canDrag && !prefersReduced}
             dragConstraints={boardRef}

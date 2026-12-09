@@ -47,6 +47,16 @@ export function FindHeaven() {
   const galleryFrameRef = useRef<HTMLDivElement>(null);
   const clock = useIstClock();
   const [activePhotoIdx, setActivePhotoIdx] = useState(0);
+  const [galleryPaused, setGalleryPaused] = useState(false);
+
+  useEffect(() => {
+    if (galleryPaused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => {
+      setActivePhotoIdx((prev) => (prev + 1) % CAFE_GALLERY.length);
+    }, 3600);
+    return () => window.clearInterval(id);
+  }, [galleryPaused, activePhotoIdx]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -105,9 +115,9 @@ export function FindHeaven() {
 
       const mapTl = gsap.timeline({
         scrollTrigger: {
-          trigger: svg,
-          start: "top 84%",
-          end: "bottom 42%",
+          trigger: section,
+          start: "top 75%",
+          end: "center 45%",
           scrub: true,
         },
       });
@@ -115,16 +125,20 @@ export function FindHeaven() {
       mapTl.to(paths, {
         strokeDashoffset: 0,
         duration: 1,
-        stagger: 0.14,
+        stagger: 0.1,
         ease: "none",
       });
 
       if (pin) {
-        mapTl.to(pin, {
-          scale: 1,
-          duration: 0.25,
-          ease: "back.out(2)",
-        });
+        mapTl.to(
+          pin,
+          {
+            scale: 1,
+            duration: 0.25,
+            ease: "back.out(2)",
+          },
+          "-=0.15"
+        );
       }
 
       if (galleryFrameRef.current) {
@@ -170,7 +184,7 @@ export function FindHeaven() {
       data-floor="01"
       data-floor-label="FIND HEAVEN"
       aria-label="How to find 7ven Heaven Cafe"
-      className="relative bg-after-hours text-[var(--buttercream)] py-20 md:py-28 overflow-hidden"
+      className="relative bg-after-hours text-[var(--buttercream)] py-20 md:py-28 overflow-x-clip"
     >
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12 space-y-12">
         <div className="flex flex-col md:flex-row items-center md:items-end justify-between gap-5 md:gap-6 border-b border-[var(--line-dark)] pb-6 text-center md:text-left">
@@ -206,6 +220,10 @@ export function FindHeaven() {
           <div className="lg:col-span-6 space-y-6">
             <div
               ref={galleryFrameRef}
+              onMouseEnter={() => setGalleryPaused(true)}
+              onMouseLeave={() => setGalleryPaused(false)}
+              onFocus={() => setGalleryPaused(true)}
+              onBlur={() => setGalleryPaused(false)}
               className="grid grid-cols-1 sm:grid-cols-2 gap-4"
             >
               <div className="relative overflow-hidden rounded-2xl border border-[var(--line-dark)] bg-[var(--night-elevated)] aspect-[16/11] sm:col-span-2">
