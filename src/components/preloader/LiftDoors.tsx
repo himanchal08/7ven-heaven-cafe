@@ -5,18 +5,13 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import gsap from "gsap";
 import { playLiftDing } from "@/lib/motion/sound";
 
-const CANDLES = [
-  { x: 70, topY: 40, h: 20, delay: 0 },
-  { x: 90, topY: 32, h: 28, delay: 0.06 },
-  { x: 110, topY: 40, h: 20, delay: 0.12 },
-] as const;
-
 export function LiftDoors() {
   const prefersReduced = useReducedMotion();
   const [mounted, setMounted] = useState(true);
-  const [fillPct, setFillPct] = useState(12);
+  const [progress, setProgress] = useState(0);
   const [candlesLit, setCandlesLit] = useState(false);
   const [doorsOpen, setDoorsOpen] = useState(false);
+
   const leftDoorRef = useRef<HTMLDivElement>(null);
   const rightDoorRef = useRef<HTMLDivElement>(null);
   const openedRef = useRef(false);
@@ -59,7 +54,12 @@ export function LiftDoors() {
     }
 
     let cancelled = false;
-    const timers: number[] = [];
+    let assetsReady = false;
+    let rafId = 0;
+    let litDoneTimer = 0;
+    const startMs = performance.now();
+    const minFillDurationMs = 700;
+    const hardCapMs = 2600;
 
     const fontsReady =
       document.fonts?.ready?.catch(() => undefined) ?? Promise.resolve();
@@ -70,55 +70,69 @@ export function LiftDoors() {
             window.addEventListener("load", () => res(), { once: true });
           });
 
-    // Smoothly fill the cake while assets initialize
-    timers.push(window.setTimeout(() => !cancelled && setFillPct(42), 90));
-    timers.push(window.setTimeout(() => !cancelled && setFillPct(74), 260));
-    timers.push(window.setTimeout(() => !cancelled && setFillPct(90), 430));
-
-    const minBakeWait = new Promise<void>((res) => {
-      timers.push(window.setTimeout(res, 560));
-    });
     const maxWait = new Promise<void>((res) => {
-      timers.push(window.setTimeout(res, 950));
+      window.setTimeout(res, hardCapMs);
     });
 
-    Promise.race([
-      Promise.all([fontsReady, windowReady, minBakeWait]),
-      maxWait,
-    ]).then(() => {
-      if (cancelled || openedRef.current) return;
-      setFillPct(100);
-      timers.push(
-        window.setTimeout(() => {
-          if (cancelled || openedRef.current) return;
-          setCandlesLit(true);
-          timers.push(
-            window.setTimeout(() => {
-              if (!cancelled) triggerOpen(0.42);
-            }, 340)
-          );
-        }, 160)
-      );
+    Promise.race([Promise.all([fontsReady, windowReady]), maxWait]).then(() => {
+      assetsReady = true;
     });
+
+    const tick = (now: number) => {
+      if (cancelled || openedRef.current) return;
+
+      const elapsed = now - startMs;
+      // Smoothly fill up to 88% while waiting for page/fonts, then sweep cleanly to 100% once loaded
+      const timeProgress = Math.min(1, elapsed / minFillDurationMs);
+      let target = assetsReady
+        ? Math.min(1, timeProgress)
+        : Math.min(0.88, elapsed / 1400);
+
+      if (elapsed >= hardCapMs) {
+        target = 1;
+      }
+
+      setProgress((prev) => {
+        const next = Math.max(prev, Math.min(1, prev + (target - prev) * 0.22 + 0.008));
+        if (next >= 0.995 && assetsReady) return 1;
+        return Math.min(assetsReady ? 1 : 0.88, next);
+      });
+
+      if (target >= 1 && assetsReady && elapsed >= minFillDurationMs) {
+        setProgress(1);
+        setCandlesLit(true);
+        litDoneTimer = window.setTimeout(() => {
+          if (!cancelled) triggerOpen(0.45);
+        }, 420);
+        return;
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
 
     return () => {
       cancelled = true;
-      timers.forEach((id) => window.clearTimeout(id));
+      if (rafId) window.cancelAnimationFrame(rafId);
+      if (litDoneTimer) window.clearTimeout(litDoneTimer);
     };
   }, [prefersReduced]);
 
   if (!mounted) return null;
 
-  // Cake fill spans from y=136 (bottom) to y=60 (top) -> total height 76
-  const fillHeight = (fillPct / 100) * 78;
-  const fillTopY = 136 - fillHeight;
+  // Map progress: Bottom Tier fills 0%->58%, Top Tier fills 44%->100%
+  const bottomFill = Math.max(0, Math.min(1, progress / 0.58));
+  const topFill = Math.max(0, Math.min(1, (progress - 0.44) / 0.56));
+  const bottomTranslateY = (1 - bottomFill) * 68;
+  const topTranslateY = (1 - topFill) * 58;
 
   return (
     <div
       role="status"
-      aria-label="Baking 7ven Heaven Cafe"
+      aria-label="Loading 7ven Heaven Cafe"
       onClick={() => {
-        setFillPct(100);
+        setProgress(1);
         setCandlesLit(true);
         triggerOpen(0.32);
       }}
@@ -141,176 +155,171 @@ export function LiftDoors() {
       <AnimatePresence>
         {!doorsOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.92 }}
-            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 flex flex-col items-center gap-2.5 px-7 py-6 rounded-3xl border border-[var(--halo)]/30 bg-[var(--night-deep)]/95 shadow-[0_24px_70px_rgba(0,0,0,0.62)]"
+            exit={{ opacity: 0, scale: 0.94 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="relative z-10 flex flex-col items-center gap-4"
           >
             <svg
-              viewBox="0 0 180 165"
-              className="w-40 h-36 sm:w-44 sm:h-40 overflow-visible"
+              viewBox="0 0 280 280"
+              fill="none"
               aria-hidden="true"
+              className="w-44 h-44 sm:w-52 sm:h-52 overflow-visible"
             >
               <defs>
-                <clipPath id="cake-loader-clip">
-                  <path d="M56 66 Q56 60 62 60 H118 Q124 60 124 66 V96 H136 Q142 96 142 102 V136 H38 V102 Q38 96 44 96 H56 Z" />
+                <clipPath id="preloader-bottom-clip">
+                  <path d="M 52 214 V 164 C 52 156, 58 150, 66 150 H 214 C 222 150, 228 156, 228 164 V 214 Z" />
                 </clipPath>
-                <radialGradient id="candle-halo-grad" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="var(--halo)" stopOpacity="0.45" />
-                  <stop offset="65%" stopColor="var(--halo)" stopOpacity="0.12" />
-                  <stop offset="100%" stopColor="var(--halo)" stopOpacity="0" />
+                <clipPath id="preloader-top-clip">
+                  <path d="M 78 150 V 108 C 78 100, 84 94, 92 94 H 188 C 196 94, 202 100, 202 108 V 150 Z" />
+                </clipPath>
+                <radialGradient id="preloader-flame-glow" cx="50%" cy="55%" r="50%">
+                  <stop offset="0%" stopColor="#FFE89E" stopOpacity="0.88" />
+                  <stop offset="48%" stopColor="#E6A83A" stopOpacity="0.38" />
+                  <stop offset="100%" stopColor="#E6A83A" stopOpacity="0" />
                 </radialGradient>
+                <linearGradient id="preloader-flame-grad" x1="50%" y1="0%" x2="50%" y2="100%">
+                  <stop offset="0%" stopColor="#FFF7D6" />
+                  <stop offset="45%" stopColor="#F5B841" />
+                  <stop offset="100%" stopColor="#C9532B" />
+                </linearGradient>
               </defs>
 
-              {candlesLit && (
-                <motion.ellipse
-                  cx="90"
-                  cy="28"
-                  rx="56"
-                  ry="30"
-                  fill="url(#candle-halo-grad)"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.28 }}
-                />
-              )}
-
-              {/* Rising cake batter + jam + icing fill */}
-              <g clipPath="url(#cake-loader-clip)">
-                <rect
-                  x="34"
-                  y={fillTopY}
-                  width="112"
-                  height={fillHeight + 4}
-                  fill="var(--halo)"
-                  className="transition-all duration-200 ease-out"
-                />
-                {fillPct >= 28 && (
-                  <rect
-                    x="36"
-                    y="114"
-                    width="108"
-                    height="5"
-                    fill="var(--cherry)"
-                    opacity={Math.min(1, (fillPct - 24) / 25)}
-                  />
-                )}
-                {fillPct >= 62 && (
-                  <path
-                    d="M36 96 H144 V103 Q136 108 128 103 Q120 98 112 104 Q104 110 96 103 Q88 97 80 104 Q72 110 64 103 Q56 97 48 104 Q41 108 36 102 Z"
-                    fill="var(--buttercream)"
-                    opacity={Math.min(1, (fillPct - 58) / 22)}
-                  />
-                )}
-                {fillPct >= 75 && (
-                  <rect
-                    x="54"
-                    y="77"
-                    width="72"
-                    height="4.5"
-                    fill="var(--cherry)"
-                    opacity={Math.min(1, (fillPct - 70) / 20)}
-                  />
-                )}
-                {fillPct >= 90 && (
-                  <path
-                    d="M54 60 H126 V68 Q119 74 112 67 Q105 61 98 68 Q90 75 82 67 Q74 61 66 68 Q60 73 54 67 Z"
-                    fill="var(--buttercream)"
-                    opacity={Math.min(1, (fillPct - 86) / 14)}
-                  />
-                )}
+              {/* 1. CAKE PEDESTAL */}
+              <g stroke="#F9EFE1" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M 34 218 H 246" />
+                <path d="M 112 218 L 122 244 H 158 L 168 218" />
+                <path d="M 92 244 H 188" />
               </g>
 
-              {/* Cake 2-tier outline & stand */}
-              <path
-                d="M56 96 V66 Q56 60 62 60 H118 Q124 60 124 66 V96"
-                fill="none"
-                stroke="var(--buttercream)"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeOpacity="0.9"
-              />
-              <path
-                d="M38 136 V102 Q38 96 44 96 H136 Q142 96 142 102 V136"
-                fill="none"
-                stroke="var(--buttercream)"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeOpacity="0.9"
-              />
-              <path
-                d="M28 136 H152 M42 136 L48 143 H132 L138 136 M83 143 V153 M97 143 V153 M70 153 H110"
-                fill="none"
-                stroke="var(--buttercream)"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeOpacity="0.72"
-              />
+              {/* 2. LIQUID FILL LAYERS */}
+              <g clipPath="url(#preloader-bottom-clip)">
+                <g transform={`translate(0, ${bottomTranslateY.toFixed(2)})`}>
+                  <rect x="48" y="150" width="184" height="68" fill="#E6A83A" />
+                  <rect x="48" y="179" width="184" height="9" fill="#F9EFE1" opacity="0.94" />
+                  <path
+                    d="M 52 164 C 66 176, 80 156, 94 168 C 108 180, 122 156, 136 168 C 150 180, 166 156, 180 168 C 194 180, 212 158, 228 164 V 150 H 52 Z"
+                    fill="#C9532B"
+                  />
+                </g>
+              </g>
 
-              {/* Three top candles + lit flames on 100% */}
-              {CANDLES.map((candle, i) => (
-                <g key={i}>
-                  <rect
-                    x={candle.x - 3}
-                    y={candle.topY}
-                    width="6"
-                    height={candle.h}
-                    rx="2"
-                    fill={
-                      candlesLit
-                        ? "var(--buttercream)"
-                        : "rgba(246, 234, 215, 0.35)"
-                    }
-                    stroke="var(--buttercream)"
-                    strokeWidth="1.6"
+              <g clipPath="url(#preloader-top-clip)">
+                <g transform={`translate(0, ${topTranslateY.toFixed(2)})`}>
+                  <rect x="74" y="94" width="132" height="60" fill="#E6A83A" />
+                  <rect x="74" y="120" width="132" height="8" fill="#F9EFE1" opacity="0.94" />
+                  <path
+                    d="M 78 108 C 90 120, 102 100, 114 112 C 126 124, 138 100, 150 112 C 162 124, 174 100, 186 112 C 194 120, 198 106, 202 108 V 94 H 78 Z"
+                    fill="#C9532B"
                   />
-                  <line
-                    x1={candle.x}
-                    y1={candle.topY}
-                    x2={candle.x}
-                    y2={candle.topY - 5}
-                    stroke="var(--buttercream)"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
+                </g>
+              </g>
+
+              {/* 3. CRISP CAKE CONTOUR & PIPED PEARLS */}
+              <g stroke="#F9EFE1" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M 52 214 V 164 C 52 156, 58 150, 66 150 H 214 C 222 150, 228 156, 228 164 V 214 Z" />
+                <path d="M 78 150 V 108 C 78 100, 84 94, 92 94 H 188 C 196 94, 202 100, 202 108 V 150" />
+                <g fill="#F9EFE1" stroke="none">
+                  <circle cx="84" cy="150" r="3.5" />
+                  <circle cx="98" cy="150" r="3.5" />
+                  <circle cx="112" cy="150" r="3.5" />
+                  <circle cx="126" cy="150" r="3.5" />
+                  <circle cx="140" cy="150" r="3.5" />
+                  <circle cx="154" cy="150" r="3.5" />
+                  <circle cx="168" cy="150" r="3.5" />
+                  <circle cx="182" cy="150" r="3.5" />
+                  <circle cx="196" cy="150" r="3.5" />
+                </g>
+              </g>
+
+              {/* 4. THREE BIRTHDAY CANDLES */}
+              <g stroke="#F9EFE1" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                <g>
+                  <rect x="103" y="64" width="9" height="30" rx="3" fill="#F9EFE1" />
+                  <path d="M 103 73 L 112 70 M 103 82 L 112 79" stroke="#C9532B" strokeWidth="2.2" />
+                  <path d="M 107.5 64 V 57" strokeWidth="2.4" />
+                </g>
+
+                <g>
+                  <path
+                    d="M 129 54 H 153 L 141 94 H 133 L 144 61 H 129 Z"
+                    fill="#E6A83A"
+                    stroke="#F9EFE1"
+                    strokeWidth="2.5"
                   />
-                  {candlesLit && (
+                  <path d="M 141 54 V 46" strokeWidth="2.6" />
+                </g>
+
+                <g>
+                  <rect x="168" y="64" width="9" height="30" rx="3" fill="#F9EFE1" />
+                  <path d="M 168 73 L 177 70 M 168 82 L 177 79" stroke="#C9532B" strokeWidth="2.2" />
+                  <path d="M 172.5 64 V 57" strokeWidth="2.4" />
+                </g>
+              </g>
+
+              {/* 5. CANDLE FLAMES & HALO GLOW (Ignite at 100%) */}
+              {candlesLit && (
+                <g>
+                  <g transform="translate(107.5, 55)">
                     <motion.g
                       initial={{ opacity: 0, scale: 0 }}
-                      animate={{
-                        opacity: 1,
-                        scale: [1, 1.08, 0.96, 1.04, 1],
-                        y: [0, -1, 0],
-                      }}
-                      transition={{
-                        delay: candle.delay,
-                        duration: 0.32,
-                        ease: [0.34, 1.56, 0.64, 1],
-                      }}
-                      style={{
-                        transformOrigin: `${candle.x}px ${candle.topY - 5}px`,
-                      }}
+                      animate={{ opacity: 1, scale: [1, 1.1, 0.96, 1.05, 1] }}
+                      transition={{ duration: 0.28, ease: [0.34, 1.56, 0.64, 1] }}
+                      style={{ transformOrigin: "0px 0px" }}
                     >
+                      <circle cx="0" cy="-9" r="18" fill="url(#preloader-flame-glow)" />
                       <path
-                        d={`M${candle.x} ${candle.topY - 19} C${candle.x + 5.5} ${candle.topY - 12}, ${candle.x + 5.5} ${candle.topY - 6}, ${candle.x} ${candle.topY - 5} C${candle.x - 5.5} ${candle.topY - 6}, ${candle.x - 5.5} ${candle.topY - 12}, ${candle.x} ${candle.topY - 19} Z`}
-                        fill="var(--halo)"
-                      />
-                      <path
-                        d={`M${candle.x} ${candle.topY - 14} C${candle.x + 2.6} ${candle.topY - 10}, ${candle.x + 2.4} ${candle.topY - 6.5}, ${candle.x} ${candle.topY - 6} C${candle.x - 2.4} ${candle.topY - 6.5}, ${candle.x - 2.6} ${candle.topY - 10}, ${candle.x} ${candle.topY - 14} Z`}
-                        fill="#FFF8E7"
+                        d="M 0 -20 C 5.5 -12, 5.5 -4, 0 -1 C -5.5 -4, -5.5 -12, 0 -20 Z"
+                        fill="url(#preloader-flame-grad)"
                       />
                     </motion.g>
-                  )}
+                  </g>
+
+                  <g transform="translate(141, 44)">
+                    <motion.g
+                      initial={{ opacity: 0, scale: 0 }}
+                      animate={{ opacity: 1, scale: [1, 1.12, 0.96, 1.06, 1] }}
+                      transition={{ delay: 0.06, duration: 0.3, ease: [0.34, 1.56, 0.64, 1] }}
+                      style={{ transformOrigin: "0px 0px" }}
+                    >
+                      <circle cx="0" cy="-11" r="24" fill="url(#preloader-flame-glow)" />
+                      <path
+                        d="M 0 -25 C 7 -15, 7 -5, 0 -1 C -7 -5, -7 -15, 0 -25 Z"
+                        fill="url(#preloader-flame-grad)"
+                      />
+                      <g stroke="#E6A83A" strokeWidth="2" strokeLinecap="round">
+                        <path d="M 0 -33 V -29" />
+                        <path d="M -13 -22 L -10 -19" />
+                        <path d="M 13 -22 L 10 -19" />
+                      </g>
+                    </motion.g>
+                  </g>
+
+                  <g transform="translate(172.5, 55)">
+                    <motion.g
+                      initial={{ opacity: 0, scale: 0 }}
+                      animate={{ opacity: 1, scale: [1, 1.1, 0.96, 1.05, 1] }}
+                      transition={{ delay: 0.12, duration: 0.28, ease: [0.34, 1.56, 0.64, 1] }}
+                      style={{ transformOrigin: "0px 0px" }}
+                    >
+                      <circle cx="0" cy="-9" r="18" fill="url(#preloader-flame-glow)" />
+                      <path
+                        d="M 0 -20 C 5.5 -12, 5.5 -4, 0 -1 C -5.5 -4, -5.5 -12, 0 -20 Z"
+                        fill="url(#preloader-flame-grad)"
+                      />
+                    </motion.g>
+                  </g>
                 </g>
-              ))}
+              )}
             </svg>
 
-            <span className="font-data text-base leading-none tracking-[0.12em] text-[var(--halo)]">
-              {candlesLit ? "CANDLES LIT · FLOOR B1" : `BAKING FLOOR B1 · ${fillPct}%`}
-            </span>
+            <div className="w-48 sm:w-56 h-1.5 rounded-full bg-[var(--buttercream)]/18 overflow-hidden">
+              <div
+                className="h-full rounded-full bg-[#E6A83A]"
+                style={{ width: `${(progress * 100).toFixed(1)}%` }}
+              />
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
