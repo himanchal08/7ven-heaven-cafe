@@ -129,8 +129,6 @@ export function LiftDoors() {
 
   if (!mounted) return null;
 
-  const pctInt = Math.round(progress * 100);
-
   // Map progress: Bottom Tier fills 0%->58%, Top Tier fills 44%->100%
   const bottomFill = Math.max(0, Math.min(1, progress / 0.58));
   const topFill = Math.max(0, Math.min(1, (progress - 0.44) / 0.56));
@@ -141,12 +139,7 @@ export function LiftDoors() {
     <div
       role="status"
       aria-label="Loading 7ven Heaven Cafe"
-      onClick={() => {
-        setProgress(1);
-        setCandlesLit(true);
-        triggerOpen(0.32);
-      }}
-      className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden cursor-pointer select-none"
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden select-none"
     >
       <div
         ref={leftDoorRef}
@@ -324,16 +317,11 @@ export function LiftDoors() {
               )}
             </svg>
 
-            <div className="flex items-center gap-3 w-52 sm:w-64">
-              <div className="flex-1 h-1.5 rounded-full bg-[var(--buttercream)]/18 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-[#E6A83A]"
-                  style={{ width: `${(progress * 100).toFixed(1)}%` }}
-                />
-              </div>
-              <span className="font-data text-xl leading-none tracking-[0.06em] text-[#E6A83A] tabular-nums min-w-[42px] text-right">
-                {pctInt}%
-              </span>
+            <div className="w-52 sm:w-64 h-1.5 rounded-full bg-[var(--buttercream)]/18 overflow-hidden">
+              <div
+                className="h-full rounded-full bg-[#E6A83A]"
+                style={{ width: `${(progress * 100).toFixed(1)}%` }}
+              />
             </div>
           </motion.div>
         )}
