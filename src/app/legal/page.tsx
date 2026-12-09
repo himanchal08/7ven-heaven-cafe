@@ -217,8 +217,8 @@ export default function LegalPage() {
                     FSSAI Registration:
                   </strong>{" "}
                   <span className="font-led text-xs text-[var(--night)]">
-                    7ven Heaven Cafe, Civil Lines, Jhansi · FSSAI Lic. No.{" "}
-                    {siteConfig.fssaiPlaceholder}
+                    7ven Heaven Cafe, Civil Lines, Jhansi · FSSAI Registered
+                    (Certificate displayed at our B1 counter)
                   </span>
                 </li>
               </ul>

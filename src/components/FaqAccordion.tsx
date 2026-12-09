@@ -27,9 +27,9 @@ export function FaqAccordion({ items }: { items: readonly FaqItem[] }) {
                 playPop();
                 setOpenIndex(isOpen ? null : idx);
               }}
-              className="group flex w-full items-center justify-between gap-4 py-5 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--night)]"
+              className="group flex w-full items-center justify-between gap-3 sm:gap-4 py-5 text-center sm:text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--night)]"
             >
-              <span className="font-shout text-xl sm:text-2xl text-[var(--night)] group-hover:text-[var(--cherry)] transition-colors">
+              <span className="flex-1 font-shout text-xl sm:text-2xl leading-[1.14] sm:leading-[1.1] text-[var(--night)] group-hover:text-[var(--cherry)] transition-colors">
                 {item.q}
               </span>
               <span
@@ -61,7 +61,7 @@ export function FaqAccordion({ items }: { items: readonly FaqItem[] }) {
                   transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <p className="pb-5 pr-12 text-sm sm:text-base text-[var(--muted-on-light)] leading-relaxed">
+                  <p className="pb-5 px-2 sm:px-0 sm:pr-12 text-center sm:text-left text-sm sm:text-base text-[var(--muted-on-light)] leading-relaxed">
                     {item.a}
                   </p>
                 </motion.div>

@@ -202,9 +202,11 @@ export function Staircase() {
           const mobileTl = gsap.timeline({
             scrollTrigger: {
               trigger: section,
-              start: "top 80%",
-              end: "bottom 55%",
-              scrub: true,
+              start: "top top",
+              end: "+=1400",
+              pin: true,
+              scrub: 0.6,
+              anticipatePin: 1,
               invalidateOnRefresh: true,
               onUpdate: (self) => {
                 const idx = Math.min(
@@ -225,22 +227,22 @@ export function Staircase() {
             mobileTl.to(
               p,
               { strokeDashoffset: 0, duration: 1, ease: "none" },
-              idx * 0.75
+              idx
             );
           });
 
           if (handrailRef.current) {
             mobileTl.to(
               handrailRef.current,
-              { strokeDashoffset: 0, duration: 4.5, ease: "none" },
-              0.2
+              { strokeDashoffset: 0, duration: 5.5, ease: "none" },
+              0.3
             );
           }
           if (doorwayRef.current) {
             mobileTl.to(
               doorwayRef.current,
-              { strokeDashoffset: 0, duration: 1, ease: "none" },
-              4.6
+              { strokeDashoffset: 0, duration: 1.2, ease: "none" },
+              5.8
             );
           }
         }
@@ -259,10 +261,10 @@ export function Staircase() {
       data-floor="07"
       data-floor-label="THE STAIRS"
       aria-label="Seven steps down to 7ven Heaven"
-      className="relative min-h-[100svh] w-full bg-[var(--buttercream)] text-[#150D18] flex items-center py-20 lg:py-12 overflow-hidden"
+      className="relative min-h-[100svh] w-full bg-[var(--buttercream)] text-[#150D18] flex items-center pt-[74px] pb-6 lg:py-12 overflow-hidden"
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-12">
-        <div className="flex flex-col sm:flex-row items-center sm:justify-between gap-2 sm:gap-4 border-b border-[#150D18]/15 pb-4 mb-8 lg:mb-10 text-center sm:text-left">
+        <div className="flex flex-col sm:flex-row items-center sm:justify-between gap-1.5 sm:gap-4 border-b border-[#150D18]/15 pb-3 lg:pb-4 mb-4 lg:mb-10 text-center sm:text-left">
           <span className="font-data text-[11px] tracking-[0.18em] text-[#150D18]/70">
             THE DESCENT · SEVEN STEPS TO B1
           </span>
@@ -286,14 +288,14 @@ export function Staircase() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-12 items-center">
           <div className="lg:col-span-7 relative">
             <svg
               viewBox="0 0 820 500"
               fill="none"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="w-full h-auto text-[#150D18]"
+              className="w-full max-h-[190px] sm:max-h-[240px] lg:max-h-none h-auto text-[#150D18]"
               role="img"
               aria-label="Architectural 7-step staircase going down to B1"
             >
@@ -396,8 +398,8 @@ export function Staircase() {
               })}
             </svg>
 
-            <div className="mt-4 lg:mt-0 lg:absolute lg:bottom-2 lg:left-2 mx-auto lg:mx-0 w-full max-w-xs lg:w-60 xl:w-64 overflow-hidden rounded-xl border border-[#150D18]/18 bg-[#150D18] shadow-[0_18px_38px_-14px_rgba(21,13,24,0.35)]">
-              <div className="relative aspect-[16/10]">
+            <div className="mt-2 lg:mt-0 lg:absolute lg:bottom-2 lg:left-2 mx-auto lg:mx-0 w-full max-w-[210px] sm:max-w-[260px] lg:w-60 xl:w-64 overflow-hidden rounded-xl border border-[#150D18]/18 bg-[#150D18] shadow-[0_18px_38px_-14px_rgba(21,13,24,0.35)]">
+              <div className="relative aspect-[16/9] lg:aspect-[16/10]">
                 <img
                   src={assets.photos.entranceStairs.src}
                   alt={assets.photos.entranceStairs.alt}
@@ -411,8 +413,8 @@ export function Staircase() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 flex flex-col justify-between gap-8 text-center lg:text-left items-center lg:items-start">
-            <div className="w-full space-y-4">
+          <div className="lg:col-span-5 flex flex-col justify-between gap-4 lg:gap-8 text-center lg:text-left items-center lg:items-start">
+            <div className="w-full space-y-2.5 lg:space-y-4">
               <div className="inline-flex items-center gap-3">
                 <span className="relative inline-flex h-6 overflow-hidden font-data text-sm tracking-[0.14em] text-[var(--cherry)]">
                   <AnimatePresence mode="wait" initial={false}>
@@ -445,24 +447,24 @@ export function Staircase() {
                 >
                   <h2
                     className="font-shout text-[#150D18] tracking-tight"
-                    style={{ fontSize: "clamp(2.8rem, 5.4vw, 4.8rem)" }}
+                    style={{ fontSize: "clamp(2.2rem, 5.4vw, 4.8rem)" }}
                   >
                     {current.stat}
                   </h2>
 
-                  <h3 className="font-whisper text-2xl sm:text-3xl text-[#150D18]/90">
+                  <h3 className="font-whisper text-xl sm:text-3xl text-[#150D18]/90">
                     {current.title}
                   </h3>
 
-                  <p className="text-sm sm:text-base text-[#150D18]/72 leading-relaxed max-w-md mx-auto lg:mx-0">
+                  <p className="text-xs sm:text-base text-[#150D18]/72 leading-relaxed max-w-md mx-auto lg:mx-0">
                     {current.body}
                   </p>
                 </motion.div>
               </AnimatePresence>
             </div>
 
-            <div className="w-full pt-5 border-t border-[#150D18]/15">
-              <div className="flex items-center justify-between mb-3">
+            <div className="w-full pt-3 lg:pt-5 border-t border-[#150D18]/15">
+              <div className="flex items-center justify-center lg:justify-between mb-2 lg:mb-3">
                 <p className="font-data text-[10px] tracking-[0.16em] text-[#150D18]/50">
                   SELECT STEP OR SCROLL ↓
                 </p>

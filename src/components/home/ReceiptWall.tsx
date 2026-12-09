@@ -34,9 +34,14 @@ export function ReceiptWall() {
   const [rating, setRating] = useState("4.8");
 
   useEffect(() => {
-    setCanDrag(
-      window.matchMedia("(pointer: fine) and (min-width: 768px)").matches
-    );
+    const mq = window.matchMedia("(pointer: fine) and (min-width: 768px)");
+    const sync = () => {
+      setCanDrag(mq.matches);
+      setResetKey((k) => k + 1);
+    };
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
   }, []);
 
   useEffect(() => {
@@ -57,20 +62,6 @@ export function ReceiptWall() {
           once: true,
         },
       });
-
-      gsap.from("[data-receipt-card]", {
-        y: 28,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.08,
-        ease: "power3.out",
-        clearProps: "opacity",
-        scrollTrigger: {
-          trigger: "[data-receipt-board]",
-          start: "top 84%",
-          once: true,
-        },
-      });
     }, section);
 
     return () => ctx.revert();
@@ -83,9 +74,9 @@ export function ReceiptWall() {
       data-floor="02"
       data-floor-label="RECEIPT WALL"
       aria-label="Reviews from Jhansi"
-      className="relative bg-[var(--buttercream)] text-[#150D18] py-20 md:py-28 border-t border-[var(--line-light)] overflow-hidden"
+      className="relative bg-[var(--buttercream)] text-[#150D18] py-16 md:py-28 border-t border-[var(--line-light)] overflow-x-clip"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12 space-y-12">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12 space-y-10 md:space-y-12">
         <div className="flex flex-col md:flex-row items-center md:items-end justify-between gap-5 md:gap-6 border-b border-[var(--line-light)] pb-6 text-center md:text-left">
           <div className="space-y-2">
             <span className="inline-flex items-center gap-2 rounded-full bg-[#150D18] px-3.5 py-1 font-data text-[11px] tracking-[0.16em] text-[var(--halo)]">
@@ -124,16 +115,15 @@ export function ReceiptWall() {
 
         <div
           ref={boardRef}
-          data-receipt-board
           key={resetKey}
-          className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 py-4"
+          className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 lg:gap-7 py-2 md:py-4"
         >
           {siteConfig.testimonials.slice(0, 5).map((t, idx) => {
             const meta = RECEIPT_META[idx % RECEIPT_META.length];
+            const cardRot = canDrag && !prefersReduced ? meta.rot : 0;
             return (
               <motion.article
                 key={`${t.author}-${resetKey}`}
-                data-receipt-card
                 data-cursor="drag"
                 drag={canDrag && !prefersReduced}
                 dragConstraints={boardRef}
@@ -144,8 +134,19 @@ export function ReceiptWall() {
                     : undefined
                 }
                 whileDrag={{ scale: 1.05, rotate: 0, zIndex: 40 }}
-                initial={{ rotate: canDrag && !prefersReduced ? meta.rot : 0 }}
-                transition={{ type: "spring", stiffness: 320, damping: 24 }}
+                initial={
+                  prefersReduced
+                    ? { opacity: 1, y: 0, rotate: cardRot }
+                    : { opacity: 0, y: 24, rotate: cardRot }
+                }
+                whileInView={{ opacity: 1, y: 0, rotate: cardRot }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  type: "spring",
+                  stiffness: 280,
+                  damping: 24,
+                  delay: canDrag ? idx * 0.05 : 0,
+                }}
                 className={`relative flex flex-col justify-between gap-6 rounded-sm border p-6 shadow-[0_18px_36px_-14px_rgba(21,13,24,0.22)] text-center md:text-left select-none ${
                   canDrag ? "cursor-grab active:cursor-grabbing" : ""
                 } ${TONE_CLASSES[meta.tone]}`}
@@ -179,7 +180,6 @@ export function ReceiptWall() {
 
           <motion.figure
             key={`team-polaroid-${resetKey}`}
-            data-receipt-card
             data-cursor="drag"
             drag={canDrag && !prefersReduced}
             dragConstraints={boardRef}
@@ -190,8 +190,14 @@ export function ReceiptWall() {
                 : undefined
             }
             whileDrag={{ scale: 1.05, rotate: 0, zIndex: 40 }}
-            initial={{ rotate: canDrag && !prefersReduced ? 2.4 : 0 }}
-            transition={{ type: "spring", stiffness: 320, damping: 24 }}
+            initial={
+              prefersReduced
+                ? { opacity: 1, y: 0, rotate: canDrag ? 2.4 : 0 }
+                : { opacity: 0, y: 24, rotate: canDrag ? 2.4 : 0 }
+            }
+            whileInView={{ opacity: 1, y: 0, rotate: canDrag ? 2.4 : 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ type: "spring", stiffness: 280, damping: 24 }}
             className={`relative flex flex-col justify-between bg-[#FFFDF8] border border-[#150D18]/20 p-3.5 pb-5 shadow-[0_20px_38px_-14px_rgba(21,13,24,0.28)] select-none ${
               canDrag ? "cursor-grab active:cursor-grabbing" : ""
             }`}
