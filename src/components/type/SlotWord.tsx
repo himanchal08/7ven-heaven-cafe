@@ -27,7 +27,7 @@ export function SlotWord({
 
   return (
     <span
-      className={`relative inline-flex items-center justify-center overflow-hidden rounded-lg border border-[var(--cherry)]/35 bg-[var(--cherry)]/12 px-4 sm:px-6 py-1 sm:py-1.5 text-[var(--cherry)] align-baseline ${className}`}
+      className={`relative inline-flex items-center justify-center overflow-hidden rounded-xl border border-[var(--cherry)]/40 bg-[var(--cherry)]/14 px-4 sm:px-6 py-1.5 sm:py-2 text-[var(--cherry)] align-baseline ${className}`}
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
@@ -36,7 +36,7 @@ export function SlotWord({
           animate={{ y: "0%", opacity: 1 }}
           exit={prefersReduced ? undefined : { y: "-95%", opacity: 0 }}
           transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
-          className="font-shout inline-block whitespace-nowrap"
+          className="font-display inline-block whitespace-nowrap leading-[1.12]"
         >
           {words[idx]}
         </motion.span>

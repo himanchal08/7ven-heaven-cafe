@@ -193,8 +193,8 @@ export function Footer({ showGame = true }: FooterProps) {
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-5">
                 <h2
-                  className="font-shout candle-glow-text text-[var(--buttercream)] leading-[1.02]"
-                  style={{ fontSize: "clamp(3rem, 5.6vw, 5.2rem)" }}
+                  className="font-display candle-glow-text text-[var(--buttercream)] leading-[1.06]"
+                  style={{ fontSize: "clamp(2.35rem, 4.6vw, 4.35rem)" }}
                 >
                   YOU HAVE
                   <br />
@@ -202,10 +202,10 @@ export function Footer({ showGame = true }: FooterProps) {
                 </h2>
 
                 <div className="inline-flex flex-col items-center justify-center rounded-lg border border-[var(--halo)]/35 bg-[#0B060D] px-4 py-2.5 shadow-[inset_0_2px_8px_rgba(0,0,0,0.85),0_0_24px_rgba(255,194,61,0.2)]">
-                  <span className="font-data text-[9px] tracking-[0.2em] text-[var(--buttercream)]/60">
+                  <span className="font-data text-sm leading-none tracking-[0.12em] text-[var(--buttercream)]/65">
                     FLOOR
                   </span>
-                  <span className="font-data text-2xl sm:text-3xl leading-none text-[var(--halo)] [text-shadow:0_0_14px_rgba(255,194,61,0.5)]">
+                  <span className="font-data text-3xl sm:text-4xl leading-none text-[var(--halo)] [text-shadow:0_0_14px_rgba(255,194,61,0.5)]">
                     B1
                   </span>
                 </div>
@@ -218,7 +218,7 @@ export function Footer({ showGame = true }: FooterProps) {
                   viewBox="0 0 26 22"
                   fill="none"
                   aria-hidden="true"
-                  className="shrink-0 mt-0.5 hidden sm:block"
+                  className="shrink-0 mt-1 hidden sm:block"
                 >
                   <path
                     d="M23 18 C14 17, 9 13, 6 4"
@@ -234,7 +234,7 @@ export function Footer({ showGame = true }: FooterProps) {
                     strokeLinejoin="round"
                   />
                 </svg>
-                <p className="font-scribble text-lg sm:text-xl leading-snug -rotate-1 text-[var(--halo)]/95">
+                <p className="font-scribble text-xl sm:text-2xl leading-[1.3] -rotate-1 text-[var(--halo)]/95">
                   You&apos;ve reached the bottom.
                   <br className="hidden sm:inline" /> Welcome to heaven.
                 </p>
@@ -257,22 +257,22 @@ export function Footer({ showGame = true }: FooterProps) {
               <StackACakeGame />
             ) : (
               <div className="rounded-xl border border-[var(--line-dark)] bg-[#100913]/90 p-6 sm:p-8 space-y-4 text-center lg:text-left">
-                <span className="font-data text-[11px] tracking-[0.18em] text-[var(--halo)]">
+                <span className="font-data text-lg leading-none tracking-[0.08em] text-[var(--halo)]">
                   OPEN DAILY · 10:00 AM - 12:00 AM
                 </span>
-                <p className="font-whisper text-3xl text-[var(--buttercream)]">
+                <h3 className="text-[var(--buttercream)]">
                   100% eggless bakes, glowing till midnight.
-                </p>
-                <p className="text-sm text-[var(--muted-on-dark)] leading-relaxed">
+                </h3>
+                <p className="text-prose-dark">
                   Drop by Civil Lines opposite Pramod Petrol Pump, or play
                   Stack-a-Cake on the home page to unlock a secret counter code.
                 </p>
                 <div className="pt-1">
                   <Link
                     href="/#order-cake"
-                    className="inline-flex items-center gap-2 font-data text-xs tracking-[0.14em] text-[var(--halo)] hover:underline underline-offset-4"
+                    className="link-icing text-base text-[var(--buttercream)]"
                   >
-                    BUILD A CUSTOM CAKE →
+                    Build a custom cake →
                   </Link>
                 </div>
               </div>
@@ -289,29 +289,29 @@ export function Footer({ showGame = true }: FooterProps) {
           />
 
           <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--line-dark)] text-center md:text-left">
-            <div className="px-5 sm:px-8 lg:px-12 py-8 space-y-2.5">
-              <p className="font-data text-[10px] tracking-[0.2em] text-[var(--buttercream)]/50">
+            <div className="px-5 sm:px-8 lg:px-12 py-8 space-y-3">
+              <p className="font-data text-base leading-none tracking-[0.12em] text-[var(--buttercream)]/55">
                 THE CAFÉ
               </p>
-              <address className="not-italic font-data text-xs leading-relaxed tracking-[0.08em] text-[var(--buttercream)]/90 space-y-0.5">
-                <p>1081, SEMI BASEMENT</p>
-                <p>OPPOSITE PRAMOD PETROL PUMP</p>
-                <p>CIVIL LINES, JHANSI, UP 284001</p>
+              <address className="not-italic font-body text-[15px] font-semibold leading-[1.65] text-[var(--buttercream)]/88 space-y-0.5">
+                <p className="text-[15px] leading-[1.6]">1081, Semi Basement</p>
+                <p className="text-[15px] leading-[1.6]">Opposite Pramod Petrol Pump</p>
+                <p className="text-[15px] leading-[1.6]">Civil Lines, Jhansi, UP 284001</p>
               </address>
             </div>
 
-            <div className="px-5 sm:px-8 lg:px-12 py-8 space-y-2.5">
-              <p className="font-data text-[10px] tracking-[0.2em] text-[var(--buttercream)]/50">
+            <div className="px-5 sm:px-8 lg:px-12 py-8 space-y-3">
+              <p className="font-data text-base leading-none tracking-[0.12em] text-[var(--buttercream)]/55">
                 GET IN TOUCH
               </p>
-              <div className="flex flex-col items-center md:items-start gap-2 font-data text-xs tracking-[0.08em]">
+              <div className="flex flex-col items-center md:items-start gap-2.5">
                 <button
                   type="button"
                   onClick={handleCopyPhone}
-                  className="inline-flex items-center gap-2 text-[var(--buttercream)] hover:text-[var(--halo)] transition-colors cursor-pointer"
+                  className="link-copy"
                 >
                   <span>{siteConfig.contact.phoneInternational}</span>
-                  <Copy className="w-3.5 h-3.5 text-[var(--halo)]" />
+                  <Copy className="link-copy-icon w-4 h-4 text-[var(--halo)]" />
                 </button>
                 <a
                   href={siteConfig.contact.whatsappPrefill(
@@ -319,42 +319,48 @@ export function Footer({ showGame = true }: FooterProps) {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[var(--buttercream)]/75 hover:text-[var(--halo)] transition-colors"
+                  className="link-footer"
                 >
-                  WhatsApp Counter →
+                  <span>WhatsApp Counter</span>
+                  <span aria-hidden="true" className="link-footer-ext">
+                    ↗
+                  </span>
                 </a>
                 <a
                   href={siteConfig.contact.swiggyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[var(--buttercream)]/75 hover:text-[var(--halo)] transition-colors"
+                  className="link-footer"
                 >
-                  Order on Swiggy →
+                  <span>Order on Swiggy</span>
+                  <span aria-hidden="true" className="link-footer-ext">
+                    ↗
+                  </span>
                 </a>
               </div>
             </div>
 
-            <div className="px-5 sm:px-8 lg:px-12 py-8 space-y-2.5">
-              <p className="font-data text-[10px] tracking-[0.2em] text-[var(--buttercream)]/50">
+            <div className="px-5 sm:px-8 lg:px-12 py-8 space-y-3">
+              <p className="font-data text-base leading-none tracking-[0.12em] text-[var(--buttercream)]/55">
                 NAVIGATION
               </p>
               <nav
                 aria-label="Footer navigation"
-                className="flex flex-wrap items-center justify-center md:justify-start gap-x-2.5 gap-y-2 font-data text-xs tracking-[0.12em]"
+                className="flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-2"
               >
                 {NAV_LINKS.map((item, idx) => (
                   <React.Fragment key={item.href}>
                     <Link
                       href={item.href}
                       onClick={() => playPop()}
-                      className="relative py-0.5 text-[var(--buttercream)]/85 hover:text-[var(--halo)] transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:w-full after:bg-[var(--halo)] after:scale-x-0 after:origin-left after:transition-transform after:duration-300 hover:after:scale-x-100"
+                      className="link-footer"
                     >
                       {item.label}
                     </Link>
                     {idx < NAV_LINKS.length - 1 && (
                       <span
                         aria-hidden="true"
-                        className="text-[var(--buttercream)]/30"
+                        className="text-[var(--buttercream)]/30 select-none"
                       >
                         /
                       </span>
@@ -373,13 +379,13 @@ export function Footer({ showGame = true }: FooterProps) {
           <Link
             href="/"
             aria-label="7ven Heaven Cafe"
-            className="inline-flex w-[96vw] max-w-[1380px] items-center justify-center font-shout candle-glow-text text-[var(--buttercream)] leading-[0.84] tracking-[-0.02em]"
-            style={{ fontSize: "clamp(3.2rem, 15.2vw, 13.5rem)" }}
+            className="inline-flex w-[96vw] max-w-[1380px] items-center justify-center font-display candle-glow-text text-[var(--buttercream)] leading-[1.04] tracking-[-0.01em]"
+            style={{ fontSize: "clamp(2.3rem, 10.2vw, 9.4rem)" }}
           >
             {WORDMARK_CHARS.map((ch, idx) => (
               <span
                 key={`${ch}-${idx}`}
-                className="inline-block overflow-hidden pt-4 pb-1 -mt-4 -mb-1"
+                className="inline-block overflow-hidden pt-5 pb-2 -mt-5 -mb-2"
               >
                 <span
                   ref={(el) => {
@@ -396,7 +402,7 @@ export function Footer({ showGame = true }: FooterProps) {
       </div>
 
       <div className="border-t border-[var(--line-dark)] px-5 py-4 text-center">
-        <p className="font-data text-[10px] sm:text-[11px] tracking-[0.16em] text-[var(--buttercream)]/55">
+        <p className="font-data text-base sm:text-lg leading-snug tracking-[0.08em] text-[var(--buttercream)]/60">
           EST. 2018 · 100% EGGLESS · OPEN DAILY 10 AM - 12 AM · CIVIL LINES, JHANSI · ALL RIGHTS RESERVED
         </p>
       </div>

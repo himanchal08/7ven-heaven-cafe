@@ -576,19 +576,19 @@ export function StackACakeGame() {
       className="rounded-xl border border-[var(--line-dark)] bg-[#100913]/95 overflow-hidden focus-visible:outline-1 focus-visible:outline-[var(--halo)]"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line-dark)] px-4 sm:px-5 py-3">
-        <span className="font-data text-xs tracking-[0.16em] text-[var(--buttercream)]">
+        <span className="font-data text-xl leading-none tracking-[0.08em] text-[var(--buttercream)]">
           STACK-A-CAKE
         </span>
-        <div className="flex items-center gap-4 font-data text-[11px] tracking-[0.12em] text-[var(--buttercream)]/75">
+        <div className="flex items-center gap-4 font-data text-lg leading-none tracking-[0.08em] text-[var(--buttercream)]/80">
           <span>
             SCORE:{" "}
-            <strong className="text-[var(--halo)]">
+            <strong className="font-normal text-[var(--halo)]">
               {String(score).padStart(2, "0")}
             </strong>
           </span>
           <span>
             HIGH SCORE:{" "}
-            <strong className="text-[var(--buttercream)]">
+            <strong className="font-normal text-[var(--buttercream)]">
               {String(best).padStart(2, "0")}
             </strong>
           </span>
@@ -609,9 +609,9 @@ export function StackACakeGame() {
           aria-hidden="true"
           className="pointer-events-none hidden sm:flex items-center gap-2 absolute right-4 top-6 z-10 text-[var(--halo)] -rotate-3"
         >
-          <div className="text-right font-scribble text-base leading-[1.35]">
-            <p>SCORE 7+ →</p>
-            <p className="underline decoration-[var(--halo)]/70 underline-offset-4">
+          <div className="text-right font-scribble text-xl leading-[1.25]">
+            <p className="font-scribble text-xl leading-[1.25]">SCORE 7+ →</p>
+            <p className="font-scribble text-xl leading-[1.25] underline decoration-[var(--halo)]/70 underline-offset-4">
               {unlockedCode ? "CODE: STACK7" : "SECRET CODE"}
             </p>
           </div>
@@ -630,16 +630,16 @@ export function StackACakeGame() {
         </div>
 
         {perfectFlash && (
-          <div className="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 z-20 rounded-full bg-[var(--halo)] px-3 py-1 font-data text-[10px] tracking-[0.14em] text-[#150D18]">
+          <div className="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 z-20 rounded-full bg-[var(--halo)] px-3.5 py-1 font-data text-lg leading-none tracking-[0.08em] text-[#150D18]">
             PERFECT SNAP!
           </div>
         )}
 
         {status !== "playing" && (
-          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#100913]/72 backdrop-blur-[2px] p-4 text-center">
+          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3.5 bg-[#100913]/72 backdrop-blur-[2px] p-4 text-center">
             {status === "gameover" ? (
               <>
-                <p className="font-shout text-2xl sm:text-3xl text-[var(--buttercream)]">
+                <p className="font-display text-2xl sm:text-3xl leading-[1.15] text-[var(--buttercream)]">
                   {score >= 7
                     ? `7+ MASTER! ${score} TIERS`
                     : `${failReason || "CAKE TOPPLED"} · ${score} TIERS`}
@@ -650,15 +650,15 @@ export function StackACakeGame() {
                     e.stopPropagation();
                     startGame();
                   }}
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--cherry)] px-5 py-2 font-data text-xs tracking-[0.12em] text-[var(--buttercream)] hover:bg-[var(--buttercream)] hover:text-[#150D18] transition-colors cursor-pointer"
+                  className="btn-cherry-icing px-5 py-2 text-sm"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  PLAY AGAIN
+                  <span>Play again</span>
                 </button>
               </>
             ) : (
               <>
-                <p className="font-scribble text-xl sm:text-2xl text-[var(--halo)]">
+                <p className="font-scribble text-2xl sm:text-[1.7rem] leading-[1.25] text-[var(--halo)]">
                   Stack 7 tiers to light the golden candle
                 </p>
                 <button
@@ -667,9 +667,9 @@ export function StackACakeGame() {
                     e.stopPropagation();
                     startGame();
                   }}
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--cherry)] px-5 py-2 font-data text-xs tracking-[0.12em] text-[var(--buttercream)] hover:bg-[var(--buttercream)] hover:text-[#150D18] transition-colors cursor-pointer"
+                  className="btn-cherry-icing px-5 py-2 text-sm"
                 >
-                  DROP LAYER [SPACE] ↓
+                  <span>Drop layer [Space] ↓</span>
                 </button>
               </>
             )}
@@ -677,7 +677,7 @@ export function StackACakeGame() {
         )}
 
         {status === "playing" && (
-          <div className="pointer-events-none absolute bottom-3 left-3 z-10 rounded border border-[var(--line-dark)] bg-[#150D18]/85 px-3 py-1 font-data text-[10px] tracking-[0.12em] text-[var(--buttercream)]/80">
+          <div className="pointer-events-none absolute bottom-3 left-3 z-10 rounded border border-[var(--line-dark)] bg-[#150D18]/85 px-3 py-1 font-data text-base leading-none tracking-[0.08em] text-[var(--buttercream)]/85">
             DROP LAYER [SPACE] ↓
           </div>
         )}
@@ -685,22 +685,22 @@ export function StackACakeGame() {
 
       {unlockedCode && (
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-[var(--halo)]/30 bg-[#18101C] px-4 sm:px-5 py-3 text-center sm:text-left">
-          <p className="text-xs text-[var(--buttercream)]/85">
+          <p className="text-caption text-[var(--buttercream)]/88">
             Show at Civil Lines counter for a sweet surprise
           </p>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={copyCode}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--halo)] px-3.5 py-1 font-data text-[11px] font-semibold tracking-[0.12em] text-[#150D18] hover:bg-[var(--buttercream)] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--halo)] px-3.5 py-1 font-data text-lg leading-none tracking-[0.08em] text-[#150D18] hover:bg-[var(--buttercream)] transition-colors cursor-pointer"
             >
               <span>STACK7</span>
-              <Copy className="w-3 h-3" />
+              <Copy className="w-3.5 h-3.5" />
             </button>
             <button
               type="button"
               onClick={startGame}
-              className="inline-flex items-center gap-1 rounded-full border border-[var(--line-dark)] px-3 py-1 font-data text-[10px] tracking-[0.1em] text-[var(--buttercream)]/80 hover:border-[var(--halo)] hover:text-[var(--halo)] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-full border border-[var(--line-dark)] px-3 py-1 font-data text-base leading-none tracking-[0.06em] text-[var(--buttercream)]/80 hover:border-[var(--halo)] hover:text-[var(--halo)] transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3 h-3" />
               Play again

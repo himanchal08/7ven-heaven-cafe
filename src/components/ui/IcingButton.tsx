@@ -29,7 +29,7 @@ type LinkProps = BaseProps & {
 };
 
 const VARIANT_CLASSES: Record<Variant, string> = {
-  cherry: "icing-btn icing-btn-cherry",
+  cherry: "btn-cherry-icing",
   "ghost-dark": "icing-btn icing-btn-ghost-dark",
   "ghost-light": "icing-btn icing-btn-ghost-light",
 };

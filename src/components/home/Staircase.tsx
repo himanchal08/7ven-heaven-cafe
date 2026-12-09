@@ -261,16 +261,16 @@ export function Staircase() {
       data-floor="07"
       data-floor-label="THE STAIRS"
       aria-label="Seven steps down to 7ven Heaven"
-      className="relative min-h-[100svh] w-full bg-[var(--buttercream)] text-[#150D18] flex items-center pt-[74px] pb-6 lg:py-12 overflow-hidden"
+      className="surface-light relative min-h-[100svh] w-full bg-[var(--buttercream)] text-[#150D18] flex items-center pt-[74px] pb-6 lg:py-12 overflow-hidden"
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-12">
         <div className="flex flex-col sm:flex-row items-center sm:justify-between gap-1.5 sm:gap-4 border-b border-[#150D18]/15 pb-3 lg:pb-4 mb-4 lg:mb-10 text-center sm:text-left">
-          <span className="font-data text-[11px] tracking-[0.18em] text-[#150D18]/70">
+          <span className="font-data text-lg sm:text-xl leading-none tracking-[0.08em] text-[#150D18]/75">
             THE DESCENT · SEVEN STEPS TO B1
           </span>
-          <div className="inline-flex items-center gap-1.5 font-data text-[11px] tracking-[0.18em] text-[var(--cherry)]">
+          <div className="inline-flex items-center gap-1.5 font-data text-lg sm:text-xl leading-none tracking-[0.08em] text-[var(--cherry)]">
             <span>STEP</span>
-            <span className="relative inline-flex h-4 w-[2ch] overflow-hidden justify-center">
+            <span className="relative inline-flex h-5 w-[2ch] overflow-hidden justify-center items-center">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
                   key={current.floor}
@@ -406,7 +406,7 @@ export function Staircase() {
                   loading="lazy"
                   className="h-full w-full object-cover"
                 />
-                <span className="absolute bottom-2 left-2 rounded bg-[#150D18]/88 px-2 py-0.5 font-data text-[9px] tracking-[0.14em] text-[var(--halo)]">
+                <span className="absolute bottom-2 left-2 rounded bg-[#150D18]/88 px-2.5 py-0.5 font-data text-base leading-none tracking-[0.06em] text-[var(--halo)]">
                   B1 · SHIVPURI RD
                 </span>
               </div>
@@ -416,7 +416,7 @@ export function Staircase() {
           <div className="lg:col-span-5 flex flex-col justify-between gap-4 lg:gap-8 text-center lg:text-left items-center lg:items-start">
             <div className="w-full space-y-2.5 lg:space-y-4">
               <div className="inline-flex items-center gap-3">
-                <span className="relative inline-flex h-6 overflow-hidden font-data text-sm tracking-[0.14em] text-[var(--cherry)]">
+                <span className="relative inline-flex h-7 overflow-hidden items-center font-data text-2xl leading-none tracking-[0.08em] text-[var(--cherry)]">
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.span
                       key={current.floor}
@@ -424,14 +424,14 @@ export function Staircase() {
                       animate={{ y: 0, opacity: 1 }}
                       exit={prefersReduced ? undefined : { y: -18, opacity: 0 }}
                       transition={{ duration: 0.22 }}
-                      className="block leading-6"
+                      className="block leading-none"
                     >
                       {current.floor}
                     </motion.span>
                   </AnimatePresence>
                 </span>
                 <span aria-hidden="true" className="h-px w-6 bg-[#150D18]/25" />
-                <span className="font-data text-[11px] uppercase tracking-[0.18em] text-[#150D18]/60">
+                <span className="font-data text-lg leading-none uppercase tracking-[0.08em] text-[#150D18]/65">
                   {current.note}
                 </span>
               </div>
@@ -443,20 +443,20 @@ export function Staircase() {
                   animate={{ y: 0, opacity: 1 }}
                   exit={prefersReduced ? undefined : { y: -10, opacity: 0 }}
                   transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-                  className="space-y-3"
+                  className="space-y-3.5"
                 >
                   <h2
-                    className="font-shout text-[#150D18] tracking-tight"
-                    style={{ fontSize: "clamp(2.2rem, 5.4vw, 4.8rem)" }}
+                    className="font-display text-[#150D18] leading-[1.08]"
+                    style={{ fontSize: "clamp(1.85rem, 3.9vw, 3.4rem)" }}
                   >
                     {current.stat}
                   </h2>
 
-                  <h3 className="font-whisper text-xl sm:text-3xl text-[#150D18]/90">
+                  <h3 className="font-display text-lg sm:text-2xl font-medium leading-[1.24] text-[var(--cherry)]">
                     {current.title}
                   </h3>
 
-                  <p className="text-xs sm:text-base text-[#150D18]/72 leading-relaxed max-w-md mx-auto lg:mx-0">
+                  <p className="text-sm sm:text-base text-prose-light leading-[1.72] max-w-md mx-auto lg:mx-0">
                     {current.body}
                   </p>
                 </motion.div>
@@ -465,7 +465,7 @@ export function Staircase() {
 
             <div className="w-full pt-3 lg:pt-5 border-t border-[#150D18]/15">
               <div className="flex items-center justify-center lg:justify-between mb-2 lg:mb-3">
-                <p className="font-data text-[10px] tracking-[0.16em] text-[#150D18]/50">
+                <p className="font-data text-base leading-none tracking-[0.08em] text-[#150D18]/55">
                   SELECT STEP OR SCROLL ↓
                 </p>
               </div>
@@ -481,9 +481,9 @@ export function Staircase() {
                         setActiveIdx(idx);
                         setCurrentFloor(step.floor, step.stat);
                       }}
-                      className={`h-8 min-w-[40px] border-b-2 px-2 font-data text-xs tracking-[0.08em] transition-all cursor-pointer ${
+                      className={`h-9 min-w-[44px] border-b-2 px-2 font-data text-xl leading-none tracking-[0.06em] transition-all cursor-pointer ${
                         active
-                          ? "border-[var(--cherry)] text-[#150D18] font-semibold"
+                          ? "border-[var(--cherry)] text-[#150D18]"
                           : "border-transparent text-[#150D18]/45 hover:border-[#150D18]/30 hover:text-[#150D18]"
                       }`}
                     >

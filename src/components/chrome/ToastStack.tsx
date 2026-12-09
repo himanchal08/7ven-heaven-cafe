@@ -21,7 +21,7 @@ export function ToastStack() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.96 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="rounded-lg border border-[var(--halo)]/45 bg-[var(--night-deep)]/95 px-4 py-2.5 font-led text-xs text-[var(--buttercream)] shadow-xl backdrop-blur-md"
+            className="rounded-lg border border-[var(--halo)]/45 bg-[var(--night-deep)]/95 px-4 py-2.5 font-data text-lg leading-snug text-[var(--buttercream)] shadow-xl backdrop-blur-md"
           >
             {toast.message}
           </motion.div>

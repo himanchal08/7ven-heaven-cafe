@@ -60,7 +60,9 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-50 h-[64px] md:h-[72px] transition-[background-color,border-color,color] duration-300 ${headerSurface}`}
+        className={`fixed top-0 inset-x-0 z-50 h-[64px] md:h-[72px] transition-[background-color,border-color,color] duration-300 ${
+          isLightMode ? "surface-light " : ""
+        }${headerSurface}`}
       >
         <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-2 sm:gap-4 px-4 sm:px-6 lg:px-10">
           <Link
@@ -98,23 +100,17 @@ export function Navbar() {
                     href={item.href}
                     onClick={() => playPop()}
                     aria-current={active ? "page" : undefined}
-                    className={`relative font-data text-[11px] lg:text-xs tracking-[0.18em] transition-colors ${
+                    className={`link-nav ${
                       active
                         ? isLightMode
                           ? "text-[var(--cherry)]"
                           : "text-[var(--halo)]"
                         : isLightMode
-                          ? "text-[#150D18]/80 hover:text-[#150D18]"
-                          : "text-[var(--buttercream)]/85 hover:text-[var(--halo)]"
+                          ? "text-[#150D18]/85 hover:text-[#150D18]"
+                          : "text-[var(--buttercream)]/88 hover:text-[var(--halo)]"
                     }`}
                   >
                     {item.label}
-                    {active && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute -bottom-1.5 left-0 right-0 h-[1.5px] bg-[var(--cherry)]"
-                      />
-                    )}
                   </Link>
                 );
               })}
@@ -155,21 +151,25 @@ export function Navbar() {
             </button>
 
             <div
-              className={`hidden xl:inline-flex items-center gap-2 rounded-[4px] border px-3 py-1.5 font-data text-[11px] tracking-[0.1em] transition-colors ${
+              className={`hidden xl:inline-flex items-center gap-2 rounded-[6px] border px-3 py-1.5 font-data text-[1.125rem] leading-none tracking-[0.06em] transition-colors ${
                 isLightMode
-                  ? "border-[var(--line-light)] bg-[#150D18]/[0.04] text-[#150D18]/85"
-                  : "border-[var(--line-dark)] bg-white/[0.03] text-[var(--buttercream)]/85"
+                  ? "border-[var(--line-light)] bg-[#150D18]/[0.04] text-[#150D18]/88"
+                  : "border-[var(--line-dark)] bg-white/[0.03] text-[var(--buttercream)]/90"
               }`}
             >
               {clock.isLastCall && (
                 <span
                   aria-hidden="true"
-                  className="candle-flicker inline-block text-xs leading-none"
+                  className="candle-flicker inline-block text-sm leading-none"
                 >
                   🕯️
                 </span>
               )}
-              <span className={clock.isLastCall ? "text-[var(--halo)]" : ""}>
+              <span
+                className={`leading-none ${
+                  clock.isLastCall ? "text-[var(--halo)]" : ""
+                }`}
+              >
                 {clock.countdownText}
               </span>
             </div>
@@ -179,7 +179,7 @@ export function Navbar() {
                 type="button"
                 onClick={() => scrollToTarget("#order-cake", -72)}
                 variant="cherry"
-                className="px-3.5 sm:px-5 py-2 text-xs sm:text-[13px] whitespace-nowrap"
+                className="px-4 sm:px-5 py-2 text-xs sm:text-sm whitespace-nowrap"
               >
                 <span>Order a cake</span>
                 <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.5} />
@@ -188,7 +188,7 @@ export function Navbar() {
               <IcingButton
                 href="/#order-cake"
                 variant="cherry"
-                className="px-3.5 sm:px-5 py-2 text-xs sm:text-[13px] whitespace-nowrap"
+                className="px-4 sm:px-5 py-2 text-xs sm:text-sm whitespace-nowrap"
               >
                 <span>Order a cake</span>
                 <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.5} />

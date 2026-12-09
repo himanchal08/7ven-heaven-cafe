@@ -130,7 +130,7 @@ export function LiftMenuOverlay({
               onClose();
             }}
             aria-label="Close lift floor directory"
-            className="fixed top-4 right-4 sm:top-5 sm:right-8 inline-flex items-center gap-2 rounded-md border border-[var(--line-dark)] bg-[#150D18]/90 px-3 py-1.5 font-data text-[11px] tracking-[0.14em] text-[var(--buttercream)]/85 hover:border-[var(--halo)] hover:text-[var(--halo)] transition-colors cursor-pointer"
+            className="fixed top-4 right-4 sm:top-5 sm:right-8 inline-flex items-center gap-2 rounded-md border border-[var(--line-dark)] bg-[#150D18]/90 px-3.5 py-1.5 font-data text-lg leading-none tracking-[0.08em] text-[var(--buttercream)]/85 hover:border-[var(--halo)] hover:text-[var(--halo)] transition-colors cursor-pointer"
           >
             <span>ESC</span>
             <X className="w-3.5 h-3.5" />
@@ -185,7 +185,7 @@ export function LiftMenuOverlay({
                             playLiftDing();
                             onClose();
                           }}
-                          className={`group relative flex items-center justify-center gap-3.5 px-5 py-4 font-data text-lg sm:text-2xl tracking-[0.14em] text-[var(--halo)] transition-all focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--halo)] ${
+                          className={`group relative flex items-center justify-center gap-4 px-5 py-4 font-data text-2xl sm:text-3xl leading-none tracking-[0.08em] text-[var(--halo)] transition-all ${
                             isActive
                               ? "border border-[var(--line-dark)] bg-white/[0.03] [text-shadow:0_0_16px_rgba(255,194,61,0.4)]"
                               : "border border-transparent hover:bg-white/[0.025] hover:[text-shadow:0_0_14px_rgba(255,194,61,0.35)]"
@@ -238,7 +238,7 @@ export function LiftMenuOverlay({
                     strokeLinejoin="round"
                   />
                 </svg>
-                <span className="font-scribble text-base sm:text-lg -rotate-3 text-[var(--halo)]/90">
+                <span className="font-scribble text-xl sm:text-2xl -rotate-3 text-[var(--halo)]/90">
                   press any floor
                 </span>
               </div>
@@ -252,7 +252,7 @@ export function LiftMenuOverlay({
                 const next = toggleSound();
                 showToast(next ? "Sound ON · Lift chimes active" : "Sound muted");
               }}
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--line-dark)] bg-[#150D18]/90 px-4 py-2 font-data text-[11px] tracking-[0.12em] text-[var(--buttercream)] hover:border-[var(--halo)] cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--line-dark)] bg-[#150D18]/90 px-4 py-2 font-data text-lg leading-none tracking-[0.08em] text-[var(--buttercream)] hover:border-[var(--halo)] cursor-pointer"
             >
               {soundOn ? (
                 <>

@@ -1,44 +1,36 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { DynaPuff, Quicksand, VT323, Caveat_Brush } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/siteConfig";
 import { getSiteUrl } from "@/lib/siteUrl";
 import { MotionProvider } from "@/lib/motion/MotionProvider";
 import { GlobalChrome } from "@/components/GlobalChrome";
 
-const bigShoulders = localFont({
-  src: "./fonts/BigShouldersDisplay-Variable.woff2",
-  weight: "700 900",
-  variable: "--font-shout",
+const dynaPuff = DynaPuff({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-display",
   display: "swap",
 });
 
-const cormorantItalic = localFont({
-  src: "./fonts/CormorantGaramond-Italic.woff2",
-  weight: "500 600",
-  style: "italic",
-  variable: "--font-whisper",
+const quicksand = Quicksand({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-body",
   display: "swap",
 });
 
-const kalam = localFont({
-  src: "./fonts/Kalam-Regular.woff2",
+const vt323 = VT323({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-mono",
+  display: "swap",
+});
+
+const caveatBrush = Caveat_Brush({
+  subsets: ["latin"],
   weight: "400",
   variable: "--font-scribble",
-  display: "swap",
-});
-
-const ibmPlexMono = localFont({
-  src: "./fonts/IBMPlexMono-Medium.woff2",
-  weight: "500",
-  variable: "--font-data",
-  display: "swap",
-});
-
-const manrope = localFont({
-  src: "./fonts/Manrope-Variable.woff2",
-  weight: "400 700",
-  variable: "--font-body",
   display: "swap",
 });
 
@@ -167,7 +159,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bigShoulders.variable} ${cormorantItalic.variable} ${kalam.variable} ${ibmPlexMono.variable} ${manrope.variable}`}
+      className={`${dynaPuff.variable} ${quicksand.variable} ${vt323.variable} ${caveatBrush.variable}`}
     >
       <body className="min-h-screen bg-[var(--night)] text-[var(--buttercream)] antialiased selection:bg-[var(--cherry)] selection:text-[var(--buttercream)]">
         <script

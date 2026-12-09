@@ -99,40 +99,40 @@ export function Manifesto() {
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8 md:px-12 space-y-10 sm:space-y-14 text-center md:text-left">
         <div className="flex flex-col sm:flex-row items-center sm:justify-between gap-2 border-b border-[var(--line-dark)] pb-4">
-          <span className="font-data text-[11px] tracking-[0.2em] text-[var(--halo)]">
+          <span className="font-data text-lg sm:text-xl leading-none tracking-[0.08em] text-[var(--halo)]">
             THE MIDNIGHT MANIFESTO
           </span>
-          <span className="font-data text-[11px] tracking-[0.16em] text-[var(--muted-on-dark)]">
+          <span className="font-data text-lg sm:text-xl leading-none tracking-[0.08em] text-[var(--muted-on-dark)]">
             10:00 AM - 12:00 AM IST
           </span>
         </div>
 
         <p
           ref={paraRef}
-          className="font-shout candle-glow-text text-[var(--buttercream)] leading-[1.12]"
-          style={{ fontSize: "clamp(2.2rem, 5.2vw, 4.75rem)" }}
+          className="font-display candle-glow-text text-[var(--buttercream)] leading-[1.22]"
+          style={{ fontSize: "clamp(1.85rem, 4.1vw, 3.55rem)" }}
         >
           Birthdays at 11:58. Breakups at 10:40. Board-exam survival at 9.
           Whatever it is,
         </p>
 
-        <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-4 pt-2">
+        <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-5 pt-2">
           <SlotWord
             words={OCCASION_SLOTS}
             intervalMs={2200}
-            className="text-3xl sm:text-5xl md:text-6xl"
+            className="text-2xl sm:text-4xl md:text-5xl"
           />
 
           <span
-            className="relative inline-block font-whisper text-[var(--buttercream)]"
-            style={{ fontSize: "clamp(2.6rem, 5.8vw, 5.2rem)" }}
+            className="relative inline-block font-display accent-word text-[var(--buttercream)] leading-[1.12]"
+            style={{ fontSize: "clamp(2rem, 4.4vw, 3.75rem)" }}
           >
             …deserves cake.
             <svg
               viewBox="0 0 260 22"
               fill="none"
               aria-hidden="true"
-              className="absolute -bottom-2 left-0 w-full h-4 text-[var(--halo)]"
+              className="absolute -bottom-2.5 left-0 w-full h-4 text-[var(--halo)]"
             >
               <path
                 ref={swipePathRef}
@@ -150,7 +150,7 @@ export function Manifesto() {
             direction="loop-right"
             className="hidden sm:block w-16 h-9 shrink-0"
           />
-          <p className="font-scribble text-xl sm:text-2xl text-[var(--buttercream)]/85 -rotate-1">
+          <p className="font-scribble text-2xl sm:text-[1.65rem] leading-[1.3] text-[var(--buttercream)]/88 -rotate-1">
             Especially at 11:50 PM when every other bakery has pulled the shutter.
           </p>
         </div>

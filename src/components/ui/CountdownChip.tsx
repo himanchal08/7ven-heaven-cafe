@@ -12,7 +12,7 @@ export function CountdownChip({ className = "" }: CountdownChipProps) {
 
   return (
     <div
-      className={`inline-flex items-center gap-2.5 rounded-full border border-[var(--line-dark)] bg-[var(--night-elevated)]/95 px-3.5 py-1.5 font-led text-[11px] tracking-[0.1em] text-[var(--buttercream)] ${className}`}
+      className={`inline-flex items-center gap-2.5 rounded-full border border-[var(--line-dark)] bg-[var(--night-elevated)]/95 px-4 py-2 font-data text-[1.15rem] leading-none tracking-[0.06em] text-[var(--buttercream)] ${className}`}
     >
       {clock.isLastCall ? (
         <span
@@ -31,7 +31,7 @@ export function CountdownChip({ className = "" }: CountdownChipProps) {
           }
         />
       )}
-      <span className={clock.isLastCall ? "text-[var(--halo)]" : ""}>
+      <span className={`leading-none ${clock.isLastCall ? "text-[var(--halo)]" : ""}`}>
         {clock.countdownText}
       </span>
     </div>

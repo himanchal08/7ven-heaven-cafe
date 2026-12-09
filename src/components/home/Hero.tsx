@@ -162,7 +162,7 @@ export function Hero() {
               />
             </svg>
 
-            <p className="font-scribble text-xl xl:text-2xl leading-[1.32] text-center text-[var(--halo)] -rotate-[5deg] px-1">
+            <p className="font-scribble text-2xl xl:text-[1.65rem] leading-[1.25] text-center text-[var(--halo)] -rotate-[5deg] px-1">
               yes, it&apos;s a
               <br />
               basement.
@@ -195,39 +195,39 @@ export function Hero() {
           </div>
 
           <div className="relative z-20 text-center">
-            <h1 className="candle-glow-text select-none text-[var(--buttercream)]">
-              <span className="block overflow-hidden pb-1">
+            <h1 className="display-hero-tilt candle-glow-text select-none text-[var(--buttercream)]">
+              <span className="block overflow-hidden py-1">
                 <span
                   ref={line1Ref}
-                  className="font-shout block leading-[0.94]"
-                  style={{ fontSize: "clamp(3.8rem, 13vw, 11.8rem)" }}
+                  className="display-hero block leading-[1.02]"
+                  style={{ fontSize: "clamp(2.85rem, 8.6vw, 8.2rem)" }}
                 >
                   HEAVEN IS
                 </span>
               </span>
 
-              <span className="block overflow-hidden py-1 -mt-1 sm:-mt-2">
+              <span className="block overflow-hidden py-1.5 -mt-1 sm:-mt-2">
                 <span
                   ref={line2Ref}
-                  className="font-whisper block text-[var(--buttercream)] leading-[1.04]"
-                  style={{ fontSize: "clamp(3.2rem, 11vw, 9.6rem)" }}
+                  className="display-hero block text-[var(--halo)] leading-[1.08]"
+                  style={{ fontSize: "clamp(2.45rem, 7.4vw, 6.8rem)" }}
                 >
                   one floor
                 </span>
               </span>
 
-              <span className="block -mt-1 sm:-mt-2">
+              <span className="block py-1 -mt-1 sm:-mt-2">
                 <span
                   ref={line3Ref}
-                  className="font-shout block leading-[0.94]"
-                  style={{ fontSize: "clamp(3.8rem, 13vw, 11.8rem)" }}
+                  className="display-hero block leading-[1.02]"
+                  style={{ fontSize: "clamp(2.55rem, 8vw, 7.75rem)" }}
                 >
                   DOWNSTAIRS.
                 </span>
               </span>
             </h1>
 
-            <p className="mt-4 lg:hidden font-scribble text-xl sm:text-2xl text-[var(--halo)] -rotate-[4deg]">
+            <p className="mt-4 lg:hidden font-scribble text-2xl sm:text-3xl text-[var(--halo)] -rotate-[4deg]">
               yes, it&apos;s a basement.
             </p>
           </div>
@@ -252,7 +252,7 @@ export function Hero() {
             playPop();
             scrollToTarget("#the-stairs");
           }}
-          className="order-1 md:order-2 group inline-flex items-center gap-2.5 font-body text-sm text-[var(--buttercream)]/80 hover:text-[var(--halo)] transition-colors cursor-pointer"
+          className="order-1 md:order-2 group inline-flex items-center gap-2.5 font-body font-bold text-sm sm:text-base text-[var(--buttercream)]/85 hover:text-[var(--halo)] transition-colors cursor-pointer"
         >
           <svg
             viewBox="0 0 28 24"
@@ -268,12 +268,16 @@ export function Hero() {
               strokeLinejoin="round"
             />
           </svg>
-          <span>take the stairs ↓</span>
+          <span className="link-icing pb-1">take the stairs ↓</span>
         </button>
 
-        <div className="order-3 font-data text-[10px] leading-snug tracking-[0.16em] text-[var(--buttercream)]/55 text-center md:text-right">
-          <p>JHANSI · EST. {siteConfig.established}</p>
-          <p>SCROLL TO DESCEND</p>
+        <div className="order-3 font-data text-base sm:text-lg leading-[1.2] tracking-[0.08em] text-[var(--buttercream)]/65 text-center md:text-right">
+          <p className="font-data text-base sm:text-lg leading-[1.2]">
+            JHANSI · EST. {siteConfig.established}
+          </p>
+          <p className="font-data text-base sm:text-lg leading-[1.2]">
+            SCROLL TO DESCEND
+          </p>
         </div>
       </div>
     </section>

@@ -38,12 +38,12 @@ export function PriceFlip({
           transform: flipped ? "rotateX(180deg)" : "rotateX(0deg)",
         }}
       >
-        <span className="absolute inset-0 flex items-center justify-center font-scribble text-2xl leading-none text-[var(--halo)] [backface-visibility:hidden]">
+        <span className="absolute inset-0 flex items-center justify-center font-data text-[1.75rem] leading-none text-[var(--halo)] [backface-visibility:hidden]">
           ₹{price.toLocaleString("en-IN")}
         </span>
         <span
           aria-hidden="true"
-          className="absolute inset-0 flex items-center justify-center font-data text-[11px] tracking-[0.06em] text-[var(--buttercream)] whitespace-nowrap [backface-visibility:hidden]"
+          className="absolute inset-0 flex items-center justify-center font-data text-[1.15rem] leading-none tracking-[0.04em] text-[var(--buttercream)] whitespace-nowrap [backface-visibility:hidden]"
           style={{ transform: "rotateX(180deg)" }}
         >
           {slicesLabel}

@@ -293,7 +293,7 @@ export function SevenWonders() {
       aria-label="The 7 Wonders: Seven signature cakes"
       style={{ backgroundColor: currentWonder.bgColor }}
       className={`relative w-full overflow-hidden transition-colors duration-500 ${
-        isLightStage ? "text-[#150D18]" : "text-[var(--buttercream)]"
+        isLightStage ? "surface-light text-[#150D18]" : "text-[var(--buttercream)]"
       }`}
     >
       <div className="hidden lg:flex h-[100svh] flex-col justify-between pt-[76px] pb-5">
@@ -304,15 +304,15 @@ export function SevenWonders() {
         >
           <div className="flex items-baseline gap-4">
             <span
-              className={`font-data text-xs tracking-[0.2em] ${
+              className={`font-data text-xl leading-none tracking-[0.08em] ${
                 isLightStage ? "text-[var(--cherry)]" : "text-[var(--halo)]"
               }`}
             >
               THE 7 WONDERS
             </span>
             <span
-              className={`font-scribble text-xl ${
-                isLightStage ? "text-[#150D18]/75" : "text-[var(--buttercream)]/70"
+              className={`font-scribble text-2xl ${
+                isLightStage ? "text-[#150D18]/75" : "text-[var(--buttercream)]/75"
               }`}
             >
               ask for them by name at B1
@@ -320,8 +320,8 @@ export function SevenWonders() {
           </div>
           <div className="flex items-center gap-4">
             <span
-              className={`font-data text-xs tracking-[0.18em] ${
-                isLightStage ? "text-[#150D18]/80" : "text-[var(--buttercream)]/75"
+              className={`font-data text-xl leading-none tracking-[0.08em] ${
+                isLightStage ? "text-[#150D18]/85" : "text-[var(--buttercream)]/85"
               }`}
             >
               NO. {currentWonder.num} / 07
@@ -356,10 +356,10 @@ export function SevenWonders() {
                 >
                   <span
                     aria-hidden="true"
-                    className={`pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-shout whitespace-nowrap select-none leading-none ${
-                      light ? "text-[#150D18]/[0.06]" : "text-[var(--buttercream)]/[0.045]"
+                    className={`pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-display whitespace-nowrap select-none leading-none ${
+                      light ? "text-[#150D18]/[0.055]" : "text-[var(--buttercream)]/[0.045]"
                     }`}
-                    style={{ fontSize: "clamp(7rem, 17vw, 18rem)" }}
+                    style={{ fontSize: "clamp(5.2rem, 12vw, 13rem)" }}
                   >
                     {wonder.name}
                   </span>
@@ -367,43 +367,41 @@ export function SevenWonders() {
                   <div className="relative z-10 mx-auto grid w-full max-w-[1340px] grid-cols-12 items-center gap-6 xl:gap-8">
                     <div className="col-span-6 space-y-4 xl:space-y-5">
                       <span
-                        className={`block font-data text-xs tracking-[0.18em] ${
+                        className={`block font-data text-xl leading-none tracking-[0.08em] ${
                           light ? "text-[var(--cherry)]" : "text-[var(--halo)]"
                         }`}
                       >
                         WONDER {wonder.num} · {wonder.weight} · 100% EGGLESS
                       </span>
 
-                      <div>
+                      <div className="space-y-1.5">
                         <h2
-                          className="font-shout candle-glow-text"
-                          style={{ fontSize: "clamp(2.8rem, 5.4vw, 5.8rem)" }}
+                          className="font-display candle-glow-text leading-[1.06]"
+                          style={{ fontSize: "clamp(2.2rem, 4.1vw, 4.1rem)" }}
                         >
                           {wonder.name}
                         </h2>
                         <p
-                          className={`font-whisper -mt-1 ${
-                            light ? "text-[var(--cherry)]" : "text-[var(--halo)]"
+                          className={`font-display accent-word leading-[1.15] ${
+                            light ? "accent-word-light" : ""
                           }`}
-                          style={{ fontSize: "clamp(2rem, 3.4vw, 3.5rem)" }}
+                          style={{ fontSize: "clamp(1.6rem, 2.7vw, 2.55rem)" }}
                         >
                           {wonder.whisper}
                         </p>
                       </div>
 
                       <p
-                        className={`font-scribble text-xl xl:text-2xl -rotate-1 ${
-                          light ? "text-[#150D18]/80" : "text-[#F4C9D2]"
+                        className={`font-scribble text-2xl xl:text-[1.65rem] leading-[1.28] -rotate-1 ${
+                          light ? "text-[#150D18]/82" : "text-[#F4C9D2]"
                         }`}
                       >
                         “{wonder.note}”
                       </p>
 
                       <p
-                        className={`max-w-md text-sm xl:text-base leading-relaxed ${
-                          light
-                            ? "text-[var(--muted-on-light)]"
-                            : "text-[var(--muted-on-dark)]"
+                        className={`max-w-md text-base leading-[1.72] ${
+                          light ? "text-prose-light" : "text-prose-dark"
                         }`}
                       >
                         {wonder.description}
@@ -500,18 +498,18 @@ export function SevenWonders() {
             isLightStage ? "border-[var(--line-light)]" : "border-[var(--line-dark)]"
           }`}
         >
-          <div className="flex items-center gap-3.5 xl:gap-6">
+          <div className="flex items-center gap-3.5 xl:gap-5">
             {SEVEN_WONDERS.map((w, idx) => (
               <span
                 key={w.id}
-                className={`font-data text-[10px] xl:text-[11px] tracking-[0.12em] transition-colors ${
+                className={`font-data text-base xl:text-lg leading-none tracking-[0.06em] transition-colors ${
                   idx === activeIdx
                     ? isLightStage
                       ? "text-[var(--cherry)]"
                       : "text-[var(--halo)]"
                     : isLightStage
-                      ? "text-[#150D18]/40"
-                      : "text-[var(--buttercream)]/35"
+                      ? "text-[#150D18]/42"
+                      : "text-[var(--buttercream)]/38"
                 }`}
               >
                 {w.num} · {w.name.split(" ")[0]}
@@ -519,8 +517,8 @@ export function SevenWonders() {
             ))}
           </div>
           <span
-            className={`font-data text-[10px] tracking-[0.14em] ${
-              isLightStage ? "text-[#150D18]/65" : "text-[var(--muted-on-dark)]"
+            className={`font-data text-base leading-none tracking-[0.08em] ${
+              isLightStage ? "text-[#150D18]/70" : "text-[var(--muted-on-dark)]"
             }`}
           >
             HOVER PRICE FOR SLICES · SCROLL →
@@ -533,11 +531,11 @@ export function SevenWonders() {
           data-wonder-mobile-header
           className="flex flex-col sm:flex-row items-center sm:items-end justify-between gap-4 border-b border-[var(--line-dark)] pb-5 text-center sm:text-left"
         >
-          <div>
-            <span className="font-data text-[11px] tracking-[0.18em] text-[var(--halo)]">
+          <div className="space-y-1.5">
+            <span className="font-data text-lg leading-none tracking-[0.08em] text-[var(--halo)]">
               THE 7 WONDERS · 100% EGGLESS
             </span>
-            <h2 className="font-shout text-4xl sm:text-5xl mt-1 text-[var(--buttercream)]">
+            <h2 className="font-display text-3xl sm:text-4xl leading-[1.08] text-[var(--buttercream)]">
               SEVEN SIGNATURES
             </h2>
           </div>
@@ -582,7 +580,7 @@ export function SevenWonders() {
               >
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className={`font-data text-[11px] tracking-[0.14em] ${
+                    className={`font-data text-lg leading-none tracking-[0.06em] ${
                       light ? "text-[var(--cherry)]" : "text-[var(--halo)]"
                     }`}
                   >
@@ -608,10 +606,12 @@ export function SevenWonders() {
                 </div>
 
                 <div className="space-y-3">
-                  <div>
-                    <h3 className="font-shout text-3xl">{wonder.name}</h3>
+                  <div className="space-y-1">
+                    <h3 className="font-display text-2xl sm:text-[1.75rem] leading-[1.12]">
+                      {wonder.name}
+                    </h3>
                     <p
-                      className={`font-whisper text-2xl ${
+                      className={`font-display text-xl leading-[1.2] ${
                         light ? "text-[var(--cherry)]" : "text-[var(--halo)]"
                       }`}
                     >
@@ -619,10 +619,8 @@ export function SevenWonders() {
                     </p>
                   </div>
                   <p
-                    className={`text-sm leading-relaxed ${
-                      light
-                        ? "text-[var(--muted-on-light)]"
-                        : "text-[var(--muted-on-dark)]"
+                    className={`text-sm sm:text-[15px] leading-[1.7] ${
+                      light ? "text-prose-light" : "text-prose-dark"
                     }`}
                   >
                     {wonder.description}

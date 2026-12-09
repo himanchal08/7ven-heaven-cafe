@@ -112,12 +112,12 @@ export function LiftDoors() {
             transition={{ duration: 0.22 }}
             className="relative z-10 flex flex-col items-center gap-3.5 px-8 py-7 rounded-xl border border-[var(--halo)]/40 bg-[#150D18] shadow-[0_24px_70px_rgba(21,13,24,0.45)]"
           >
-            <span className="font-data text-[10px] tracking-[0.22em] text-[var(--buttercream)]/60">
+            <span className="font-data text-base leading-none tracking-[0.1em] text-[var(--buttercream)]/70">
               GOING DOWN · CIVIL LINES
             </span>
 
             <div className="flex items-center gap-3">
-              <span className="font-data text-base text-[var(--halo)]">▼</span>
+              <span className="font-data text-xl leading-none text-[var(--halo)]">▼</span>
               <AnimatePresence mode="wait">
                 <motion.span
                   key={current.code}
@@ -125,14 +125,14 @@ export function LiftDoors() {
                   animate={{ y: 0, opacity: 1 }}
                   exit={{ y: -14, opacity: 0 }}
                   transition={{ duration: 0.16 }}
-                  className="font-data text-5xl sm:text-6xl text-[var(--halo)] [text-shadow:0_0_18px_rgba(255,194,61,0.45)] min-w-[78px] text-center"
+                  className="font-data text-6xl sm:text-7xl leading-none text-[var(--halo)] [text-shadow:0_0_18px_rgba(255,194,61,0.45)] min-w-[84px] text-center"
                 >
                   {current.code}
                 </motion.span>
               </AnimatePresence>
             </div>
 
-            <span className="font-data text-[11px] tracking-[0.2em] text-[var(--buttercream)]/85">
+            <span className="font-data text-lg leading-none tracking-[0.1em] text-[var(--buttercream)]/90">
               {current.label}
             </span>
           </motion.div>
