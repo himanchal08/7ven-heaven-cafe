@@ -19,14 +19,27 @@ export function PriceFlip({
 
   return (
     <span
-      onMouseEnter={() => setFlipped(true)}
-      onMouseLeave={() => setFlipped(false)}
+      role="button"
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") setFlipped(true);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === "mouse") setFlipped(false);
+      }}
+      onClick={() => setFlipped((prev) => !prev)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setFlipped((prev) => !prev);
+        }
+      }}
       onFocus={() => setFlipped(true)}
       onBlur={() => setFlipped(false)}
       tabIndex={0}
+      aria-pressed={flipped}
       aria-label={`Rupees ${price}, serves ${slicesLabel}`}
       style={{ perspective: "600px" }}
-      className={`relative inline-flex h-11 min-w-[152px] items-center justify-center rounded-full border px-4 cursor-default select-none transition-colors ${
+      className={`relative inline-flex h-11 min-w-[152px] items-center justify-center rounded-full border px-4 cursor-pointer select-none transition-colors ${
         light
           ? "border-night/25 bg-night text-[var(--halo)]"
           : "border-[var(--halo)]/45 bg-night-deep/85 text-[var(--halo)]"

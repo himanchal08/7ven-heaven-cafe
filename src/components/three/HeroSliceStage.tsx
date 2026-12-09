@@ -18,7 +18,6 @@ export function HeroSliceStage() {
     const stage = stageRef.current;
     const card = tiltRef.current;
     if (!stage || !card) return;
-    if (!window.matchMedia("(pointer: fine)").matches) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let rafId = 0;
@@ -26,6 +25,7 @@ export function HeroSliceStage() {
     let ry = 0;
     let px = 0;
     let py = 0;
+    let touchPressed = false;
     let cachedRect: DOMRect | null = stage.getBoundingClientRect();
 
     const refreshRect = () => {
@@ -46,18 +46,37 @@ export function HeroSliceStage() {
       rafId = 0;
     };
 
-    const onMove = (e: MouseEvent) => {
+    const applyTiltAt = (clientX: number, clientY: number) => {
       const rect = cachedRect ?? stage.getBoundingClientRect();
       cachedRect = rect;
       if (!rect.width || !rect.height) return;
-      px = (e.clientX - rect.left) / rect.width - 0.5;
-      py = (e.clientY - rect.top) / rect.height - 0.5;
+      px = Math.max(-0.5, Math.min(0.5, (clientX - rect.left) / rect.width - 0.5));
+      py = Math.max(-0.5, Math.min(0.5, (clientY - rect.top) / rect.height - 0.5));
       ry = px * 18;
       rx = -py * 14;
       if (!rafId) rafId = window.requestAnimationFrame(update);
     };
 
+    const onPointerEnter = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      refreshRect();
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") {
+        touchPressed = true;
+        refreshRect();
+        applyTiltAt(e.clientX, e.clientY);
+      }
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" && !touchPressed) return;
+      applyTiltAt(e.clientX, e.clientY);
+    };
+
     const onLeave = () => {
+      touchPressed = false;
       rx = 0;
       ry = 0;
       px = 0;
@@ -65,16 +84,22 @@ export function HeroSliceStage() {
       if (!rafId) rafId = window.requestAnimationFrame(update);
     };
 
-    stage.addEventListener("mouseenter", refreshRect, { passive: true });
-    stage.addEventListener("mousemove", onMove, { passive: true });
-    stage.addEventListener("mouseleave", onLeave, { passive: true });
+    stage.addEventListener("pointerenter", onPointerEnter, { passive: true });
+    stage.addEventListener("pointerdown", onPointerDown, { passive: true });
+    stage.addEventListener("pointermove", onPointerMove, { passive: true });
+    stage.addEventListener("pointerup", onLeave, { passive: true });
+    stage.addEventListener("pointercancel", onLeave, { passive: true });
+    stage.addEventListener("pointerleave", onLeave, { passive: true });
     window.addEventListener("resize", refreshRect, { passive: true });
     window.addEventListener("scroll", refreshRect, { passive: true });
 
     return () => {
-      stage.removeEventListener("mouseenter", refreshRect);
-      stage.removeEventListener("mousemove", onMove);
-      stage.removeEventListener("mouseleave", onLeave);
+      stage.removeEventListener("pointerenter", onPointerEnter);
+      stage.removeEventListener("pointerdown", onPointerDown);
+      stage.removeEventListener("pointermove", onPointerMove);
+      stage.removeEventListener("pointerup", onLeave);
+      stage.removeEventListener("pointercancel", onLeave);
+      stage.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("resize", refreshRect);
       window.removeEventListener("scroll", refreshRect);
       if (rafId) window.cancelAnimationFrame(rafId);

@@ -96,7 +96,7 @@ export function Manifesto() {
     return () => ctx.revert();
   }, []);
 
-  const handleGarnishMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+  const handleGarnishMove = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
       !garnishTiltRef.current
@@ -139,8 +139,11 @@ export function Manifesto() {
               type="button"
               tabIndex={-1}
               onClick={() => playPop()}
-              onMouseMove={handleGarnishMove}
-              onMouseLeave={handleGarnishLeave}
+              onPointerDown={handleGarnishMove}
+              onPointerMove={handleGarnishMove}
+              onPointerUp={handleGarnishLeave}
+              onPointerCancel={handleGarnishLeave}
+              onPointerLeave={handleGarnishLeave}
               aria-label="Chocolate pastry slice"
               className="pointer-events-auto relative group cursor-pointer focus:outline-none [perspective:900px]"
             >

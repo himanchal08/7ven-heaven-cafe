@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant hover (&:hover);
 
 :root {
   --night: #231712;
@@ -144,6 +145,8 @@ html[data-palette="christmas"][data-theme="midnight"] {
     background-color: var(--night);
     color: var(--buttercream);
     scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+    accent-color: var(--cherry);
   }
 
   body {
@@ -152,10 +155,26 @@ html[data-palette="christmas"][data-theme="midnight"] {
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
     overflow-x: clip;
     background-color: var(--night);
     color: var(--buttercream);
     transition: background-color 420ms ease, color 420ms ease;
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  label,
+  [role="button"],
+  [tabindex],
+  summary,
+  svg,
+  canvas {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
 
   h1 {
@@ -756,6 +775,77 @@ footer .text-caption {
 
 .icing-btn-ghost-dark:active {
   transform: translateY(1px) scale(0.96);
+}
+
+@media (hover: none) {
+  .link-icing:active {
+    color: var(--halo);
+  }
+
+  .link-icing:active::after,
+  .surface-light .link-icing:active::after,
+  .link-icing-light:active::after {
+    animation: icingWaveFlow 0.9s linear infinite;
+  }
+
+  .surface-light .link-icing:active,
+  .link-icing-light:active {
+    color: var(--accent-light, var(--cherry));
+  }
+
+  .link-nav:active {
+    transform: translateY(-2px);
+  }
+
+  .link-nav:active::after {
+    transform: translateX(-50%) scale(1);
+  }
+
+  .link-footer:active {
+    color: var(--buttercream);
+  }
+
+  .link-footer:active::after {
+    transform: scaleX(1);
+  }
+
+  .link-footer:active .link-footer-ext {
+    transform: translate(3px, -3px);
+  }
+
+  .link-copy:active {
+    border-bottom-style: solid;
+    border-bottom-color: var(--cherry);
+    color: var(--halo);
+  }
+
+  .surface-light .link-copy:active {
+    color: var(--accent-light, var(--cherry));
+  }
+
+  .link-copy:active .link-copy-icon {
+    transform: rotate(-12deg);
+  }
+
+  .icing-btn:active::before,
+  .btn-cherry-icing:active::before {
+    transform: translateY(0%);
+  }
+
+  .icing-btn:active svg,
+  .btn-cherry-icing:active svg {
+    transform: translateX(4px);
+  }
+
+  .icing-btn-ghost-dark:active {
+    color: var(--night);
+    border-color: var(--buttercream);
+  }
+
+  .menu-row-link:active .menu-row-title {
+    color: var(--accent-light, var(--cherry));
+    transform: translateX(6px);
+  }
 }
 
 /* =========================================================

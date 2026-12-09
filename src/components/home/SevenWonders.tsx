@@ -445,40 +445,40 @@ export function SevenWonders() {
                         <div
                           aria-hidden="true"
                           style={{ animationDuration: "4.6s", animationDelay: "0s" }}
-                          className="pointer-events-none hidden lg:block absolute top-6 left-4 z-20 animate-float-slow"
+                          className="pointer-events-none block absolute top-2 sm:top-4 lg:top-6 left-1 sm:left-3 lg:left-4 z-20 animate-float-slow"
                         >
                           <img
                             src={wonder.garnishes[0]}
                             alt=""
                             aria-hidden="true"
                             draggable={false}
-                            className="w-16 h-16 object-contain opacity-0 scale-75 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:-translate-x-6 group-hover:-translate-y-5 group-hover:-rotate-12"
+                            className="w-10 h-10 sm:w-13 sm:h-13 lg:w-16 lg:h-16 object-contain [@media(hover:none)]:opacity-90 [@media(hover:none)]:scale-100 [@media(hover:none)]:-translate-x-2 [@media(hover:none)]:-translate-y-1 [@media(hover:none)]:-rotate-12 opacity-0 scale-75 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:-translate-x-6 group-hover:-translate-y-5 group-hover:-rotate-12 group-active:opacity-100 group-active:scale-100"
                           />
                         </div>
                         <div
                           aria-hidden="true"
                           style={{ animationDuration: "5.3s", animationDelay: "0.9s" }}
-                          className="pointer-events-none hidden lg:block absolute top-8 right-4 z-20 animate-float-slow"
+                          className="pointer-events-none block absolute top-2 sm:top-5 lg:top-8 right-1 sm:right-3 lg:right-4 z-20 animate-float-slow"
                         >
                           <img
                             src={wonder.garnishes[1]}
                             alt=""
                             aria-hidden="true"
                             draggable={false}
-                            className="w-20 h-20 object-contain opacity-0 scale-75 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:translate-x-6 group-hover:-translate-y-5 group-hover:rotate-12"
+                            className="w-11 h-11 sm:w-16 sm:h-16 lg:w-20 lg:h-20 object-contain [@media(hover:none)]:opacity-90 [@media(hover:none)]:scale-100 [@media(hover:none)]:translate-x-2 [@media(hover:none)]:-translate-y-1 [@media(hover:none)]:rotate-12 opacity-0 scale-75 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:translate-x-6 group-hover:-translate-y-5 group-hover:rotate-12 group-active:opacity-100 group-active:scale-100"
                           />
                         </div>
                         <div
                           aria-hidden="true"
                           style={{ animationDuration: "4.9s", animationDelay: "1.6s" }}
-                          className="pointer-events-none hidden lg:block absolute bottom-6 right-6 z-0 animate-float-slow"
+                          className="pointer-events-none block absolute bottom-2 sm:bottom-4 lg:bottom-6 right-2 sm:right-4 lg:right-6 z-0 animate-float-slow"
                         >
                           <img
                             src={wonder.garnishes[2]}
                             alt=""
                             aria-hidden="true"
                             draggable={false}
-                            className="w-24 h-24 object-contain opacity-0 scale-75 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-95 group-hover:scale-100 group-hover:translate-x-5 group-hover:translate-y-5"
+                            className="w-12 h-12 sm:w-18 sm:h-18 lg:w-24 lg:h-24 object-contain [@media(hover:none)]:opacity-85 [@media(hover:none)]:scale-100 [@media(hover:none)]:translate-x-2 [@media(hover:none)]:translate-y-2 opacity-0 scale-75 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-95 group-hover:scale-100 group-hover:translate-x-5 group-hover:translate-y-5 group-active:opacity-95 group-active:scale-100"
                           />
                         </div>
 
@@ -497,7 +497,7 @@ export function SevenWonders() {
                           alt={wonder.alt}
                           loading="lazy"
                           draggable={false}
-                          className="relative z-10 h-[88%] w-[88%] object-contain transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06] group-hover:-translate-y-3 group-hover:rotate-1"
+                          className="relative z-10 h-[88%] w-[88%] object-contain transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06] group-hover:-translate-y-3 group-hover:rotate-1 group-active:scale-[1.05] group-active:-translate-y-2 group-active:rotate-1"
                         />
                       </div>
                     </div>

@@ -358,12 +358,19 @@ export function PipedFooterWordmark({
   const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
     if (!enableCursorDodge || !svgRef.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (e.pointerType !== "mouse") return;
+    if (!cachedRectRef.current) {
+      cachedRectRef.current = svgRef.current.getBoundingClientRect();
+    }
 
     lastClientRef.current = { x: e.clientX, y: e.clientY };
     if (!pointerRafRef.current) {
       pointerRafRef.current = window.requestAnimationFrame(applyDodge);
     }
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
+    cachedRectRef.current = svgRef.current?.getBoundingClientRect() ?? null;
+    handlePointerMove(e);
   };
 
   const handlePointerLeave = () => {
@@ -400,7 +407,10 @@ export function PipedFooterWordmark({
         fill="none"
         aria-hidden="true"
         onPointerEnter={handlePointerEnter}
+        onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerLeave}
+        onPointerCancel={handlePointerLeave}
         onPointerLeave={handlePointerLeave}
       >
         <defs>

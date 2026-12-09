@@ -276,6 +276,30 @@ export function PipedHeroHeadline({
     });
   };
 
+  const handleLetterPointerDown = (e: React.PointerEvent<SVGGElement>) => {
+    if (e.pointerType === "mouse") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const hoverTarget = e.currentTarget.querySelector(".piped-letter-hover");
+    if (!hoverTarget) return;
+    gsap.killTweensOf(hoverTarget);
+    gsap.to(hoverTarget, {
+      y: -12,
+      scaleX: 1.06,
+      scaleY: 0.94,
+      duration: 0.2,
+      ease: "back.out(2.4)",
+      onComplete: () => {
+        gsap.to(hoverTarget, {
+          y: 0,
+          scaleX: 1,
+          scaleY: 1,
+          duration: 0.42,
+          ease: "elastic.out(1.1, 0.45)",
+        });
+      },
+    });
+  };
+
   return (
     <div className={`relative w-full select-none ${className}`}>
       <h1 className="sr-only">Heaven is one floor downstairs!</h1>
@@ -424,6 +448,7 @@ export function PipedHeroHeadline({
                   transform={`translate(${ltr.x.toFixed(1)}, ${ltr.y.toFixed(1)}) rotate(${ltr.rot.toFixed(1)} ${(ltr.w / 2).toFixed(1)} 86)`}
                   onMouseEnter={handleLetterEnter}
                   onMouseLeave={handleLetterLeave}
+                  onPointerDown={handleLetterPointerDown}
                 >
                   <g className="piped-letter-hover">
                     <g className="piped-letter-inner" data-line={line.lineNum}>

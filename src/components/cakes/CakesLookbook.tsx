@@ -23,6 +23,8 @@ interface LookbookCardProps {
   index: number;
   prefersReduced: boolean;
   whatsAppHref: string;
+  isActive: boolean;
+  onActivate: () => void;
 }
 
 function LookbookCard({
@@ -30,6 +32,8 @@ function LookbookCard({
   index,
   prefersReduced,
   whatsAppHref,
+  isActive,
+  onActivate,
 }: LookbookCardProps) {
   const hoverTheme = getDishHoverTheme(
     `${design.id} ${design.title} ${design.studioPreset.sponge} ${design.studioPreset.frosting} ${design.studioPreset.topping}`
@@ -48,7 +52,16 @@ function LookbookCard({
               ease: [0.16, 1, 0.3, 1],
             }
       }
-      className="group relative flex flex-col items-center justify-between gap-5 rounded-3xl bg-night/[0.04] hover:bg-night/[0.065] p-6 sm:p-7 text-center transition-all duration-300 hover:-translate-y-1 shadow-[0_14px_38px_-28px_rgba(21,13,24,0.28)]"
+      onClick={(e) => {
+        if ((e.target as Element | null)?.closest("a")) return;
+        onActivate();
+      }}
+      data-active={isActive ? "true" : "false"}
+      className={`group relative flex flex-col items-center justify-between gap-5 rounded-3xl p-6 sm:p-7 text-center transition-all duration-300 hover:-translate-y-1 shadow-[0_14px_38px_-28px_rgba(21,13,24,0.28)] ${
+        isActive
+          ? "bg-night/[0.065] -translate-y-1"
+          : "bg-night/[0.04] hover:bg-night/[0.065]"
+      }`}
     >
       <div
         data-cursor="taste →"
@@ -102,8 +115,12 @@ function LookbookCard({
           draggable={false}
           className={
             design.isCutout
-              ? "relative z-10 h-52 w-auto max-w-[84%] object-contain [filter:drop-shadow(0_16px_26px_rgba(0,0,0,0.34))] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-              : "relative z-10 h-full w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+              ? `relative z-10 h-52 w-auto max-w-[84%] object-contain [filter:drop-shadow(0_16px_26px_rgba(0,0,0,0.34))] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] ${
+                  isActive ? "scale-[1.04]" : ""
+                }`
+              : `relative z-10 h-full w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] ${
+                  isActive ? "scale-[1.04]" : ""
+                }`
           }
         />
       </div>
@@ -143,7 +160,11 @@ function LookbookCard({
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => playPop()}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--buttercream)] px-5 py-2.5 font-display font-semibold text-xs sm:text-sm text-night shadow-[0_2px_10px_rgba(21,13,24,0.08)] transition-all duration-200 group-hover:bg-[var(--cherry)] group-hover:text-[var(--buttercream)] group-hover:shadow-[0_4px_0_var(--cherry-deep)] group-focus-within:bg-[var(--cherry)] group-focus-within:text-[var(--buttercream)] group-focus-within:shadow-[0_4px_0_var(--cherry-deep)] hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95"
+          className={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-display font-semibold text-xs sm:text-sm transition-all duration-200 group-hover:bg-[var(--cherry)] group-hover:text-[var(--buttercream)] group-hover:shadow-[0_4px_0_var(--cherry-deep)] group-focus-within:bg-[var(--cherry)] group-focus-within:text-[var(--buttercream)] group-focus-within:shadow-[0_4px_0_var(--cherry-deep)] hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95 ${
+            isActive
+              ? "bg-[var(--cherry)] text-[var(--buttercream)] shadow-[0_4px_0_var(--cherry-deep)]"
+              : "bg-[var(--buttercream)] text-night shadow-[0_2px_10px_rgba(21,13,24,0.08)]"
+          }`}
         >
           <span>Order this on WhatsApp</span>
           <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.5} />
@@ -156,6 +177,7 @@ function LookbookCard({
 export function CakesLookbook() {
   const prefersReduced = useReducedMotion();
   const [activeCategory, setActiveCategory] = useState<LookbookCategory>("All");
+  const [activeCardId, setActiveCardId] = useState<string | null>(null);
 
   const categoryCounts = useMemo(() => {
     const counts: Record<LookbookCategory, number> = {
@@ -274,6 +296,7 @@ export function CakesLookbook() {
                       onClick={() => {
                         playPop();
                         setActiveCategory(category);
+                        setActiveCardId(null);
                       }}
                       className={`relative shrink-0 px-2 py-2 font-data text-lg sm:text-xl leading-none tracking-[0.06em] transition-colors cursor-pointer whitespace-nowrap ${
                         isActive
@@ -324,6 +347,12 @@ export function CakesLookbook() {
                 index={idx}
                 prefersReduced={Boolean(prefersReduced)}
                 whatsAppHref={buildWhatsAppOrder(design)}
+                isActive={activeCardId === design.id}
+                onActivate={() =>
+                  setActiveCardId((prev) =>
+                    prev === design.id ? null : design.id
+                  )
+                }
               />
             ))}
           </div>

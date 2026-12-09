@@ -94,6 +94,9 @@ export function ReceiptWall() {
                 whileHover={
                   prefersReduced ? undefined : { y: -4, scale: 1.02, rotate: 0 }
                 }
+                whileTap={
+                  prefersReduced ? undefined : { y: -3, scale: 1.01, rotate: 0 }
+                }
                 className={`relative snap-start h-full min-h-[19rem] md:min-h-0 md:h-auto shrink-0 flex flex-col justify-between gap-3 rounded-xl md:rounded-sm border p-5 md:p-4 shadow-[0_14px_28px_-14px_rgba(21,13,24,0.2)] text-left transition-transform duration-300 md:[transform:rotate(var(--card-rot))] hover:md:[transform:rotate(0deg)] ${TONE_CLASSES[meta.tone]}`}
                 style={{ "--card-rot": `${cardRot}deg` } as React.CSSProperties}
               >
@@ -127,6 +130,9 @@ export function ReceiptWall() {
           <motion.figure
             whileHover={
               prefersReduced ? undefined : { y: -4, scale: 1.02, rotate: 0 }
+            }
+            whileTap={
+              prefersReduced ? undefined : { y: -3, scale: 1.01, rotate: 0 }
             }
             className="relative snap-start h-full min-h-[19rem] md:min-h-0 md:h-auto shrink-0 flex flex-col justify-between gap-2.5 bg-[#FFFDF8] border border-night/20 rounded-xl md:rounded-none p-3.5 pb-4 shadow-[0_16px_30px_-14px_rgba(21,13,24,0.24)] transition-transform duration-300 md:rotate-[2.2deg] hover:md:rotate-0"
           >
