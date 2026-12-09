@@ -8,12 +8,15 @@ import { ToastStack } from "@/components/chrome/ToastStack";
 import { showToast } from "@/lib/motion/floorStore";
 import { playLiftDing } from "@/lib/motion/sound";
 
+const AWAY_TITLE = "Come back, your cake is lonely 🍰";
+const RETURN_TITLE = "Knew you'd come back.";
+
 export function GlobalChrome() {
   const pathname = usePathname();
   const sprinkleCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const savedTitleRef = useRef<string>("");
 
   useEffect(() => {
-    const originalTitle = document.title;
     let restoreTimer: number | null = null;
 
     const onVisibilityChange = () => {
@@ -22,11 +25,17 @@ export function GlobalChrome() {
         restoreTimer = null;
       }
       if (document.hidden) {
-        document.title = "Come back, your cake is lonely 🍰";
+        const current = document.title;
+        if (current !== AWAY_TITLE && current !== RETURN_TITLE) {
+          savedTitleRef.current = current;
+        }
+        document.title = AWAY_TITLE;
       } else {
-        document.title = "Knew you'd come back.";
+        document.title = RETURN_TITLE;
         restoreTimer = window.setTimeout(() => {
-          document.title = originalTitle;
+          if (savedTitleRef.current) {
+            document.title = savedTitleRef.current;
+          }
         }, 2500);
       }
     };
@@ -35,7 +44,12 @@ export function GlobalChrome() {
     return () => {
       document.removeEventListener("visibilitychange", onVisibilityChange);
       if (restoreTimer) window.clearTimeout(restoreTimer);
-      document.title = originalTitle;
+      if (
+        (document.title === AWAY_TITLE || document.title === RETURN_TITLE) &&
+        savedTitleRef.current
+      ) {
+        document.title = savedTitleRef.current;
+      }
     };
   }, [pathname]);
 
@@ -136,10 +150,12 @@ export function GlobalChrome() {
     };
   }, []);
 
+  const isBioLinks = pathname === "/links";
+
   return (
     <>
-      {pathname !== "/links" && <LiftDoors />}
-      <PointerTrail />
+      {!isBioLinks && <LiftDoors />}
+      {!isBioLinks && <PointerTrail />}
       <ToastStack />
       <canvas
         ref={sprinkleCanvasRef}

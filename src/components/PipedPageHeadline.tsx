@@ -214,16 +214,9 @@ export function PipedPageHeadline({
       tl?.play(0);
     };
 
-    let alreadyOpened = Boolean(
+    const alreadyOpened = Boolean(
       (window as Window & { __7hDoorsOpened?: boolean }).__7hDoorsOpened
     );
-    if (!alreadyOpened) {
-      try {
-        alreadyOpened = window.sessionStorage.getItem("7h_lift_seen") === "1";
-      } catch {
-        alreadyOpened = false;
-      }
-    }
 
     if (alreadyOpened) {
       startAnim();

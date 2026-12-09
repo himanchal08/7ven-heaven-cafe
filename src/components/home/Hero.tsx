@@ -80,6 +80,17 @@ export function Hero() {
       runReveal();
     };
 
+    const alreadyOpened = Boolean(
+      (window as Window & { __7hDoorsOpened?: boolean }).__7hDoorsOpened
+    );
+    if (alreadyOpened) {
+      triggerOnce();
+      return () => {
+        cancelled = true;
+        ctx?.revert();
+      };
+    }
+
     window.addEventListener("7h:doors-open", triggerOnce, { once: true });
     const fallbackId = window.setTimeout(triggerOnce, 1050);
 

@@ -45,7 +45,6 @@ export const siteConfig = {
   established: 2018,
   city: "Jhansi",
   area: "Civil Lines",
-  fssaiPlaceholder: "[Insert Owner License]",
   address: {
     line1: "1081, Semi Basement, Opposite Pramod Petrol Pump",
     line2: "Shivpuri Road, Civil Lines, Jhansi, UP 284001",

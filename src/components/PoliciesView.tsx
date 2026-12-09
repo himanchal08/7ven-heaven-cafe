@@ -12,7 +12,7 @@ export function PoliciesView() {
       <main className="flex-1">
         <section
           data-floor="P"
-          data-floor-label="FINE PRINT"
+          data-floor-label="POLICIES & CARE"
           aria-label="Policies header"
           className="bg-[var(--buttercream)] text-[#150D18] pt-28 md:pt-36 pb-12 md:pb-16 border-b border-[#150D18]/18"
         >

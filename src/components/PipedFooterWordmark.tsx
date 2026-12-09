@@ -149,6 +149,8 @@ export function PipedFooterWordmark({
   const svgRef = useRef<SVGSVGElement>(null);
   const letterInnerRefs = useRef<(SVGGElement | null)[]>([]);
   const dodgedRef = useRef<Set<number>>(new Set());
+  const pointerRafRef = useRef<number>(0);
+  const lastClientRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
 
   const layout = useMemo(() => {
     const allPaths: { id: string; d: string }[] = [];
@@ -276,19 +278,25 @@ export function PipedFooterWordmark({
       });
     }, wrapperRef);
 
-    return () => ctx.revert();
+    return () => {
+      ctx.revert();
+      if (pointerRafRef.current) {
+        window.cancelAnimationFrame(pointerRafRef.current);
+      }
+    };
   }, []);
 
-  const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
-    if (!enableCursorDodge || !svgRef.current) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (e.pointerType !== "mouse") return;
-
-    const rect = svgRef.current.getBoundingClientRect();
+  const applyDodge = () => {
+    pointerRafRef.current = 0;
+    const svg = svgRef.current;
+    if (!svg) return;
+    const rect = svg.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
 
-    const pointerX = ((e.clientX - rect.left) / rect.width) * CANVAS_W;
-    const pointerY = ((e.clientY - rect.top) / rect.height) * CANVAS_H;
+    const pointerX =
+      ((lastClientRef.current.x - rect.left) / rect.width) * CANVAS_W;
+    const pointerY =
+      ((lastClientRef.current.y - rect.top) / rect.height) * CANVAS_H;
     const radius = 155;
 
     layout.items.forEach((item) => {
@@ -333,7 +341,22 @@ export function PipedFooterWordmark({
     });
   };
 
+  const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
+    if (!enableCursorDodge || !svgRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (e.pointerType !== "mouse") return;
+
+    lastClientRef.current = { x: e.clientX, y: e.clientY };
+    if (!pointerRafRef.current) {
+      pointerRafRef.current = window.requestAnimationFrame(applyDodge);
+    }
+  };
+
   const handlePointerLeave = () => {
+    if (pointerRafRef.current) {
+      window.cancelAnimationFrame(pointerRafRef.current);
+      pointerRafRef.current = 0;
+    }
     dodgedRef.current.clear();
     letterInnerRefs.current.forEach((el) => {
       if (!el) return;

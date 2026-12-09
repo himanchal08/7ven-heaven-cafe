@@ -29,24 +29,23 @@ export function Navbar() {
   const soundOn = useSoundEnabled();
   const clock = useIstClock();
   const [scrolled, setScrolled] = useState(false);
-  const [overLight, setOverLight] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+
+  const overLight =
+    pathname === "/menu" ||
+    pathname === "/policies" ||
+    pathname === "/legal";
 
   useEffect(() => {
     const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 60);
-      setOverLight(
-        pathname === "/menu" ||
-          pathname === "/policies" ||
-          pathname === "/legal"
-      );
+      const next = window.scrollY > 60;
+      setScrolled((prev) => (prev === next ? prev : next));
     };
 
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [pathname]);
+  }, []);
 
   const isLightMode = overLight && !menuOpen;
 

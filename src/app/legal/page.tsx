@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/policies" },
   openGraph: {
     type: "website",
-    url: "/legal",
+    url: "/policies",
     title: "Privacy, Exact Weight & Allergens | 7ven Heaven Cafe",
     description:
       "DPDP privacy policy, exact cake weight billing, refund terms, and 100% eggless allergen notice for 7ven Heaven Cafe.",

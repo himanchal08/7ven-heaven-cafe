@@ -88,14 +88,24 @@ export function StackACakeGame() {
 
   const drawFrameRef = useRef<() => void>(() => {});
   const startLoopRef = useRef<() => void>(() => {});
+  const bestRef = useRef(0);
+  const perfectTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     try {
       const saved = Number(window.localStorage.getItem("7h_stack_best") || "0");
-      if (saved > 0) setBest(saved);
+      if (saved > 0) {
+        bestRef.current = saved;
+        setBest(saved);
+      }
       if (saved >= 7) setUnlockedCode(true);
     } catch {
     }
+    return () => {
+      if (perfectTimerRef.current !== null) {
+        window.clearTimeout(perfectTimerRef.current);
+      }
+    };
   }, []);
 
   const triggerGameOver = useCallback((reason: string) => {
@@ -196,7 +206,13 @@ export function StackACakeGame() {
       );
       s.streak += 1;
       setPerfectFlash(true);
-      window.setTimeout(() => setPerfectFlash(false), 520);
+      if (perfectTimerRef.current !== null) {
+        window.clearTimeout(perfectTimerRef.current);
+      }
+      perfectTimerRef.current = window.setTimeout(() => {
+        setPerfectFlash(false);
+        perfectTimerRef.current = null;
+      }, 520);
       playPop();
     } else {
       s.streak = 0;
@@ -233,14 +249,14 @@ export function StackACakeGame() {
     s.score = nextScore;
     setScore(nextScore);
 
-    setBest((prevBest) => {
-      const updated = Math.max(prevBest, nextScore);
+    if (nextScore > bestRef.current) {
+      bestRef.current = nextScore;
+      setBest(nextScore);
       try {
-        window.localStorage.setItem("7h_stack_best", String(updated));
+        window.localStorage.setItem("7h_stack_best", String(nextScore));
       } catch {
       }
-      return updated;
-    });
+    }
 
     if (nextScore === 7 && !s.candleDropped) {
       s.candleDropped = true;

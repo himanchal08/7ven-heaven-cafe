@@ -2,8 +2,6 @@
 
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUp, Copy } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
 import { assets } from "@/config/assets";
@@ -13,8 +11,6 @@ import { IcingButton } from "@/components/ui/IcingButton";
 import { scrollToTarget } from "@/lib/motion/MotionProvider";
 import { playLiftDing, playPop } from "@/lib/motion/sound";
 import { setCurrentFloor, showToast } from "@/lib/motion/floorStore";
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface FooterProps {
   topScallopColor?: string;
@@ -49,21 +45,9 @@ export function Footer({ showGame = true }: FooterProps) {
   const ascendTimersRef = useRef<number[]>([]);
 
   useEffect(() => {
-    const footer = footerRef.current;
-    if (!footer) return;
-
-    const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: footer,
-        start: "top 65%",
-        onEnter: () => setCurrentFloor("B1", "BASEMENT ONE"),
-        onEnterBack: () => setCurrentFloor("B1", "BASEMENT ONE"),
-      });
-    }, footer);
-
+    const timers = ascendTimersRef.current;
     return () => {
-      ctx.revert();
-      ascendTimersRef.current.forEach((id) => window.clearTimeout(id));
+      timers.forEach((id) => window.clearTimeout(id));
     };
   }, []);
 

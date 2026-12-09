@@ -56,7 +56,7 @@ export function FindHeaven() {
       setActivePhotoIdx((prev) => (prev + 1) % CAFE_GALLERY.length);
     }, 3600);
     return () => window.clearInterval(id);
-  }, [galleryPaused, activePhotoIdx]);
+  }, [galleryPaused]);
 
   useEffect(() => {
     const section = sectionRef.current;

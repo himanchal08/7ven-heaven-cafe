@@ -133,7 +133,10 @@ export function useReveal<T extends HTMLElement>(
     // Wait briefly for local fonts so SplitText measures exact line breaks
     if (typeof document !== "undefined" && document.fonts?.ready) {
       document.fonts.ready.then(() => {
-        if (!cancelled) init();
+        if (!cancelled) {
+          init();
+          ScrollTrigger.refresh();
+        }
       });
     } else {
       init();

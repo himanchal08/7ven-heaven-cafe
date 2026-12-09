@@ -224,6 +224,17 @@ export function PipedHeroHeadline({
       tl?.play(0);
     };
 
+    const alreadyOpened = Boolean(
+      (window as Window & { __7hDoorsOpened?: boolean }).__7hDoorsOpened
+    );
+    if (alreadyOpened) {
+      startAnim();
+      return () => {
+        cancelled = true;
+        ctx?.revert();
+      };
+    }
+
     window.addEventListener("7h:doors-open", startAnim, { once: true });
     const fallbackId = window.setTimeout(startAnim, 1050);
 

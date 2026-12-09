@@ -39,14 +39,18 @@ export function PointerTrail() {
     if (!ctx) return;
 
     let dpr = 1;
+    let viewW = window.innerWidth;
+    let viewH = window.innerHeight;
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(window.innerWidth * dpr);
-      canvas.height = Math.floor(window.innerHeight * dpr);
+      viewW = window.innerWidth;
+      viewH = window.innerHeight;
+      canvas.width = Math.floor(viewW * dpr);
+      canvas.height = Math.floor(viewH * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
-    window.addEventListener("resize", resize);
+    window.addEventListener("resize", resize, { passive: true });
 
     let lastX = -999;
     let lastY = -999;
@@ -72,7 +76,7 @@ export function PointerTrail() {
           canvas.style.display = "block";
           canvasActive = true;
         }
-        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        ctx.clearRect(0, 0, viewW, viewH);
 
         for (let i = sprinkles.length - 1; i >= 0; i--) {
           const s = sprinkles[i];
@@ -109,7 +113,7 @@ export function PointerTrail() {
           ctx.restore();
         }
       } else if (canvasActive) {
-        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        ctx.clearRect(0, 0, viewW, viewH);
         canvas.style.display = "none";
         canvasActive = false;
       }
