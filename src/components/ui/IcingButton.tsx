@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useRef } from "react";
+import React from "react";
 import Link from "next/link";
-import { useMagnetic } from "@/lib/motion/useMagnetic";
 import { playPop } from "@/lib/motion/sound";
 
 type Variant = "cherry" | "ghost-dark" | "ghost-light";
@@ -11,7 +10,6 @@ interface BaseProps {
   children: React.ReactNode;
   variant?: Variant;
   className?: string;
-  magnetic?: boolean;
   onClick?: () => void;
 }
 
@@ -39,12 +37,8 @@ export function IcingButton(props: ButtonProps | LinkProps) {
     children,
     variant = "cherry",
     className = "",
-    magnetic = true,
     onClick,
   } = props;
-
-  const btnRef = useRef<HTMLElement>(null);
-  useMagnetic(btnRef, magnetic ? 0.22 : 0);
 
   const classes = `${VARIANT_CLASSES[variant]} ${className}`;
 
@@ -57,7 +51,6 @@ export function IcingButton(props: ButtonProps | LinkProps) {
     if (props.external) {
       return (
         <a
-          ref={btnRef as React.RefObject<HTMLAnchorElement>}
           href={props.href}
           target="_blank"
           rel="noopener noreferrer"
@@ -70,7 +63,6 @@ export function IcingButton(props: ButtonProps | LinkProps) {
     }
     return (
       <Link
-        ref={btnRef as React.RefObject<HTMLAnchorElement>}
         href={props.href}
         onClick={handleClick}
         className={classes}
@@ -82,7 +74,6 @@ export function IcingButton(props: ButtonProps | LinkProps) {
 
   return (
     <button
-      ref={btnRef as React.RefObject<HTMLButtonElement>}
       type={props.type ?? "button"}
       onClick={handleClick}
       className={classes}
