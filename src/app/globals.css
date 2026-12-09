@@ -343,12 +343,50 @@ html[data-theme="midnight"] .bg-after-hours {
   display: none;
 }
 
+@keyframes ledFlicker {
+  0%, 86%, 89%, 93%, 100% {
+    opacity: 1;
+  }
+  87% {
+    opacity: 0.42;
+  }
+  91% {
+    opacity: 0.65;
+  }
+}
+
+.led-flicker {
+  animation: ledFlicker 4.8s steps(1, end) infinite;
+}
+
+@keyframes ovenFlame {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 0.96;
+  }
+  40% {
+    transform: scaleY(1.08) scaleX(0.95);
+    opacity: 1;
+  }
+  75% {
+    transform: scaleY(0.94) scaleX(1.04);
+    opacity: 0.88;
+  }
+}
+
+.oven-flame {
+  animation: ovenFlame 2.1s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .status-dot-live,
   .candle-flicker,
+  .led-flicker,
+  .oven-flame,
   .animate-float-slow {
     animation: none !important;
   }
