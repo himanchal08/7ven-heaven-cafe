@@ -43,7 +43,11 @@ function getPreviewAsset(item: MenuItem): { src: string; isCutout: boolean } {
     "black-forest-classic": assets.wonders.blackForest.src,
   };
   if (map[item.id]) return { src: map[item.id], isCutout: true };
-  if (item.image.includes("/wonders/") || item.image.includes("/hero/")) {
+  if (
+    item.image.includes("/wonders/") ||
+    item.image.includes("/hero/") ||
+    item.image.includes("/garnish/")
+  ) {
     return { src: item.image, isCutout: true };
   }
   return {

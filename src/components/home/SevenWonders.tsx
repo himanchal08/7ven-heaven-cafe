@@ -27,6 +27,7 @@ export interface WonderSpec {
   bgColor: string;
   isLight?: boolean;
   glow: string;
+  garnishes: readonly [string, string, string];
   builderPreset: {
     sponge: string;
     frosting: string;
@@ -50,6 +51,7 @@ export const SEVEN_WONDERS: readonly WonderSpec[] = [
     alt: assets.wonders.tripleChocolate.alt,
     bgColor: "#1A0F14",
     glow: "radial-gradient(circle, rgba(164,96,52,0.34) 0%, rgba(26,15,20,0) 70%)",
+    garnishes: [assets.garnish.chocoCurl, assets.garnish.cherry, assets.garnish.sprinkles],
     builderPreset: {
       sponge: "Dark Cocoa",
       frosting: "Triple Ganache",
@@ -71,6 +73,7 @@ export const SEVEN_WONDERS: readonly WonderSpec[] = [
     alt: assets.wonders.redVelvet.alt,
     bgColor: "#2D0E19",
     glow: "radial-gradient(circle, rgba(225,33,58,0.34) 0%, rgba(45,14,25,0) 70%)",
+    garnishes: [assets.garnish.redVelvetCrumbs, assets.garnish.whiteChocoCurl, assets.garnish.rosePetal],
     builderPreset: {
       sponge: "Red Velvet",
       frosting: "Cream Cheese",
@@ -92,6 +95,7 @@ export const SEVEN_WONDERS: readonly WonderSpec[] = [
     alt: assets.wonders.paan.alt,
     bgColor: "#14211A",
     glow: "radial-gradient(circle, rgba(165,204,122,0.32) 0%, rgba(20,33,26,0) 70%)",
+    garnishes: [assets.garnish.paanPistachio, assets.garnish.rosePetal, assets.garnish.whiteChocoCurl],
     builderPreset: {
       sponge: "Sweet Paan",
       frosting: "Gulkand Cream",
@@ -114,6 +118,7 @@ export const SEVEN_WONDERS: readonly WonderSpec[] = [
     bgColor: "#F6EAD7",
     isLight: true,
     glow: "radial-gradient(circle, rgba(255,194,61,0.38) 0%, rgba(246,234,215,0) 70%)",
+    garnishes: [assets.garnish.cherry, assets.garnish.mangoCube, assets.garnish.sprinkles],
     builderPreset: {
       sponge: "Classic Vanilla",
       frosting: "Whipped Vanilla",
@@ -135,6 +140,7 @@ export const SEVEN_WONDERS: readonly WonderSpec[] = [
     alt: assets.wonders.caramelWhiteChoco.alt,
     bgColor: "#261912",
     glow: "radial-gradient(circle, rgba(217,138,56,0.34) 0%, rgba(38,25,18,0) 70%)",
+    garnishes: [assets.garnish.whiteChocoCurl, assets.garnish.chocoCurl, assets.garnish.sprinkles],
     builderPreset: {
       sponge: "Classic Vanilla",
       frosting: "Salted Caramel",
@@ -156,6 +162,7 @@ export const SEVEN_WONDERS: readonly WonderSpec[] = [
     alt: assets.wonders.mangoBlueberry.alt,
     bgColor: "#1B1226",
     glow: "radial-gradient(circle, rgba(145,76,178,0.36) 0%, rgba(27,18,38,0) 70%)",
+    garnishes: [assets.garnish.mangoCube, assets.garnish.blueberries, assets.garnish.whiteChocoCurl],
     builderPreset: {
       sponge: "Classic Vanilla",
       frosting: "Whipped Vanilla",
@@ -177,6 +184,7 @@ export const SEVEN_WONDERS: readonly WonderSpec[] = [
     alt: assets.wonders.blackForest.alt,
     bgColor: "#150D18",
     glow: "radial-gradient(circle, rgba(225,33,58,0.28) 0%, rgba(21,13,24,0) 70%)",
+    garnishes: [assets.garnish.cherry, assets.garnish.chocoCurl, assets.garnish.redVelvetCrumbs],
     builderPreset: {
       sponge: "Dark Cocoa",
       frosting: "Whipped Vanilla",
@@ -446,21 +454,21 @@ export function SevenWonders() {
                         />
 
                         <img
-                          src={assets.garnish.cherry}
+                          src={wonder.garnishes[0]}
                           alt=""
                           aria-hidden="true"
                           draggable={false}
                           className="pointer-events-none absolute top-6 left-4 z-20 w-16 h-16 object-contain opacity-0 scale-75 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:-translate-x-6 group-hover:-translate-y-5 group-hover:-rotate-12"
                         />
                         <img
-                          src={assets.garnish.chocoCurl}
+                          src={wonder.garnishes[1]}
                           alt=""
                           aria-hidden="true"
                           draggable={false}
                           className="pointer-events-none absolute top-8 right-4 z-20 w-20 h-20 object-contain opacity-0 scale-75 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:translate-x-6 group-hover:-translate-y-5 group-hover:rotate-12"
                         />
                         <img
-                          src={assets.garnish.sprinkles}
+                          src={wonder.garnishes[2]}
                           alt=""
                           aria-hidden="true"
                           draggable={false}

@@ -221,7 +221,7 @@ export const siteConfig = {
       weightOrSize: "1 slice",
       description:
         "Glossy dark ganache slice, served chilled or slightly warmed.",
-      image: "/images/hero/hero-slice-cutout.webp",
+      image: "/images/garnish/chocolate-pastry-slice.webp",
     },
     {
       id: "red-velvet-pastry",
@@ -249,7 +249,7 @@ export const siteConfig = {
       priceInr: 120,
       weightOrSize: "1 pc",
       description: "Fudgy crinkle-top brownie heated fresh at the counter.",
-      image: "/images/photos/counter-display.webp",
+      image: "/images/garnish/walnut-brownie.webp",
     },
     {
       id: "sizzling-brownie",
@@ -260,7 +260,7 @@ export const siteConfig = {
       description:
         "Warm chocolate brownie crowned with a chilled scoop and hot fudge pour.",
       badge: "Hot",
-      image: "/images/photos/counter-display.webp",
+      image: "/images/garnish/walnut-brownie.webp",
     },
 
     {
@@ -272,7 +272,7 @@ export const siteConfig = {
       weightOrSize: "Scoop / Sundae",
       description:
         "Belgian Chocolate, Vanilla Bean, Strawberry, Butterscotch & Loaded Sundae Cups.",
-      image: "/images/photos/counter-display.webp",
+      image: "/images/garnish/ice-cream-sundae.webp",
     },
 
     {
@@ -282,7 +282,7 @@ export const siteConfig = {
       priceInr: 200,
       weightOrSize: '8"',
       description: "Crisp crust, herbed tomato sauce, and bubbling mozzarella.",
-      image: "/images/photos/interior-wide.webp",
+      image: "/images/garnish/paneer-pizza.webp",
     },
     {
       id: "paneer-tikka-pizza",
@@ -292,7 +292,7 @@ export const siteConfig = {
       weightOrSize: '8"',
       description:
         "Bell peppers, sweet corn, onions, spiced paneer, and melted cheese.",
-      image: "/images/photos/interior-wide.webp",
+      image: "/images/garnish/paneer-pizza.webp",
     },
     {
       id: "cheese-blast-burger",

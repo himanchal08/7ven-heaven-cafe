@@ -30,6 +30,16 @@ export const assets = {
     cherry: "/images/garnish/cherry.webp",
     sprinkles: "/images/garnish/sprinkles.webp",
     chocoCurl: "/images/garnish/choco-curl.webp",
+    rosePetal: "/images/garnish/rose-petal.webp",
+    paanPistachio: "/images/garnish/paan-pistachio.webp",
+    whiteChocoCurl: "/images/garnish/white-choco-curl.webp",
+    mangoCube: "/images/garnish/mango-cube.webp",
+    blueberries: "/images/garnish/blueberries.webp",
+    redVelvetCrumbs: "/images/garnish/red-velvet-crumbs.webp",
+    walnutBrownie: "/images/garnish/walnut-brownie.webp",
+    chocolatePastrySlice: "/images/garnish/chocolate-pastry-slice.webp",
+    iceCreamSundae: "/images/garnish/ice-cream-sundae.webp",
+    paneerPizza: "/images/garnish/paneer-pizza.webp",
   },
 
   illustrations: {
