@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Menu, Moon, Sun, Volume2, VolumeX } from "lucide-react";
+import { ArrowRight, Menu, Volume2, VolumeX } from "lucide-react";
 import { assets } from "@/config/assets";
 import { LiftDisplay } from "./chrome/LiftDisplay";
 import { LiftMenuOverlay } from "./LiftMenuOverlay";
@@ -12,11 +12,7 @@ import {
   scrollToTarget,
   useLiftFloor,
 } from "@/lib/motion/MotionProvider";
-import {
-  showToast,
-  toggleMidnightMode,
-  useMidnightMode,
-} from "@/lib/motion/floorStore";
+import { showToast } from "@/lib/motion/floorStore";
 import { useIstClock } from "@/lib/motion/useIstClock";
 import { playPop, toggleSound, useSoundEnabled } from "@/lib/motion/sound";
 
@@ -30,7 +26,6 @@ export function Navbar() {
   const pathname = usePathname();
   const { menuOpen, toggleMenu, closeMenu } = useLiftFloor();
   const soundOn = useSoundEnabled();
-  const { isMidnight } = useMidnightMode();
   const clock = useIstClock();
   const [scrolled, setScrolled] = useState(false);
   const [overLight, setOverLight] = useState(false);
@@ -137,27 +132,6 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => {
-                playPop();
-                toggleMidnightMode();
-              }}
-              aria-label={
-                isMidnight
-                  ? "Switch to After Hours lighting"
-                  : "Switch to Midnight Mode"
-              }
-              title={isMidnight ? "Midnight Mode ON" : "Toggle Midnight Mode"}
-              className={`hidden md:inline-flex h-9 w-9 items-center justify-center rounded-md border transition-colors cursor-pointer ${iconBtnTone}`}
-            >
-              {isMidnight ? (
-                <Sun className="w-[17px] h-[17px] text-[var(--halo)]" />
-              ) : (
-                <Moon className="w-[17px] h-[17px]" />
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
                 const next = toggleSound();
                 showToast(
                   next ? "Sound ON · Lift chimes active" : "Sound muted"
@@ -170,7 +144,11 @@ export function Navbar() {
               className={`hidden md:inline-flex h-9 w-9 items-center justify-center rounded-md border transition-colors cursor-pointer ${iconBtnTone}`}
             >
               {soundOn ? (
-                <Volume2 className="w-[17px] h-[17px] text-[var(--halo)]" />
+                <Volume2
+                  className={`w-[17px] h-[17px] ${
+                    isLightMode ? "text-[var(--cherry)]" : "text-[var(--halo)]"
+                  }`}
+                />
               ) : (
                 <VolumeX className="w-[17px] h-[17px]" />
               )}

@@ -4,13 +4,9 @@ import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Moon, Sun, Volume2, VolumeX, X } from "lucide-react";
+import { Volume2, VolumeX, X } from "lucide-react";
 import { setScrollLock } from "@/lib/motion/MotionProvider";
-import {
-  showToast,
-  toggleMidnightMode,
-  useMidnightMode,
-} from "@/lib/motion/floorStore";
+import { showToast } from "@/lib/motion/floorStore";
 import {
   playLiftDing,
   playPop,
@@ -42,7 +38,6 @@ export function LiftMenuOverlay({
 }: LiftMenuOverlayProps) {
   const pathname = usePathname();
   const soundOn = useSoundEnabled();
-  const { isMidnight } = useMidnightMode();
   const dialogRef = useRef<HTMLDivElement>(null);
   const prevOpenRef = useRef(false);
 
@@ -251,27 +246,6 @@ export function LiftMenuOverlay({
           </motion.div>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3 md:hidden">
-            <button
-              type="button"
-              onClick={() => {
-                playPop();
-                toggleMidnightMode();
-              }}
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--line-dark)] bg-[#150D18]/90 px-4 py-2 font-data text-[11px] tracking-[0.12em] text-[var(--buttercream)] hover:border-[var(--halo)] cursor-pointer"
-            >
-              {isMidnight ? (
-                <>
-                  <Sun className="w-3.5 h-3.5 text-[var(--halo)]" />
-                  <span>MIDNIGHT ON</span>
-                </>
-              ) : (
-                <>
-                  <Moon className="w-3.5 h-3.5 text-[var(--halo)]" />
-                  <span>MIDNIGHT OFF</span>
-                </>
-              )}
-            </button>
-
             <button
               type="button"
               onClick={() => {
