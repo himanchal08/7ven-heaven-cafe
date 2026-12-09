@@ -14,9 +14,16 @@ interface Sprinkle {
   life: number;
   maxLife: number;
   color: string;
+  kind: "capsule" | "pearl";
 }
 
-const SPRINKLE_COLORS = ["#FFC23D", "#E1213A", "#F6EAD7", "#F4C9D2"] as const;
+const SPRINKLE_COLORS = [
+  "#FFC23D",
+  "#E1213A",
+  "#F6EAD7",
+  "#F4C9D2",
+  "#A6D47D",
+] as const;
 
 export function PointerTrail() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -47,10 +54,15 @@ export function PointerTrail() {
     let rafId = 0;
     const sprinkles: Sprinkle[] = [];
 
-    const drawPill = (w: number, h: number) => {
+    const drawCapsule = (w: number, h: number) => {
       const r = h / 2;
       ctx.beginPath();
       ctx.roundRect(-w / 2, -h / 2, w, h, r);
+      ctx.fill();
+
+      ctx.fillStyle = "rgba(255, 255, 255, 0.42)";
+      ctx.beginPath();
+      ctx.roundRect(-w * 0.32, -h * 0.3, w * 0.64, Math.max(1, h * 0.28), r / 2);
       ctx.fill();
     };
 
@@ -81,9 +93,19 @@ export function PointerTrail() {
           ctx.save();
           ctx.globalAlpha = alpha;
           ctx.translate(s.x, s.y);
-          ctx.rotate(s.rot);
           ctx.fillStyle = s.color;
-          drawPill(s.len, s.thick);
+          if (s.kind === "capsule") {
+            ctx.rotate(s.rot);
+            drawCapsule(s.len, s.thick);
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, s.thick * 0.72, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "rgba(255, 255, 255, 0.52)";
+            ctx.beginPath();
+            ctx.arc(-s.thick * 0.2, -s.thick * 0.2, s.thick * 0.22, 0, Math.PI * 2);
+            ctx.fill();
+          }
           ctx.restore();
         }
       } else if (canvasActive) {
@@ -92,7 +114,6 @@ export function PointerTrail() {
         canvasActive = false;
       }
 
-      // Stop RAF automatically once all sprinkles fade (0% idle CPU)
       if (sprinkles.length > 0) {
         rafId = window.requestAnimationFrame(render);
       } else {
@@ -102,18 +123,19 @@ export function PointerTrail() {
 
     const spawn = (x: number, y: number, dx: number, dy: number) => {
       sprinkles.push({
-        x: x + (Math.random() - 0.5) * 6,
-        y: y + (Math.random() - 0.5) * 6,
-        vx: dx * 0.055 + (Math.random() - 0.5) * 1.9,
-        vy: dy * 0.045 - 0.6 - Math.random() * 1.1,
+        x: x + (Math.random() - 0.5) * 10,
+        y: y + (Math.random() - 0.5) * 10,
+        vx: dx * 0.05 + (Math.random() - 0.5) * 2.2,
+        vy: dy * 0.045 - 0.7 - Math.random() * 1.2,
         rot: Math.random() * Math.PI * 2,
         vrot: (Math.random() - 0.5) * 0.24,
-        len: 7 + Math.random() * 4,
-        thick: 2.6 + Math.random() * 1,
+        len: 7.5 + Math.random() * 4.5,
+        thick: 2.8 + Math.random() * 1.1,
         life: 0,
-        maxLife: 28 + Math.random() * 16,
+        maxLife: 32 + Math.random() * 18,
         color:
           SPRINKLE_COLORS[Math.floor(Math.random() * SPRINKLE_COLORS.length)],
+        kind: Math.random() > 0.3 ? "capsule" : "pearl",
       });
     };
 
@@ -130,10 +152,11 @@ export function PointerTrail() {
       const dy = y - lastY;
       const distSq = dx * dx + dy * dy;
 
-      if (distSq > 260 && sprinkles.length < 44) {
+      if (distSq > 160 && sprinkles.length < 64) {
         spawn(x, y, dx, dy);
-        if (distSq > 1600 && sprinkles.length < 44) {
-          spawn(x - dx * 0.4, y - dy * 0.4, dx * 0.5, dy * 0.5);
+        spawn(x - dx * 0.35, y - dy * 0.35, dx * 0.65, dy * 0.65);
+        if (distSq > 1100 && sprinkles.length < 64) {
+          spawn(x - dx * 0.68, y - dy * 0.68, dx * 0.4, dy * 0.4);
         }
         if (!rafId) rafId = window.requestAnimationFrame(render);
         lastX = x;

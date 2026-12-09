@@ -370,7 +370,7 @@ export function PipedHeroHeadline({
       });
 
       if (showSprinkles) {
-        gsap.set(".piped-sprinkle", { opacity: 0, y: -14, scale: 0.3 });
+        gsap.set(".piped-sprinkle", { opacity: 0, y: -10, scale: 0.25 });
       }
 
       tl = gsap.timeline({ paused: true, delay: startDelay });
@@ -420,10 +420,9 @@ export function PipedHeroHeadline({
             opacity: 1,
             y: 0,
             scale: 1,
-            duration: 0.38,
-            stagger: { each: 0.016, from: "random" },
+            duration: 0.36,
+            stagger: { each: 0.015, from: "random" },
             ease: "back.out(2)",
-            clearProps: "transform,opacity",
           },
           "-=0.24"
         );
@@ -702,51 +701,57 @@ export function PipedHeroHeadline({
                           sp.kind === "capsule" ? (
                             <g
                               key={spIdx}
-                              className="piped-sprinkle"
                               transform={`translate(${sp.x}, ${sp.y}) rotate(${sp.rot})`}
                             >
-                              <rect
-                                x="-7.5"
-                                y="-1.4"
-                                width="17"
-                                height="6"
-                                rx="3"
-                                fill="#4A2E14"
-                                opacity="0.34"
-                              />
-                              <rect
-                                x="-8.5"
-                                y="-3"
-                                width="17"
-                                height="6"
-                                rx="3"
-                                fill={`url(#${uid}-${sp.grad})`}
-                              />
-                              <rect
-                                x="-5.2"
-                                y="-1.7"
-                                width="10.4"
-                                height="1.4"
-                                rx="0.7"
-                                fill="#FFFFFF"
-                                opacity="0.68"
-                              />
+                              <g className="piped-sprinkle">
+                                <rect
+                                  x="-6.2"
+                                  y="-1.3"
+                                  width="14"
+                                  height="5"
+                                  rx="2.5"
+                                  fill="#4A2E14"
+                                  opacity="0.26"
+                                />
+                                <rect
+                                  x="-7"
+                                  y="-2.5"
+                                  width="14"
+                                  height="5"
+                                  rx="2.5"
+                                  fill={`url(#${uid}-${sp.grad})`}
+                                />
+                                <rect
+                                  x="-4.4"
+                                  y="-1.5"
+                                  width="8.8"
+                                  height="1.2"
+                                  rx="0.6"
+                                  fill="#FFFFFF"
+                                  opacity="0.65"
+                                />
+                              </g>
                             </g>
                           ) : (
-                            <g key={spIdx} className="piped-sprinkle">
-                              <circle
-                                cx={sp.x + 1}
-                                cy={sp.y + 1.6}
-                                r="3.9"
-                                fill="#4A2E14"
-                                opacity="0.34"
-                              />
-                              <circle
-                                cx={sp.x}
-                                cy={sp.y}
-                                r="3.9"
-                                fill={`url(#${uid}-${sp.grad})`}
-                              />
+                            <g
+                              key={spIdx}
+                              transform={`translate(${sp.x}, ${sp.y})`}
+                            >
+                              <g className="piped-sprinkle">
+                                <circle
+                                  cx={0.8}
+                                  cy={1.4}
+                                  r="3.2"
+                                  fill="#4A2E14"
+                                  opacity="0.26"
+                                />
+                                <circle
+                                  cx={0}
+                                  cy={0}
+                                  r="3.2"
+                                  fill={`url(#${uid}-${sp.grad})`}
+                                />
+                              </g>
                             </g>
                           )
                         )}
