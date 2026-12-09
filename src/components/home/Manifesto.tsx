@@ -116,7 +116,7 @@ export function Manifesto() {
           Whatever it is,
         </p>
 
-        <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-5 pt-2">
+        <div className="flex flex-col items-center md:items-start gap-4 pt-2">
           <SlotWord
             words={OCCASION_SLOTS}
             intervalMs={2200}
@@ -124,7 +124,7 @@ export function Manifesto() {
           />
 
           <span
-            className="relative inline-block font-display accent-word text-[var(--buttercream)] leading-[1.12]"
+            className="relative inline-block font-display text-[var(--halo)] leading-[1.12]"
             style={{ fontSize: "clamp(2rem, 4.4vw, 3.75rem)" }}
           >
             …deserves cake.
@@ -132,7 +132,7 @@ export function Manifesto() {
               viewBox="0 0 260 22"
               fill="none"
               aria-hidden="true"
-              className="absolute -bottom-2.5 left-0 w-full h-4 text-[var(--halo)]"
+              className="w-full h-4 mt-1 text-[var(--halo)]"
             >
               <path
                 ref={swipePathRef}

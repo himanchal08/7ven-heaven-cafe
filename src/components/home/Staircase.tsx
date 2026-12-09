@@ -18,7 +18,7 @@ const DESCENT_STEPS = [
     title: "Eight years on Shivpuri Road",
     body: "Civil Lines' favourite semi-basement cake counter for family birthdays, college hangs, and last-minute celebrations.",
     note: "street level",
-    dot: { cx: 190, cy: 127 },
+    dot: { cx: 126, cy: 77 },
   },
   {
     floor: "06",
@@ -26,7 +26,7 @@ const DESCENT_STEPS = [
     title: "Every sponge. Zero exceptions.",
     body: "Classic cakes, exotic ganaches, warm brownies, and multi-tier showstoppers, baked 100% vegetarian in our kitchen.",
     note: "pure veg bakery",
-    dot: { cx: 274, cy: 177 },
+    dot: { cx: 190, cy: 127 },
   },
   {
     floor: "05",
@@ -34,7 +34,7 @@ const DESCENT_STEPS = [
     title: "Because cravings hate office hours",
     body: "Open daily 10:00 AM to midnight. Swing by after dinner for warm brownies, cold coffee, or an 11:45 PM birthday rescue.",
     note: "midnight club",
-    dot: { cx: 358, cy: 227 },
+    dot: { cx: 274, cy: 177 },
   },
   {
     floor: "04",
@@ -42,7 +42,7 @@ const DESCENT_STEPS = [
     title: "1081 Semi Basement, Civil Lines",
     body: "Easy two-wheeler and car pull-up access right on Shivpuri Road. Just spot the warm glow one floor down.",
     note: "easy landmark",
-    dot: { cx: 442, cy: 277 },
+    dot: { cx: 358, cy: 227 },
   },
   {
     floor: "03",
@@ -50,7 +50,7 @@ const DESCENT_STEPS = [
     title: "Way more than a cake shop",
     body: "Thin-crust café pizzas, grilled club sandwiches, thick shakes, ice cream sundaes, and hot crinkle-top brownies.",
     note: "full café counter",
-    dot: { cx: 526, cy: 327 },
+    dot: { cx: 442, cy: 277 },
   },
   {
     floor: "02",
@@ -58,7 +58,7 @@ const DESCENT_STEPS = [
     title: "500g means 500g",
     body: "Every whole cake is weighed transparently right at the Civil Lines desk before boxing, with a clear printed or WhatsApp bill.",
     note: "zero guesswork",
-    dot: { cx: 610, cy: 377 },
+    dot: { cx: 526, cy: 327 },
   },
   {
     floor: "01",
@@ -66,8 +66,17 @@ const DESCENT_STEPS = [
     title: "You've reached the doorway",
     body: "Seven signature eggless cakes Jhansi asks for by name, from Triple Chocolate Indulgence to Refreshing Paan Exotic.",
     note: "welcome to B1",
-    dot: { cx: 726, cy: 426 },
+    dot: { cx: 610, cy: 377 },
   },
+] as const;
+
+const HANDRAIL_OUTLINE =
+  "M 140 31 H 184 L 616 288 C 621 291 616 299 610 296 L 180 41 H 140 C 134 41 134 31 140 31 Z";
+
+const HANDRAIL_POSTS = [
+  "M 218 64 V 80",
+  "M 386 164 V 180",
+  "M 554 264 V 280",
 ] as const;
 
 const STEP_PATHS = [
@@ -97,158 +106,93 @@ export function Staircase() {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
+      const setupStairTimeline = (endOffset: string, scrubAmount: number) => {
+        const paths = pathRefs.current.filter(Boolean) as SVGPathElement[];
+        paths.forEach((p) => {
+          const len = p.getTotalLength();
+          gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+        });
+
+        if (handrailRef.current) {
+          const hLen = handrailRef.current.getTotalLength();
+          gsap.set(handrailRef.current, {
+            strokeDasharray: hLen,
+            strokeDashoffset: hLen,
+          });
+        }
+        if (doorwayRef.current) {
+          const dLen = doorwayRef.current.getTotalLength();
+          gsap.set(doorwayRef.current, {
+            strokeDasharray: dLen,
+            strokeDashoffset: dLen,
+          });
+        }
+
+        let lastReported = -1;
+
+        const tl = gsap.timeline({
+          onUpdate: () => {
+            const t = tl.time();
+            // Each step path drops 50px + runs 42px to its dot out of 134px (~0.686),
+            // so switching at 0.66 keeps the active beacon locked to the stroke tip.
+            const idx =
+              t < 0.66
+                ? 0
+                : Math.min(DESCENT_STEPS.length - 1, Math.floor(t + 0.34));
+            if (idx !== lastReported) {
+              lastReported = idx;
+              setActiveIdx(idx);
+              const step = DESCENT_STEPS[idx];
+              setCurrentFloor(step.floor, step.stat);
+            }
+          },
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: endOffset,
+            scrub: scrubAmount,
+            pin: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        paths.forEach((p, idx) => {
+          tl.to(
+            p,
+            {
+              strokeDashoffset: 0,
+              duration: 1,
+              ease: "none",
+            },
+            idx,
+          );
+        });
+
+        if (handrailRef.current) {
+          tl.to(
+            handrailRef.current,
+            { strokeDashoffset: 0, duration: 5.5, ease: "none" },
+            0.3,
+          );
+        }
+        if (doorwayRef.current) {
+          tl.to(
+            doorwayRef.current,
+            { strokeDashoffset: 0, duration: 1.2, ease: "none" },
+            5.8,
+          );
+        }
+      };
+
       mm.add(
         "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
-        () => {
-          const paths = pathRefs.current.filter(Boolean) as SVGPathElement[];
-          paths.forEach((p) => {
-            const len = p.getTotalLength();
-            gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
-          });
-
-          if (handrailRef.current) {
-            const hLen = handrailRef.current.getTotalLength();
-            gsap.set(handrailRef.current, {
-              strokeDasharray: hLen,
-              strokeDashoffset: hLen,
-            });
-          }
-          if (doorwayRef.current) {
-            const dLen = doorwayRef.current.getTotalLength();
-            gsap.set(doorwayRef.current, {
-              strokeDasharray: dLen,
-              strokeDashoffset: dLen,
-            });
-          }
-
-          let lastReported = -1;
-
-          const tl = gsap.timeline({
-            scrollTrigger: {
-              trigger: section,
-              start: "top top",
-              end: "+=2800",
-              scrub: 0.8,
-              pin: true,
-              anticipatePin: 1,
-              invalidateOnRefresh: true,
-              onUpdate: (self) => {
-                const idx = Math.min(
-                  DESCENT_STEPS.length - 1,
-                  Math.floor(self.progress * DESCENT_STEPS.length)
-                );
-                if (idx !== lastReported) {
-                  lastReported = idx;
-                  setActiveIdx(idx);
-                  const step = DESCENT_STEPS[idx];
-                  setCurrentFloor(step.floor, step.stat);
-                }
-              },
-            },
-          });
-
-          paths.forEach((p, idx) => {
-            tl.to(
-              p,
-              {
-                strokeDashoffset: 0,
-                duration: 1,
-                ease: "none",
-              },
-              idx
-            );
-          });
-
-          if (handrailRef.current) {
-            tl.to(
-              handrailRef.current,
-              { strokeDashoffset: 0, duration: 5.5, ease: "none" },
-              0.3
-            );
-          }
-          if (doorwayRef.current) {
-            tl.to(
-              doorwayRef.current,
-              { strokeDashoffset: 0, duration: 1.2, ease: "none" },
-              5.8
-            );
-          }
-        }
+        () => setupStairTimeline("+=2800", 0.8),
       );
 
       mm.add(
         "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
-        () => {
-          const paths = pathRefs.current.filter(Boolean) as SVGPathElement[];
-          paths.forEach((p) => {
-            const len = p.getTotalLength();
-            gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
-          });
-
-          if (handrailRef.current) {
-            const hLen = handrailRef.current.getTotalLength();
-            gsap.set(handrailRef.current, {
-              strokeDasharray: hLen,
-              strokeDashoffset: hLen,
-            });
-          }
-          if (doorwayRef.current) {
-            const dLen = doorwayRef.current.getTotalLength();
-            gsap.set(doorwayRef.current, {
-              strokeDasharray: dLen,
-              strokeDashoffset: dLen,
-            });
-          }
-
-          let lastReported = -1;
-
-          const mobileTl = gsap.timeline({
-            scrollTrigger: {
-              trigger: section,
-              start: "top top",
-              end: "+=1400",
-              pin: true,
-              scrub: 0.6,
-              anticipatePin: 1,
-              invalidateOnRefresh: true,
-              onUpdate: (self) => {
-                const idx = Math.min(
-                  DESCENT_STEPS.length - 1,
-                  Math.floor(self.progress * DESCENT_STEPS.length)
-                );
-                if (idx !== lastReported) {
-                  lastReported = idx;
-                  setActiveIdx(idx);
-                  const step = DESCENT_STEPS[idx];
-                  setCurrentFloor(step.floor, step.stat);
-                }
-              },
-            },
-          });
-
-          paths.forEach((p, idx) => {
-            mobileTl.to(
-              p,
-              { strokeDashoffset: 0, duration: 1, ease: "none" },
-              idx
-            );
-          });
-
-          if (handrailRef.current) {
-            mobileTl.to(
-              handrailRef.current,
-              { strokeDashoffset: 0, duration: 5.5, ease: "none" },
-              0.3
-            );
-          }
-          if (doorwayRef.current) {
-            mobileTl.to(
-              doorwayRef.current,
-              { strokeDashoffset: 0, duration: 1.2, ease: "none" },
-              5.8
-            );
-          }
-        }
+        () => setupStairTimeline("+=1400", 0.6),
       );
     }, section);
 
@@ -285,7 +229,9 @@ export function Staircase() {
           </span>
           <div
             className={`inline-flex items-center gap-1.5 font-data text-lg sm:text-xl leading-none tracking-[0.08em] ${
-              isDarkSurface ? "text-[var(--halo)]" : "text-[var(--accent-light)]"
+              isDarkSurface
+                ? "text-[var(--halo)]"
+                : "text-[var(--accent-light)]"
             }`}
           >
             <span>STEP</span>
@@ -325,8 +271,12 @@ export function Staircase() {
                 {STEP_PATHS.map((d, i) => (
                   <path key={`ghost-${i}`} d={d} />
                 ))}
-                <path d="M 164 42 L 644 326" />
+                <path d={HANDRAIL_OUTLINE} />
+                {HANDRAIL_POSTS.map((d, i) => (
+                  <path key={`post-ghost-${i}`} d={d} />
+                ))}
                 <path d="M 692 426 L 692 318 L 762 318 L 762 426" />
+                <path d="M 699 426 L 699 325 L 755 325 L 755 426" />
               </g>
 
               <path
@@ -348,25 +298,30 @@ export function Staircase() {
                 />
               ))}
 
-              <path
-                id="handrail"
-                ref={handrailRef}
-                d="M 164 42 L 644 326"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeOpacity="0.7"
-              />
+              <g stroke="currentColor" strokeOpacity="0.72" strokeWidth="1.8">
+                <path id="handrail" ref={handrailRef} d={HANDRAIL_OUTLINE} />
+                {HANDRAIL_POSTS.map((d, i) => (
+                  <path key={`post-${i}`} d={d} />
+                ))}
+              </g>
 
-              <path
-                ref={doorwayRef}
-                d="M 692 426 L 692 318 L 762 318 L 762 426"
-                stroke={isDarkSurface ? "var(--halo)" : "var(--cherry)"}
-                strokeWidth="2.8"
-              />
+              <g stroke={isDarkSurface ? "var(--halo)" : "var(--cherry)"}>
+                <path
+                  ref={doorwayRef}
+                  d="M 692 426 L 692 318 L 762 318 L 762 426"
+                  strokeWidth="2.6"
+                />
+                <path
+                  d="M 699 426 L 699 325 L 755 325 L 755 426"
+                  strokeWidth="1.4"
+                  strokeOpacity="0.65"
+                />
+                <circle cx="707" cy="378" r="2.6" strokeWidth="1.4" />
+              </g>
 
               <text
                 x="727"
-                y="376"
+                y="366"
                 textAnchor="middle"
                 fill={isDarkSurface ? "var(--halo)" : "var(--cherry)"}
                 stroke="none"
@@ -381,6 +336,9 @@ export function Staircase() {
               {DESCENT_STEPS.map((s, idx) => {
                 const isActive = idx === activeIdx;
                 const isPassed = idx < activeIdx;
+                const accentHex = isDarkSurface
+                  ? "var(--halo)"
+                  : "var(--accent-light)";
                 return (
                   <g
                     key={s.floor}
@@ -391,31 +349,55 @@ export function Staircase() {
                     }}
                     className="cursor-pointer"
                   >
+                    <text
+                      x={s.dot.cx}
+                      y={s.dot.cy - 15}
+                      textAnchor="middle"
+                      fill={isActive ? accentHex : "currentColor"}
+                      fillOpacity={isActive ? 1 : isPassed ? 0.8 : 0.48}
+                      stroke="none"
+                      fontSize="12"
+                      fontWeight="600"
+                      letterSpacing="1.2"
+                      className="font-data"
+                    >
+                      {s.floor}
+                    </text>
+
                     {isActive && (
-                      <circle
-                        cx={s.dot.cx}
-                        cy={s.dot.cy}
-                        r="13"
-                        fill={isDarkSurface ? "var(--halo)" : "var(--cherry)"}
-                        fillOpacity="0.18"
-                      />
+                      <>
+                        <circle
+                          cx={s.dot.cx}
+                          cy={s.dot.cy}
+                          r="17"
+                          fill={accentHex}
+                          fillOpacity="0.18"
+                        />
+                        <circle
+                          cx={s.dot.cx}
+                          cy={s.dot.cy}
+                          r="10"
+                          fill={accentHex}
+                          fillOpacity="0.34"
+                        />
+                      </>
                     )}
                     <circle
                       cx={s.dot.cx}
                       cy={s.dot.cy}
-                      r={isActive ? "6.5" : "4"}
+                      r={isActive ? "5.2" : "3.8"}
                       fill={
                         isActive
                           ? isDarkSurface
-                            ? "var(--halo)"
-                            : "var(--cherry)"
+                            ? "var(--buttercream)"
+                            : "#FFFFFF"
                           : isPassed
                             ? "currentColor"
                             : isDarkSurface
                               ? "var(--night)"
                               : "var(--buttercream)"
                       }
-                      stroke="currentColor"
+                      stroke={isActive ? accentHex : "currentColor"}
                       strokeWidth="1.8"
                     />
                   </g>
@@ -440,40 +422,6 @@ export function Staircase() {
 
           <div className="lg:col-span-5 flex flex-col justify-between gap-4 lg:gap-8 text-center lg:text-left items-center lg:items-start">
             <div className="w-full space-y-2.5 lg:space-y-4">
-              <div className="inline-flex items-center gap-3">
-                <span
-                  className={`relative inline-flex h-7 overflow-hidden items-center font-data text-2xl leading-none tracking-[0.08em] ${
-                    isDarkSurface ? "text-[var(--halo)]" : "text-[var(--accent-light)]"
-                  }`}
-                >
-                  <AnimatePresence mode="wait" initial={false}>
-                    <motion.span
-                      key={current.floor}
-                      initial={prefersReduced ? false : { y: 18, opacity: 0 }}
-                      animate={{ y: 0, opacity: 1 }}
-                      exit={prefersReduced ? undefined : { y: -18, opacity: 0 }}
-                      transition={{ duration: 0.22 }}
-                      className="block leading-none"
-                    >
-                      {current.floor}
-                    </motion.span>
-                  </AnimatePresence>
-                </span>
-                <span
-                  aria-hidden="true"
-                  className={`h-px w-6 ${
-                    isDarkSurface ? "bg-[var(--buttercream)]/25" : "bg-night/25"
-                  }`}
-                />
-                <span
-                  className={`font-data text-lg leading-none uppercase tracking-[0.08em] ${
-                    isDarkSurface ? "text-[var(--buttercream)]/70" : "text-night/65"
-                  }`}
-                >
-                  {current.note}
-                </span>
-              </div>
-
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={current.floor}
@@ -494,7 +442,9 @@ export function Staircase() {
 
                   <h3
                     className={`font-display text-lg sm:text-2xl font-medium leading-[1.24] ${
-                      isDarkSurface ? "text-[var(--halo)]" : "text-[var(--accent-light)]"
+                      isDarkSurface
+                        ? "text-[var(--halo)]"
+                        : "text-[var(--accent-light)]"
                     }`}
                   >
                     {current.title}
@@ -519,7 +469,9 @@ export function Staircase() {
               <div className="flex items-center justify-center lg:justify-between mb-2 lg:mb-3">
                 <p
                   className={`font-data text-base leading-none tracking-[0.08em] ${
-                    isDarkSurface ? "text-[var(--buttercream)]/60" : "text-night/55"
+                    isDarkSurface
+                      ? "text-[var(--buttercream)]/60"
+                      : "text-night/55"
                   }`}
                 >
                   SELECT STEP OR SCROLL ↓
