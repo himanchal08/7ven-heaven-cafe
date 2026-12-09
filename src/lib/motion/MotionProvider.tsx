@@ -63,6 +63,7 @@ const ROUTE_FLOORS: Record<string, { code: string; label: string }> = {
   "/cakes": { code: "03", label: "THE LOOKBOOK" },
   "/catering": { code: "02", label: "BIG DAYS" },
   "/visit": { code: "B1", label: "FIND HEAVEN" },
+  "/links": { code: "B1", label: "BIO LINKS" },
   "/policies": { code: "P", label: "FINE PRINT" },
   "/legal": { code: "P", label: "FINE PRINT" },
 };

@@ -138,7 +138,7 @@ export function GlobalChrome() {
 
   return (
     <>
-      <LiftDoors />
+      {pathname !== "/links" && <LiftDoors />}
       <PointerTrail />
       <ToastStack />
       <canvas
