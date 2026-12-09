@@ -2,25 +2,21 @@
 
 import React, { useEffect, useRef } from "react";
 
-interface Ember {
+interface Sprinkle {
   x: number;
   y: number;
   vx: number;
   vy: number;
-  size: number;
+  rot: number;
+  vrot: number;
+  len: number;
+  thick: number;
   life: number;
   maxLife: number;
   color: string;
-  glow: boolean;
 }
 
-const PALETTE = [
-  { color: "#FFC23D", glow: true },
-  { color: "#FFD166", glow: true },
-  { color: "#F6EAD7", glow: false },
-  { color: "#F4C9D2", glow: false },
-  { color: "#E1213A", glow: true },
-];
+const SPRINKLE_COLORS = ["#FFC23D", "#E1213A", "#F6EAD7", "#F4C9D2"] as const;
 
 export function PointerTrail() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -49,47 +45,45 @@ export function PointerTrail() {
     let lastY = -999;
     let canvasActive = false;
     let rafId = 0;
-    const embers: Ember[] = [];
+    const sprinkles: Sprinkle[] = [];
+
+    const drawPill = (w: number, h: number) => {
+      const r = h / 2;
+      ctx.beginPath();
+      ctx.roundRect(-w / 2, -h / 2, w, h, r);
+      ctx.fill();
+    };
 
     const render = () => {
-      if (embers.length > 0) {
+      if (sprinkles.length > 0) {
         if (!canvasActive) {
           canvas.style.display = "block";
           canvasActive = true;
         }
         ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-        for (let i = embers.length - 1; i >= 0; i--) {
-          const p = embers[i];
-          p.life += 1;
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vx *= 0.96;
-          p.vy -= 0.015;
+        for (let i = sprinkles.length - 1; i >= 0; i--) {
+          const s = sprinkles[i];
+          s.life += 1;
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vx *= 0.985;
+          s.vy += 0.085;
+          s.rot += s.vrot;
 
-          const progress = p.life / p.maxLife;
+          const progress = s.life / s.maxLife;
           if (progress >= 1) {
-            embers.splice(i, 1);
+            sprinkles.splice(i, 1);
             continue;
           }
 
-          const alpha = (1 - progress) * (1 - progress) * 0.85;
-          const radius = Math.max(0.6, p.size * (1 - progress * 0.45));
-
+          const alpha = (1 - progress * progress) * 0.92;
           ctx.save();
           ctx.globalAlpha = alpha;
-          if (p.glow) {
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, radius * 2.8, 0, Math.PI * 2);
-            ctx.fillStyle = p.color;
-            ctx.globalAlpha = alpha * 0.22;
-            ctx.fill();
-            ctx.globalAlpha = alpha;
-          }
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
-          ctx.fillStyle = p.color;
-          ctx.fill();
+          ctx.translate(s.x, s.y);
+          ctx.rotate(s.rot);
+          ctx.fillStyle = s.color;
+          drawPill(s.len, s.thick);
           ctx.restore();
         }
       } else if (canvasActive) {
@@ -98,8 +92,8 @@ export function PointerTrail() {
         canvasActive = false;
       }
 
-      // Stop RAF automatically once all embers fade (0% idle CPU)
-      if (embers.length > 0) {
+      // Stop RAF automatically once all sprinkles fade (0% idle CPU)
+      if (sprinkles.length > 0) {
         rafId = window.requestAnimationFrame(render);
       } else {
         rafId = 0;
@@ -107,21 +101,19 @@ export function PointerTrail() {
     };
 
     const spawn = (x: number, y: number, dx: number, dy: number) => {
-      const pick =
-        Math.random() < 0.72
-          ? PALETTE[Math.floor(Math.random() * 2)]
-          : PALETTE[2 + Math.floor(Math.random() * 3)];
-
-      embers.push({
-        x: x + (Math.random() - 0.5) * 4,
-        y: y + (Math.random() - 0.5) * 4,
-        vx: dx * 0.06 + (Math.random() - 0.5) * 0.8,
-        vy: dy * 0.06 - 0.25 - Math.random() * 0.55,
-        size: 1.4 + Math.random() * 1.9,
+      sprinkles.push({
+        x: x + (Math.random() - 0.5) * 6,
+        y: y + (Math.random() - 0.5) * 6,
+        vx: dx * 0.055 + (Math.random() - 0.5) * 1.9,
+        vy: dy * 0.045 - 0.6 - Math.random() * 1.1,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.24,
+        len: 7 + Math.random() * 4,
+        thick: 2.6 + Math.random() * 1,
         life: 0,
-        maxLife: 24 + Math.random() * 18,
-        color: pick.color,
-        glow: pick.glow,
+        maxLife: 28 + Math.random() * 16,
+        color:
+          SPRINKLE_COLORS[Math.floor(Math.random() * SPRINKLE_COLORS.length)],
       });
     };
 
@@ -138,10 +130,10 @@ export function PointerTrail() {
       const dy = y - lastY;
       const distSq = dx * dx + dy * dy;
 
-      if (distSq > 64 && embers.length < 48) {
+      if (distSq > 260 && sprinkles.length < 44) {
         spawn(x, y, dx, dy);
-        if (distSq > 900 && embers.length < 48) {
-          spawn(x - dx * 0.45, y - dy * 0.45, dx * 0.5, dy * 0.5);
+        if (distSq > 1600 && sprinkles.length < 44) {
+          spawn(x - dx * 0.4, y - dy * 0.4, dx * 0.5, dy * 0.5);
         }
         if (!rafId) rafId = window.requestAnimationFrame(render);
         lastX = x;

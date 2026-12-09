@@ -11,7 +11,7 @@ interface SlotWordProps {
 
 export function SlotWord({
   words,
-  intervalMs = 2400,
+  intervalMs = 2200,
   className = "",
 }: SlotWordProps) {
   const prefersReduced = useReducedMotion();
@@ -27,7 +27,7 @@ export function SlotWord({
 
   return (
     <span
-      className={`relative inline-flex items-center justify-center overflow-hidden rounded-lg bg-[var(--buttercream)] px-4 sm:px-6 py-1 sm:py-1.5 text-[var(--night)] align-baseline ${className}`}
+      className={`relative inline-flex items-center justify-center overflow-hidden rounded-lg border border-[var(--cherry)]/35 bg-[var(--cherry)]/12 px-4 sm:px-6 py-1 sm:py-1.5 text-[var(--cherry)] align-baseline ${className}`}
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span

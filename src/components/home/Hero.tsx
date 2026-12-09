@@ -4,11 +4,8 @@ import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
 import { CountdownChip } from "@/components/ui/CountdownChip";
-import { IcingButton } from "@/components/ui/IcingButton";
-import { ScribbleArrow } from "@/components/type/Scribble";
 import { HeroSliceStage } from "@/components/three/HeroSliceStage";
 import { scrollToTarget } from "@/lib/motion/MotionProvider";
 import { playPop } from "@/lib/motion/sound";
@@ -20,6 +17,9 @@ export function Hero() {
   const line1Ref = useRef<HTMLSpanElement>(null);
   const line2Ref = useRef<HTMLSpanElement>(null);
   const line3Ref = useRef<HTMLSpanElement>(null);
+  const arrowTopRef = useRef<SVGPathElement>(null);
+  const arrowBottomRef = useRef<SVGPathElement>(null);
+  const arrowHeadRef = useRef<SVGPathElement>(null);
   const stageWrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -46,31 +46,55 @@ export function Hero() {
           mask: "chars",
         });
 
+        const drawPaths = [
+          arrowTopRef.current,
+          arrowBottomRef.current,
+          arrowHeadRef.current,
+        ].filter(Boolean) as SVGPathElement[];
+
+        drawPaths.forEach((p) => {
+          const len = p.getTotalLength();
+          gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+        });
+
         const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
 
         tl.from([l1, l2], {
           yPercent: 110,
           opacity: 0,
-          duration: 0.95,
-          stagger: 0.11,
+          duration: 0.9,
+          stagger: 0.08,
           clearProps: "transform",
-        }).from(
-          split3.chars,
-          {
-            yPercent: -108,
-            rotate: -4,
-            opacity: 0,
-            duration: 0.72,
-            stagger: 0.032,
-            ease: "back.out(1.45)",
-            clearProps: "transform",
-          },
-          "-=0.55"
-        );
+        })
+          .from(
+            split3.chars,
+            {
+              yPercent: -112,
+              rotate: -4,
+              opacity: 0,
+              duration: 0.72,
+              stagger: 0.03,
+              ease: "back.out(1.6)",
+              clearProps: "transform",
+            },
+            "-=0.52"
+          )
+          .to(
+            drawPaths,
+            {
+              strokeDashoffset: 0,
+              duration: 0.65,
+              stagger: 0.14,
+              ease: "power2.out",
+            },
+            "-=0.35"
+          );
 
         if (stageWrapRef.current) {
           gsap.to(stageWrapRef.current, {
-            yPercent: -12,
+            yPercent: -10,
+            rotateY: 16,
+            rotateZ: 2.5,
             ease: "none",
             scrollTrigger: {
               trigger: section,
@@ -96,7 +120,7 @@ export function Hero() {
 
     // Sync hero reveal right as the lift doors open (with safe fallback timeout)
     window.addEventListener("7h:doors-open", triggerOnce, { once: true });
-    const fallbackId = window.setTimeout(triggerOnce, 980);
+    const fallbackId = window.setTimeout(triggerOnce, 1050);
 
     return () => {
       cancelled = true;
@@ -111,131 +135,141 @@ export function Hero() {
     <section
       ref={sectionRef}
       data-floor="G"
-      data-floor-label="STREET LEVEL"
-      aria-label="7ven Heaven Cafe: Heaven is downstairs"
-      className="relative min-h-[100svh] w-full bg-after-hours text-[var(--buttercream)] flex flex-col justify-between pt-24 sm:pt-28 pb-8 overflow-x-clip"
+      data-floor-label="HERO"
+      aria-label="7ven Heaven Cafe: Heaven is one floor downstairs"
+      className="relative min-h-[100svh] w-full bg-after-hours text-[var(--buttercream)] flex flex-col justify-between pt-20 sm:pt-24 pb-7 sm:pb-8 overflow-x-clip"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-1/2 hidden lg:block w-px bg-[var(--line-dark)] opacity-35"
-      />
-
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] flex-1 flex flex-col justify-center px-5 sm:px-8 md:px-10 lg:px-12 py-4 sm:py-6">
-        <div className="flex flex-col md:flex-row items-center md:justify-between gap-3 sm:gap-4 mb-8 sm:mb-10 text-center md:text-left">
-          <p className="font-led text-[10px] sm:text-[11px] tracking-[0.14em] sm:tracking-[0.16em] text-[var(--muted-on-dark)]">
-            NO. 1081 · SEMI BASEMENT · SHIVPURI RD, JHANSI · EST.{" "}
-            {siteConfig.established}
-          </p>
-          <CountdownChip />
-        </div>
-
-        <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center">
-          <div className="lg:col-span-8 relative z-20 text-center lg:text-left">
-            <h1
-              className="candle-glow-text select-none"
-              style={{ fontSize: "clamp(3.2rem, 9.6vw, 9.6rem)" }}
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] flex-1 flex flex-col items-center justify-center px-5 sm:px-8 md:px-10 py-6 sm:py-8">
+        <div className="relative w-full max-w-[1220px] flex flex-col lg:block items-center">
+          <div className="hidden lg:flex flex-col items-center absolute left-[2%] xl:left-[4%] top-[24%] z-30 pointer-events-none select-none">
+            <svg
+              width="72"
+              height="68"
+              viewBox="0 0 72 68"
+              fill="none"
+              aria-hidden="true"
+              className="text-[var(--halo)] -mb-1 ml-6"
             >
+              <path
+                ref={arrowTopRef}
+                d="M 64 4 C 28 10, 12 32, 16 64"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+              />
+            </svg>
+
+            <p className="font-scribble text-xl xl:text-2xl leading-tight text-center text-[var(--halo)] -rotate-[5deg] px-1">
+              yes, it&apos;s a
+              <br />
+              basement.
+            </p>
+
+            <svg
+              width="86"
+              height="82"
+              viewBox="0 0 86 82"
+              fill="none"
+              aria-hidden="true"
+              className="text-[var(--halo)] -mt-1 ml-12"
+            >
+              <path
+                ref={arrowBottomRef}
+                d="M 10 4 C 24 38, 46 58, 76 74"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+              />
+              <path
+                ref={arrowHeadRef}
+                d="M 62 76 L 78 75 L 70 60"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+
+          <div className="relative z-20 text-center">
+            <h1 className="candle-glow-text select-none text-[var(--buttercream)]">
               <span className="block overflow-hidden pb-1">
-                <span ref={line1Ref} className="font-shout block">
+                <span
+                  ref={line1Ref}
+                  className="font-shout block leading-[0.84]"
+                  style={{ fontSize: "clamp(3.8rem, 13vw, 11.8rem)" }}
+                >
                   HEAVEN IS
                 </span>
               </span>
 
-              <span className="block overflow-hidden pb-2 -mt-1 sm:-mt-2">
+              <span className="block overflow-hidden py-1 -mt-1 sm:-mt-2">
                 <span
                   ref={line2Ref}
-                  className="font-whisper block text-[var(--halo)] lg:pl-8 xl:pl-10"
-                  style={{ fontSize: "clamp(2.9rem, 9vw, 8.8rem)" }}
+                  className="font-whisper block text-[var(--buttercream)] leading-[0.9]"
+                  style={{ fontSize: "clamp(3.2rem, 11vw, 9.6rem)" }}
                 >
                   one floor
                 </span>
               </span>
 
               <span className="block -mt-1 sm:-mt-3">
-                <span ref={line3Ref} className="font-shout block">
+                <span
+                  ref={line3Ref}
+                  className="font-shout block leading-[0.84]"
+                  style={{ fontSize: "clamp(3.8rem, 13vw, 11.8rem)" }}
+                >
                   DOWNSTAIRS.
                 </span>
               </span>
             </h1>
 
-            <div className="mt-5 sm:mt-6 flex items-center justify-center lg:justify-start gap-3 lg:pl-4 mx-auto lg:mx-0 max-w-md">
-              <ScribbleArrow
-                direction="down-right"
-                immediate
-                delay={1.1}
-                className="hidden sm:block w-12 h-9 sm:w-14 sm:h-10 shrink-0 -mt-1"
-              />
-              <p className="font-scribble text-xl sm:text-2xl text-[var(--halo)] -rotate-1 lg:-rotate-2">
-                Yes, it&apos;s a basement. No, we&apos;re not sorry.
-              </p>
-            </div>
+            <p className="mt-4 lg:hidden font-scribble text-xl sm:text-2xl text-[var(--halo)] -rotate-[4deg]">
+              yes, it&apos;s a basement.
+            </p>
           </div>
 
           <div
             ref={stageWrapRef}
-            className="lg:col-span-4 lg:-ml-8 xl:-ml-14 relative z-10"
+            className="mt-6 lg:mt-0 lg:absolute lg:right-[-1%] xl:right-[2%] lg:top-[52%] lg:-translate-y-1/2 z-30 will-change-transform [perspective:1100px]"
           >
             <HeroSliceStage />
           </div>
         </div>
-
-        <div className="mt-8 sm:mt-12 lg:mt-14 pt-6 border-t border-[var(--line-dark)] flex flex-col md:flex-row items-center md:items-end justify-between gap-6 text-center md:text-left">
-          <p className="max-w-md text-sm sm:text-base lg:text-lg text-[var(--muted-on-dark)] leading-relaxed">
-            100% eggless celebration cakes, warm crinkle-top brownies, ice
-            cream, and late-night café bites opposite Pramod Petrol Pump, open
-            daily till midnight.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center md:justify-end gap-3.5">
-            <IcingButton
-              href="/#order-cake"
-              variant="cherry"
-              className="px-7 py-3.5 text-sm sm:text-base tracking-wide"
-            >
-              <span>Order a cake</span>
-              <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
-            </IcingButton>
-
-            <IcingButton
-              href="/menu"
-              variant="ghost-dark"
-              className="px-6 py-3.5 text-sm sm:text-base"
-            >
-              <span>The Counter (30+)</span>
-            </IcingButton>
-          </div>
-        </div>
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-12 pt-4 flex items-center justify-center sm:justify-between">
+      <div className="relative z-20 mx-auto w-full max-w-[1440px] px-5 sm:px-8 md:px-10 pt-2 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+        <CountdownChip className="order-2 md:order-1" />
+
         <button
           type="button"
           onClick={() => {
             playPop();
             scrollToTarget("#the-stairs");
           }}
-          className="group inline-flex items-center gap-3 font-led text-[11px] tracking-[0.18em] text-[var(--buttercream)]/70 hover:text-[var(--halo)] transition-colors cursor-pointer"
+          className="order-1 md:order-2 group inline-flex items-center gap-2.5 font-body text-sm text-[var(--buttercream)]/80 hover:text-[var(--halo)] transition-colors cursor-pointer"
         >
           <svg
             viewBox="0 0 28 24"
             fill="none"
-            className="w-5 h-5 text-[var(--halo)] transition-transform duration-300 group-hover:translate-y-1"
+            className="w-5 h-5 text-[var(--buttercream)]/75 group-hover:text-[var(--halo)] transition-transform duration-300 group-hover:translate-y-1"
             aria-hidden="true"
           >
             <path
-              d="M2 4 H9 V10 H16 V16 H23 V22"
+              d="M2 20 H8 V14 H14 V8 H20 V2"
               stroke="currentColor"
-              strokeWidth="2"
+              strokeWidth="1.8"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
           </svg>
-          <span>TAKE THE STAIRS ↓</span>
+          <span>take the stairs ↓</span>
         </button>
 
-        <span className="hidden sm:inline-block font-led text-[10px] tracking-[0.18em] text-[var(--buttercream)]/40">
-          TYPE 777 FOR A SURPRISE
-        </span>
+        <div className="order-3 font-data text-[10px] leading-snug tracking-[0.16em] text-[var(--buttercream)]/55 text-center md:text-right">
+          <p>JHANSI · EST. {siteConfig.established}</p>
+          <p>SCROLL TO DESCEND</p>
+        </div>
       </div>
     </section>
   );

@@ -43,26 +43,26 @@ export default function HomePage() {
 
         <CakeBuilder />
 
+        <ReceiptWall />
+
         <IcingDripDivider
           topColor="var(--buttercream)"
           bottomColor="var(--night)"
         />
 
-        <ReceiptWall />
+        <FindHeaven />
 
         <IcingDripDivider
           topColor="var(--night)"
           bottomColor="var(--buttercream)"
         />
 
-        <FindHeaven />
-
         <section
           id="faq"
           data-floor="01"
           data-floor-label="GOOD TO KNOW"
           aria-label="Frequently asked questions"
-          className="relative bg-[var(--buttercream)] text-[var(--night)] py-16 md:py-24 border-t border-[var(--line-light)]"
+          className="relative bg-[var(--buttercream)] text-[var(--night)] py-16 md:py-24"
         >
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div className="lg:col-span-4 space-y-4 lg:sticky lg:top-24 text-center lg:text-left">
@@ -87,6 +87,11 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        <IcingDripDivider
+          topColor="var(--buttercream)"
+          bottomColor="var(--night)"
+        />
       </main>
 
       <Footer showGame />

@@ -61,6 +61,7 @@ export function CakeBuilder() {
   const [time, setTime] = useState("09:00 PM");
   const [notes, setNotes] = useState("");
   const [candleLit, setCandleLit] = useState(false);
+  const [openingWa, setOpeningWa] = useState(false);
 
   // Sync automatically when a user clicks "Make it mine" in SevenWonders
   useEffect(() => {
@@ -92,8 +93,9 @@ export function CakeBuilder() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setCandleLit(true);
+    setOpeningWa(true);
     playCandleWhoosh();
-    showToast("Candle lit! Opening Civil Lines kitchen WhatsApp 🕯️");
+    showToast("Opening WhatsApp… ✓");
 
     const message = [
       `Hi 7ven Heaven Cafe! I'd like to confirm a custom 100% eggless cake order:`,
@@ -111,11 +113,11 @@ export function CakeBuilder() {
       .filter(Boolean)
       .join("\n");
 
-    window.open(
-      siteConfig.contact.whatsappPrefill(message),
-      "_blank",
-      "noopener,noreferrer"
-    );
+    const url = siteConfig.contact.whatsappPrefill(message);
+    window.setTimeout(() => {
+      window.open(url, "_blank", "noopener,noreferrer");
+      setOpeningWa(false);
+    }, 450);
   };
 
   return (
@@ -149,9 +151,9 @@ export function CakeBuilder() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          <div className="lg:col-span-5 cake-sticky-media space-y-5">
-            <div className="relative overflow-hidden rounded-2xl border border-[var(--night)]/15 bg-[var(--night)] p-6 sm:p-8 text-[var(--buttercream)] shadow-2xl shadow-[var(--night)]/20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <div className="lg:col-span-5 cake-sticky-media rounded-3xl bg-[#F4C9D2]/65 border border-[#150D18]/12 p-3 sm:p-4 space-y-5">
+            <div className="relative overflow-hidden rounded-2xl border border-[var(--night)]/15 bg-[#150D18] p-6 sm:p-8 text-[var(--buttercream)] shadow-2xl shadow-[var(--night)]/20">
               <div className="flex items-center justify-between gap-2 pb-4 border-b border-[var(--line-dark)]">
                 <span className="font-led text-[10px] tracking-[0.16em] text-[var(--halo)]">
                   LIVE CAKE PREVIEW · {weight.label.toUpperCase()}
@@ -228,9 +230,10 @@ export function CakeBuilder() {
 
                   <motion.g
                     key={`${sponge.name}-${weight.layers}`}
-                    initial={{ y: -14, opacity: 0.4 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{ type: "spring", stiffness: 360, damping: 24 }}
+                    initial={{ y: -22, scaleY: 1.12, scaleX: 0.92, opacity: 0.4 }}
+                    animate={{ y: 0, scaleY: 1, scaleX: 1, opacity: 1 }}
+                    transition={{ type: "spring", stiffness: 380, damping: 20 }}
+                    style={{ transformOrigin: "180px 230px" }}
                   >
                     <rect
                       x="76"
@@ -439,8 +442,19 @@ export function CakeBuilder() {
                 </dd>
 
                 <dt className="text-[var(--muted-on-dark)]">EST. PRICE</dt>
-                <dd className="text-right text-[var(--halo)]">
-                  {weight.estimate}
+                <dd className="relative h-5 overflow-hidden text-right text-[var(--halo)]">
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                      key={weight.estimate}
+                      initial={{ y: 14, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={{ y: -14, opacity: 0 }}
+                      transition={{ duration: 0.22 }}
+                      className="block"
+                    >
+                      {weight.estimate}
+                    </motion.span>
+                  </AnimatePresence>
                 </dd>
               </dl>
             </div>
@@ -699,10 +713,15 @@ export function CakeBuilder() {
                 variant="cherry"
                 className="w-full py-4 px-6 text-sm sm:text-base"
               >
-                {candleLit ? (
+                {openingWa ? (
+                  <>
+                    <Flame className="w-4 h-4 candle-flicker" />
+                    <span>Opening WhatsApp… ✓</span>
+                  </>
+                ) : candleLit ? (
                   <>
                     <Flame className="w-4 h-4" />
-                    <span>Sent to the kitchen · Open WhatsApp again</span>
+                    <span>Opening WhatsApp… ✓ · Send again</span>
                   </>
                 ) : (
                   <>

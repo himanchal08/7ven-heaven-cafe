@@ -1,87 +1,78 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { assets } from "@/config/assets";
 import { setCurrentFloor } from "@/lib/motion/floorStore";
+import { playPop } from "@/lib/motion/sound";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const DESCENT_STEPS = [
   {
     floor: "07",
-    stat: "EST. 2018",
+    depth: "0.0M · STREET LEVEL",
+    stat: "Est. 2018",
     title: "Eight years on Shivpuri Road",
-    body: "Civil Lines' favourite semi-basement cake counter for family birthdays, college hangs, and last-minute celebrations.",
-    note: "step 07 · street level",
-    dot: { cx: 190, cy: 127 },
+    body: "Civil Lines' semi-basement cake counter for family birthdays, college hangs, and last-minute celebrations.",
+    photo: assets.photos.storefrontStreet,
   },
   {
     floor: "06",
-    stat: "100% EGGLESS",
-    title: "Every sponge. Zero exceptions.",
-    body: "Classic cakes, exotic ganaches, warm brownies, and multi-tier showstoppers, baked 100% vegetarian in our kitchen.",
-    note: "step 06 · pure veg bakery",
-    dot: { cx: 274, cy: 177 },
+    depth: "-0.5M · STEP SIX",
+    stat: "100% Eggless",
+    title: "Every sponge, zero exceptions",
+    body: "Classic cakes, exotic ganaches, warm brownies, and multi-tier showstoppers baked purely vegetarian in-house.",
+    photo: assets.photos.counterDisplay,
   },
   {
     floor: "05",
-    stat: "TILL 12 AM",
-    title: "Because cravings hate office hours",
-    body: "Open daily 10:00 AM to midnight. Swing by after dinner for warm brownies, cold coffee, or an 11:45 PM birthday rescue.",
-    note: "step 05 · midnight club",
-    dot: { cx: 358, cy: 227 },
+    depth: "-1.0M · STEP FIVE",
+    stat: "Open till 12 AM",
+    title: "Cravings ignore office hours",
+    body: "Open daily 10:00 AM to midnight for post-dinner brownies, cold coffee, and 11:45 PM birthday rescues.",
+    photo: assets.photos.signboardNight,
   },
   {
     floor: "04",
-    stat: "NO. 1081",
-    title: "Opposite Pramod Petrol Pump",
-    body: "Easy two-wheeler and car pull-up access right on Shivpuri Road, Civil Lines. Just spot the warm glow downstairs.",
-    note: "step 04 · easy landmark",
-    dot: { cx: 442, cy: 277 },
+    depth: "-1.5M · STEP FOUR",
+    stat: "Opp. Pramod Petrol Pump",
+    title: "1081 Semi Basement, Civil Lines",
+    body: "Easy two-wheeler and car pull-up right on Shivpuri Road. Spot the warm glow one floor down.",
+    photo: assets.photos.entranceStairs,
   },
   {
     floor: "03",
-    stat: "30+ BITES",
-    title: "Way more than a cake shop",
-    body: "Thin-crust café pizzas, grilled club sandwiches, thick shakes, ice cream sundaes, and hot crinkle-top brownies.",
-    note: "step 03 · full café counter",
-    dot: { cx: 526, cy: 327 },
+    depth: "-2.0M · STEP THREE",
+    stat: "30+ Café Bites",
+    title: "More than a cake counter",
+    body: "Thin-crust pizzas, grilled club sandwiches, thick cold shakes, sundaes, and hot crinkle-top brownies.",
+    photo: assets.photos.interiorWide,
   },
   {
     floor: "02",
-    stat: "EXACT WEIGHT",
+    depth: "-2.5M · STEP TWO",
+    stat: "Exact Weight, Always",
     title: "500g means 500g",
-    body: "Every whole cake is weighed transparently right at the Civil Lines desk before boxing, with a clear printed or WhatsApp bill.",
-    note: "step 02 · zero guesswork",
-    dot: { cx: 610, cy: 377 },
+    body: "Every whole cake is weighed transparently at the desk before boxing, with a clear printed or WhatsApp bill.",
+    photo: assets.photos.boxingCake,
   },
   {
     floor: "01",
-    stat: "7 WONDERS",
-    title: "You've reached the doorway",
-    body: "Seven signature eggless cakes Jhansi asks for by name, from Triple Chocolate Indulgence to Refreshing Paan Exotic.",
-    note: "step 01 · welcome to B1",
-    dot: { cx: 726, cy: 426 },
+    depth: "-3.0M · FLOOR B1",
+    stat: "7 Signature Cakes",
+    title: "Welcome to the B1 doorway",
+    body: "Seven signature eggless cakes Jhansi asks for by name, from Triple Chocolate to Refreshing Paan Exotic.",
+    photo: assets.photos.pipingInscription,
   },
 ] as const;
 
-const STEP_PATHS = [
-  "M 148 77 C 150 95 147 111 149 127 C 178 125 205 129 232 127",
-  "M 232 127 C 234 145 231 161 233 177 C 263 175 289 179 316 177",
-  "M 316 177 C 318 195 315 211 317 227 C 347 225 373 229 400 227",
-  "M 400 227 C 402 245 399 262 401 277 C 431 275 457 279 484 277",
-  "M 484 277 C 486 295 483 312 485 327 C 515 325 541 329 568 327",
-  "M 568 327 C 570 345 567 362 569 377 C 599 375 625 379 652 377",
-  "M 652 377 C 654 395 651 412 653 427 C 696 425 744 428 790 426",
-] as const;
-
 export function Staircase() {
+  const prefersReduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
-  const pathRefs = useRef<(SVGPathElement | null)[]>([]);
-  const handrailRef = useRef<SVGPathElement>(null);
-  const doorwayRef = useRef<SVGPathElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
 
   useEffect(() => {
@@ -94,79 +85,32 @@ export function Staircase() {
       mm.add(
         "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
         () => {
-          const paths = pathRefs.current.filter(Boolean) as SVGPathElement[];
-          paths.forEach((p) => {
-            const len = p.getTotalLength();
-            gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
-          });
-
-          if (handrailRef.current) {
-            const hLen = handrailRef.current.getTotalLength();
-            gsap.set(handrailRef.current, {
-              strokeDasharray: hLen,
-              strokeDashoffset: hLen,
-            });
-          }
-          if (doorwayRef.current) {
-            const dLen = doorwayRef.current.getTotalLength();
-            gsap.set(doorwayRef.current, {
-              strokeDasharray: dLen,
-              strokeDashoffset: dLen,
-            });
-          }
-
           let lastReported = -1;
 
-          const tl = gsap.timeline({
-            scrollTrigger: {
-              trigger: section,
-              start: "top top",
-              end: "+=1800",
-              scrub: true,
-              pin: true,
-              anticipatePin: 1,
-              invalidateOnRefresh: true,
-              onUpdate: (self) => {
-                const idx = Math.min(
-                  DESCENT_STEPS.length - 1,
-                  Math.floor(self.progress * DESCENT_STEPS.length)
-                );
-                if (idx !== lastReported) {
-                  lastReported = idx;
-                  setActiveIdx(idx);
-                  const step = DESCENT_STEPS[idx];
-                  setCurrentFloor(step.floor, step.stat);
-                }
-              },
+          ScrollTrigger.create({
+            trigger: section,
+            start: "top top",
+            end: "+=2600",
+            scrub: 0.6,
+            pin: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              if (progressBarRef.current) {
+                progressBarRef.current.style.transform = `scaleY(${Math.max(0.06, self.progress)})`;
+              }
+              const idx = Math.min(
+                DESCENT_STEPS.length - 1,
+                Math.floor(self.progress * DESCENT_STEPS.length)
+              );
+              if (idx !== lastReported) {
+                lastReported = idx;
+                setActiveIdx(idx);
+                const step = DESCENT_STEPS[idx];
+                setCurrentFloor(step.floor, step.stat.toUpperCase());
+              }
             },
           });
-
-          paths.forEach((p, idx) => {
-            tl.to(
-              p,
-              {
-                strokeDashoffset: 0,
-                duration: 1,
-                ease: "none",
-              },
-              idx
-            );
-          });
-
-          if (handrailRef.current) {
-            tl.to(
-              handrailRef.current,
-              { strokeDashoffset: 0, duration: 5.5, ease: "none" },
-              0.3
-            );
-          }
-          if (doorwayRef.current) {
-            tl.to(
-              doorwayRef.current,
-              { strokeDashoffset: 0, duration: 1.2, ease: "none" },
-              5.8
-            );
-          }
         }
       );
     }, section);
@@ -183,180 +127,197 @@ export function Staircase() {
       data-floor="07"
       data-floor-label="THE STAIRS"
       aria-label="Seven steps down to 7ven Heaven"
-      className="relative min-h-[100svh] w-full bg-[var(--buttercream)] text-[var(--night)] flex items-center py-20 lg:py-12 overflow-hidden"
+      className="relative min-h-[100svh] w-full bg-[var(--buttercream)] text-[#150D18] flex items-center py-20 lg:py-16 overflow-hidden"
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-12">
-        <div className="flex flex-col sm:flex-row items-center sm:justify-between gap-2 sm:gap-4 border-b border-[var(--line-light)] pb-4 mb-8 lg:mb-10 text-center sm:text-left">
-          <span className="font-led text-[11px] tracking-[0.18em] text-[var(--night)]/70">
-            THE DESCENT · SEVEN STEPS TO B1
-          </span>
-          <span className="font-led text-[11px] tracking-[0.18em] text-[var(--cherry)]">
-            STEP {current.floor} / 07
+        <div className="flex flex-col sm:flex-row items-center sm:justify-between gap-2 border-b border-[#150D18]/15 pb-4 mb-8 lg:mb-10 text-center sm:text-left">
+          <div className="flex items-center gap-3">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--cherry)]" />
+            <span className="font-data text-[11px] tracking-[0.18em] text-[#150D18]/75">
+              SEVEN STEPS TO B1 · CIVIL LINES
+            </span>
+          </div>
+          <span className="font-data text-[11px] tracking-[0.18em] text-[#150D18]/60">
+            ELEVATION {current.depth}
           </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-7 relative">
-            <svg
-              viewBox="0 0 820 500"
-              fill="none"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="w-full h-auto text-[var(--night)]"
-              role="img"
-              aria-label="Hand-drawn 7-step staircase going down to B1"
-            >
-              <g stroke="currentColor" strokeOpacity="0.14" strokeWidth="2.2">
-                <path d="M 32 76 Q 90 73 148 77" />
-                {STEP_PATHS.map((d, i) => (
-                  <path key={`ghost-${i}`} d={d} />
-                ))}
-                <path d="M 164 42 C 316 132 484 232 644 326" />
-                <path d="M 690 426 L 690 334 C 690 296 762 296 762 334 L 762 426" />
-              </g>
-
-              <path
-                d="M 32 76 Q 90 73 148 77"
-                stroke="currentColor"
-                strokeWidth="3"
-              />
-
-              {STEP_PATHS.map((d, i) => (
-                <path
-                  key={`step-${i}`}
-                  ref={(el) => {
-                    pathRefs.current[i] = el;
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center">
+          <div className="lg:col-span-6 flex items-stretch gap-4 sm:gap-5">
+            <div className="hidden sm:flex flex-col items-center justify-between py-2 select-none">
+              <span className="font-data text-[10px] tracking-[0.12em] text-[#150D18]/45">
+                G
+              </span>
+              <div className="relative my-3 w-[2px] flex-1 bg-[#150D18]/12 overflow-hidden">
+                <div
+                  ref={progressBarRef}
+                  style={{
+                    transformOrigin: "top center",
+                    transform: `scaleY(${(activeIdx + 1) / DESCENT_STEPS.length})`,
                   }}
-                  d={d}
-                  stroke={i <= activeIdx ? "#150D18" : "currentColor"}
-                  strokeWidth="3.2"
+                  className="absolute inset-0 bg-[var(--cherry)] transition-transform duration-300 ease-out"
                 />
-              ))}
+              </div>
+              <span className="font-data text-[10px] tracking-[0.12em] text-[var(--cherry)]">
+                B1
+              </span>
+            </div>
 
-              <path
-                ref={handrailRef}
-                d="M 164 42 C 316 132 484 232 644 326"
-                stroke="#150D18"
-                strokeWidth="2.4"
-                strokeOpacity="0.85"
-              />
-
-              <path
-                ref={doorwayRef}
-                d="M 690 426 L 690 334 C 690 296 762 296 762 334 L 762 426"
-                stroke="#E1213A"
-                strokeWidth="3"
-              />
-
-              <g stroke="#150D18" strokeWidth="2">
-                <path d="M 726 306 L 726 326" />
-                <path d="M 718 332 C 722 339 730 339 734 332" />
-              </g>
-
-              {DESCENT_STEPS.map((s, idx) => {
+            <div className="relative flex-1 overflow-hidden rounded-xl border border-[#150D18]/15 bg-[#150D18] aspect-[4/3] lg:aspect-[5/6] max-h-[580px] shadow-[0_24px_60px_-24px_rgba(21,13,24,0.35)]">
+              {DESCENT_STEPS.map((step, idx) => {
                 const isActive = idx === activeIdx;
-                const isPassed = idx < activeIdx;
                 return (
-                  <g
-                    key={s.floor}
-                    onClick={() => {
-                      setActiveIdx(idx);
-                      setCurrentFloor(s.floor, s.stat);
-                    }}
-                    className="cursor-pointer"
-                  >
-                    {isActive && (
-                      <circle
-                        cx={s.dot.cx}
-                        cy={s.dot.cy}
-                        r="14"
-                        fill="#E1213A"
-                        fillOpacity="0.18"
-                      />
-                    )}
-                    <circle
-                      cx={s.dot.cx}
-                      cy={s.dot.cy}
-                      r={isActive ? "7.5" : "4.5"}
-                      fill={
-                        isActive
-                          ? "#E1213A"
-                          : isPassed
-                            ? "#150D18"
-                            : "#F6EAD7"
-                      }
-                      stroke="#150D18"
-                      strokeWidth="2"
-                    />
-                  </g>
+                  <img
+                    key={step.floor}
+                    src={step.photo.src}
+                    alt={isActive ? step.photo.alt : ""}
+                    aria-hidden={isActive ? undefined : true}
+                    loading={idx === 0 ? "eager" : "lazy"}
+                    className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out ${
+                      isActive
+                        ? "opacity-100 scale-100"
+                        : "opacity-0 scale-[1.04]"
+                    }`}
+                  />
                 );
               })}
-            </svg>
 
-            <div className="mt-4 lg:mt-0 lg:absolute lg:bottom-2 lg:left-2 mx-auto lg:mx-0 w-full max-w-xs lg:w-56 xl:w-64 overflow-hidden rounded-xl border border-[var(--line-light)] shadow-xl">
-              <div className="relative aspect-[16/9]">
-                <img
-                  src={assets.photos.entranceStairs.src}
-                  alt={assets.photos.entranceStairs.alt}
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
-                <span className="absolute bottom-2 left-2 rounded bg-[var(--night)]/85 px-2 py-0.5 font-led text-[9px] tracking-[0.14em] text-[var(--halo)]">
-                  B1 · SHIVPURI RD
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#150D18]/88 via-[#150D18]/35 to-transparent p-5 sm:p-6 pt-16 flex items-end justify-between gap-4">
+                <div>
+                  <p className="font-data text-[10px] tracking-[0.18em] text-[var(--halo)]">
+                    STEP {current.floor} OF 07
+                  </p>
+                  <p className="mt-1 font-whisper text-2xl sm:text-3xl text-[var(--buttercream)]">
+                    {current.title}
+                  </p>
+                </div>
+                <span className="hidden sm:inline-block font-data text-[10px] tracking-[0.14em] text-[var(--buttercream)]/70">
+                  1081 · SHIVPURI RD
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-5 flex flex-col justify-between gap-8 text-center lg:text-left items-center lg:items-start">
-            <div className="space-y-4">
-              <span className="font-scribble text-2xl text-[var(--cherry)] block -rotate-1">
-                {current.note}
-              </span>
-
+          <div className="lg:col-span-6 flex flex-col justify-center">
+            <div className="mb-6 text-center lg:text-left">
               <h2
-                className="font-shout text-[var(--night)]"
-                style={{ fontSize: "clamp(2.8rem, 6vw, 5.5rem)" }}
+                className="font-shout text-[#150D18]"
+                style={{ fontSize: "clamp(2.4rem, 4.4vw, 3.8rem)" }}
               >
-                {current.stat}
+                SEVEN REASONS TO{" "}
+                <span className="font-whisper text-[var(--cherry)]">
+                  walk down.
+                </span>
               </h2>
-
-              <h3 className="font-whisper text-3xl sm:text-4xl text-[var(--night)]">
-                {current.title}
-              </h3>
-
-              <p className="text-base sm:text-lg text-[var(--muted-on-light)] leading-relaxed max-w-md mx-auto lg:mx-0">
-                {current.body}
-              </p>
             </div>
 
-            <div className="w-full pt-4 border-t border-[var(--line-light)]">
-              <p className="font-led text-[10px] tracking-[0.16em] text-[var(--night)]/55 mb-3">
-                TAP ANY STEP OR KEEP SCROLLING ↓
-              </p>
-              <div className="flex flex-wrap justify-center lg:justify-start gap-2">
-                {DESCENT_STEPS.map((step, idx) => {
-                  const active = idx === activeIdx;
-                  return (
+            <ol className="divide-y divide-[#150D18]/14 border-y border-[#150D18]/14">
+              {DESCENT_STEPS.map((step, idx) => {
+                const isActive = idx === activeIdx;
+                const isPassed = idx < activeIdx;
+                return (
+                  <li key={step.floor}>
                     <button
-                      key={step.floor}
                       type="button"
                       onClick={() => {
+                        playPop();
                         setActiveIdx(idx);
-                        setCurrentFloor(step.floor, step.stat);
+                        setCurrentFloor(step.floor, step.stat.toUpperCase());
                       }}
-                      className={`h-9 min-w-[44px] rounded-md border px-2.5 font-led text-xs transition-all cursor-pointer ${
-                        active
-                          ? "border-[var(--night)] bg-[var(--night)] text-[var(--halo)]"
-                          : "border-[var(--line-light)] bg-transparent text-[var(--night)]/70 hover:border-[var(--night)] hover:text-[var(--night)]"
+                      aria-expanded={isActive}
+                      className={`group relative w-full text-left py-3.5 sm:py-4 transition-colors duration-300 cursor-pointer ${
+                        isActive
+                          ? "bg-[#150D18]/[0.035] px-4 sm:px-5"
+                          : "px-2 sm:px-3 hover:bg-[#150D18]/[0.02]"
                       }`}
                     >
-                      {step.floor}
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute left-0 inset-y-0 w-[3px] bg-[var(--cherry)]"
+                        />
+                      )}
+
+                      <div className="flex items-baseline justify-between gap-4">
+                        <div
+                          className="flex items-baseline gap-4 sm:gap-5 transition-transform duration-300"
+                          style={{
+                            paddingLeft: `calc(${idx} * 0.35rem)`,
+                          }}
+                        >
+                          <span
+                            className={`font-data text-xs sm:text-sm tracking-[0.1em] transition-colors ${
+                              isActive
+                                ? "text-[var(--cherry)]"
+                                : isPassed
+                                  ? "text-[#150D18]/55"
+                                  : "text-[#150D18]/35 group-hover:text-[#150D18]/70"
+                            }`}
+                          >
+                            {step.floor}
+                          </span>
+
+                          <span
+                            className={`font-shout tracking-tight transition-colors ${
+                              isActive
+                                ? "text-2xl sm:text-3xl text-[#150D18]"
+                                : isPassed
+                                  ? "text-xl sm:text-2xl text-[#150D18]/65"
+                                  : "text-xl sm:text-2xl text-[#150D18]/40 group-hover:text-[#150D18]/75"
+                            }`}
+                          >
+                            {step.stat}
+                          </span>
+                        </div>
+
+                        <span
+                          className={`hidden sm:inline-block font-data text-[10px] tracking-[0.14em] transition-opacity ${
+                            isActive
+                              ? "text-[#150D18]/65 opacity-100"
+                              : "opacity-0 group-hover:opacity-50 text-[#150D18]/50"
+                          }`}
+                        >
+                          {isActive ? "ACTIVE" : "VIEW"}
+                        </span>
+                      </div>
+
+                      <AnimatePresence initial={false}>
+                        {isActive && (
+                          <motion.div
+                            key={step.floor}
+                            initial={
+                              prefersReduced
+                                ? false
+                                : { height: 0, opacity: 0 }
+                            }
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={
+                              prefersReduced
+                                ? undefined
+                                : { height: 0, opacity: 0 }
+                            }
+                            transition={{
+                              duration: 0.28,
+                              ease: [0.16, 1, 0.3, 1],
+                            }}
+                            className="overflow-hidden"
+                          >
+                            <p
+                              className="pt-2.5 text-sm sm:text-[15px] leading-relaxed text-[#150D18]/72 max-w-lg"
+                              style={{
+                                paddingLeft: `calc(${idx} * 0.35rem + 2.4rem)`,
+                              }}
+                            >
+                              {step.body}
+                            </p>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </button>
-                  );
-                })}
-              </div>
-            </div>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
         </div>
       </div>

@@ -463,6 +463,12 @@ export const siteConfig = {
       author: "Ankit M.",
       location: "Jhansi",
     },
+    {
+      quote:
+        "Red Velvet cream cheese and cold coffee after late tuition is our ritual. Easily the coziest semi-basement spot in Civil Lines.",
+      author: "Priya K.",
+      location: "Sadar Bazar, Jhansi",
+    },
   ],
   faqs: [
     {

@@ -114,16 +114,16 @@ export default function VisitPage() {
           </div>
         </section>
 
+        <FindHeaven />
+
         <IcingDripDivider
           topColor="var(--night)"
           bottomColor="var(--buttercream)"
         />
 
-        <FindHeaven />
-
         <section
           aria-label="Live map and amenities"
-          className="bg-[var(--buttercream)] text-[var(--night)] pb-20 md:pb-28 border-t border-[var(--line-light)] pt-16"
+          className="bg-[var(--buttercream)] text-[var(--night)] pb-20 md:pb-28 pt-16"
         >
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12 space-y-16">
             <div className="overflow-hidden rounded-2xl border border-[var(--line-light)] bg-[#FFFBF4] shadow-lg">

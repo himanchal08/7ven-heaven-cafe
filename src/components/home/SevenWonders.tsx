@@ -24,8 +24,9 @@ export interface WonderSpec {
   description: string;
   image: string;
   alt: string;
+  bgColor: string;
+  isLight?: boolean;
   glow: string;
-  garnishColors: readonly [string, string, string];
   builderPreset: {
     sponge: string;
     frosting: string;
@@ -41,14 +42,14 @@ export const SEVEN_WONDERS: readonly WonderSpec[] = [
     whisper: "Indulgence",
     priceInr: 800,
     weight: "500G",
-    slices: "~8 SLICES",
+    slices: "~8 slices · 500g",
     note: "Civil Lines' #1 midnight rescue",
     description:
       "Dark, milk, and white chocolate ganache poured glossy over dense 100% eggless cocoa sponge and finished with hand-shaved chocolate curls.",
     image: assets.wonders.tripleChocolate.src,
     alt: assets.wonders.tripleChocolate.alt,
-    glow: "radial-gradient(circle, rgba(164,96,52,0.34) 0%, rgba(21,13,24,0) 70%)",
-    garnishColors: ["#6B3A1E", "#FFC23D", "#F6EAD7"],
+    bgColor: "#1A0F14",
+    glow: "radial-gradient(circle, rgba(164,96,52,0.34) 0%, rgba(26,15,20,0) 70%)",
     builderPreset: {
       sponge: "Dark Cocoa",
       frosting: "Triple Ganache",
@@ -62,14 +63,14 @@ export const SEVEN_WONDERS: readonly WonderSpec[] = [
     whisper: "Cream Cheese",
     priceInr: 800,
     weight: "500G",
-    slices: "~8 SLICES",
+    slices: "~8 slices · 500g",
     note: "Plush crimson & tangy silk",
     description:
       "Cocoa-kissed crimson eggless sponge crowned with whipped cream cheese rosettes and dusted with fine ruby velvet crumb.",
     image: assets.wonders.redVelvet.src,
     alt: assets.wonders.redVelvet.alt,
-    glow: "radial-gradient(circle, rgba(225,33,58,0.32) 0%, rgba(21,13,24,0) 70%)",
-    garnishColors: ["#E1213A", "#F6EAD7", "#F4C9D2"],
+    bgColor: "#2D0E19",
+    glow: "radial-gradient(circle, rgba(225,33,58,0.34) 0%, rgba(45,14,25,0) 70%)",
     builderPreset: {
       sponge: "Red Velvet",
       frosting: "Cream Cheese",
@@ -80,17 +81,17 @@ export const SEVEN_WONDERS: readonly WonderSpec[] = [
     id: "refreshing-paan",
     num: "03",
     name: "REFRESHING PAAN",
-    whisper: "Jhansi Signature",
+    whisper: "Exotic",
     priceInr: 800,
     weight: "500G",
-    slices: "~8 SLICES",
+    slices: "~8 slices · 500g",
     note: "Only at 7ven Heaven, Civil Lines",
     description:
       "Aromatic sweet betel cream layered with real gulkand, crushed pistachios, dried damask rose petals, and delicate edible silver vark.",
     image: assets.wonders.paan.src,
     alt: assets.wonders.paan.alt,
-    glow: "radial-gradient(circle, rgba(165,204,122,0.3) 0%, rgba(21,13,24,0) 70%)",
-    garnishColors: ["#B5D38E", "#E55381", "#F6EAD7"],
+    bgColor: "#14211A",
+    glow: "radial-gradient(circle, rgba(165,204,122,0.32) 0%, rgba(20,33,26,0) 70%)",
     builderPreset: {
       sponge: "Sweet Paan",
       frosting: "Gulkand Cream",
@@ -101,17 +102,18 @@ export const SEVEN_WONDERS: readonly WonderSpec[] = [
     id: "pineapple-classic",
     num: "04",
     name: "PINEAPPLE",
-    whisper: "House Classic",
+    whisper: "Classic",
     priceInr: 650,
     weight: "500G",
-    slices: "~8 SLICES",
+    slices: "~8 slices · 500g",
     note: "Light, bright & never too sweet",
     description:
       "Cloud-soft vanilla sponge soaked in golden pineapple compote, glazed with tropical drip, whipped rosettes, and glacé cherries.",
     image: assets.wonders.pineapple.src,
     alt: assets.wonders.pineapple.alt,
-    glow: "radial-gradient(circle, rgba(255,194,61,0.32) 0%, rgba(21,13,24,0) 70%)",
-    garnishColors: ["#FFC23D", "#E1213A", "#F6EAD7"],
+    bgColor: "#F6EAD7",
+    isLight: true,
+    glow: "radial-gradient(circle, rgba(255,194,61,0.38) 0%, rgba(246,234,215,0) 70%)",
     builderPreset: {
       sponge: "Classic Vanilla",
       frosting: "Whipped Vanilla",
@@ -125,14 +127,14 @@ export const SEVEN_WONDERS: readonly WonderSpec[] = [
     whisper: "Choco Chip",
     priceInr: 800,
     weight: "500G",
-    slices: "~8 SLICES",
+    slices: "~8 slices · 500g",
     note: "Sweet-salty golden drip",
     description:
       "Velvety vanilla sponge draped in slow-cooked salted caramel glaze and piled high with crisp ivory white chocolate ribbons and chips.",
     image: assets.wonders.caramelWhiteChoco.src,
     alt: assets.wonders.caramelWhiteChoco.alt,
-    glow: "radial-gradient(circle, rgba(217,138,56,0.34) 0%, rgba(21,13,24,0) 70%)",
-    garnishColors: ["#D98A38", "#F6EAD7", "#FFC23D"],
+    bgColor: "#261912",
+    glow: "radial-gradient(circle, rgba(217,138,56,0.34) 0%, rgba(38,25,18,0) 70%)",
     builderPreset: {
       sponge: "Classic Vanilla",
       frosting: "Salted Caramel",
@@ -142,18 +144,18 @@ export const SEVEN_WONDERS: readonly WonderSpec[] = [
   {
     id: "mango-blueberry",
     num: "06",
-    name: "MANGO & BERRY",
-    whisper: "Dual Glaze",
+    name: "MANGO & BLUEBERRY",
+    whisper: "Exotic",
     priceInr: 800,
     weight: "500G",
-    slices: "~8 SLICES",
+    slices: "~8 slices · 500g",
     note: "Sunny mango meets tart berry",
     description:
       "Alternating golden mango and deep blueberry drips crowning chilled whipped cream, diced ripe mango, and fresh whole blueberries.",
     image: assets.wonders.mangoBlueberry.src,
     alt: assets.wonders.mangoBlueberry.alt,
-    glow: "radial-gradient(circle, rgba(145,76,178,0.34) 0%, rgba(21,13,24,0) 70%)",
-    garnishColors: ["#FFC23D", "#7A429E", "#F6EAD7"],
+    bgColor: "#1B1226",
+    glow: "radial-gradient(circle, rgba(145,76,178,0.36) 0%, rgba(27,18,38,0) 70%)",
     builderPreset: {
       sponge: "Classic Vanilla",
       frosting: "Whipped Vanilla",
@@ -164,17 +166,17 @@ export const SEVEN_WONDERS: readonly WonderSpec[] = [
     id: "black-forest",
     num: "07",
     name: "BLACK FOREST",
-    whisper: "The 7th Wonder",
+    whisper: "Classic",
     priceInr: 650,
     weight: "500G",
-    slices: "~8 SLICES",
+    slices: "~8 slices · 500g",
     note: "The timeless Jhansi celebration icon",
     description:
       "Feather-light dark cocoa sponge wrapped in snow-white cream, generous hand-shaved dark chocolate bark, and long-stem crimson cherries.",
     image: assets.wonders.blackForest.src,
     alt: assets.wonders.blackForest.alt,
+    bgColor: "#150D18",
     glow: "radial-gradient(circle, rgba(225,33,58,0.28) 0%, rgba(21,13,24,0) 70%)",
-    garnishColors: ["#E1213A", "#4A2511", "#F6EAD7"],
     builderPreset: {
       sponge: "Dark Cocoa",
       frosting: "Whipped Vanilla",
@@ -201,18 +203,15 @@ export function SevenWonders() {
         "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
         () => {
           const totalPanels = SEVEN_WONDERS.length;
-          const getDistance = () =>
-            Math.max(0, track.scrollWidth - window.innerWidth);
-
           let lastIdx = 0;
 
           gsap.to(track, {
-            x: () => -getDistance(),
+            xPercent: -100 * (totalPanels - 1),
             ease: "none",
             scrollTrigger: {
               trigger: wrap,
               start: "top top",
-              end: () => `+=${Math.max(1900, getDistance() * 0.72)}`,
+              end: () => `+=${Math.max(2400, window.innerWidth * 3.8)}`,
               pin: true,
               scrub: true,
               anticipatePin: 1,
@@ -250,6 +249,9 @@ export function SevenWonders() {
     el.scrollBy({ left: dir * (window.innerWidth * 0.86), behavior: "smooth" });
   };
 
+  const currentWonder = SEVEN_WONDERS[activeIdx] ?? SEVEN_WONDERS[0];
+  const isLightStage = Boolean(currentWonder.isLight);
+
   return (
     <section
       ref={wrapRef}
@@ -257,25 +259,50 @@ export function SevenWonders() {
       data-floor="06"
       data-floor-label="7 WONDERS"
       aria-label="The 7 Wonders: Seven signature cakes"
-      className="relative w-full bg-[var(--night)] text-[var(--buttercream)] overflow-hidden"
+      style={{ backgroundColor: currentWonder.bgColor }}
+      className={`relative w-full overflow-hidden transition-colors duration-500 ${
+        isLightStage ? "text-[#150D18]" : "text-[var(--buttercream)]"
+      }`}
     >
       <div className="hidden lg:flex h-[100svh] flex-col justify-between pt-20 pb-8">
-        <div className="mx-auto w-full max-w-[1440px] px-12 flex items-end justify-between border-b border-[var(--line-dark)] pb-4 shrink-0">
+        <div
+          className={`mx-auto w-full max-w-[1440px] px-12 flex items-end justify-between border-b pb-4 shrink-0 transition-colors duration-500 ${
+            isLightStage ? "border-[var(--line-light)]" : "border-[var(--line-dark)]"
+          }`}
+        >
           <div className="flex items-baseline gap-4">
-            <span className="font-led text-xs tracking-[0.2em] text-[var(--halo)]">
+            <span
+              className={`font-data text-xs tracking-[0.2em] ${
+                isLightStage ? "text-[var(--cherry)]" : "text-[var(--halo)]"
+              }`}
+            >
               THE 7 WONDERS
             </span>
-            <span className="font-scribble text-xl text-[var(--buttercream)]/70">
+            <span
+              className={`font-scribble text-xl ${
+                isLightStage ? "text-[#150D18]/75" : "text-[var(--buttercream)]/70"
+              }`}
+            >
               ask for them by name at B1
             </span>
           </div>
           <div className="flex items-center gap-4">
-            <span className="font-led text-xs tracking-[0.18em] text-[var(--buttercream)]/75">
-              NO. {SEVEN_WONDERS[activeIdx]?.num ?? "01"} / 07
+            <span
+              className={`font-data text-xs tracking-[0.18em] ${
+                isLightStage ? "text-[#150D18]/80" : "text-[var(--buttercream)]/75"
+              }`}
+            >
+              NO. {currentWonder.num} / 07
             </span>
-            <div className="h-1 w-28 overflow-hidden rounded-full bg-[var(--line-dark)]">
+            <div
+              className={`h-1 w-28 overflow-hidden rounded-full ${
+                isLightStage ? "bg-[#150D18]/15" : "bg-[var(--line-dark)]"
+              }`}
+            >
               <div
-                className="h-full bg-[var(--halo)] transition-all duration-300"
+                className={`h-full transition-all duration-300 ${
+                  isLightStage ? "bg-[var(--cherry)]" : "bg-[var(--halo)]"
+                }`}
                 style={{
                   width: `${((activeIdx + 1) / SEVEN_WONDERS.length) * 100}%`,
                 }}
@@ -285,158 +312,194 @@ export function SevenWonders() {
         </div>
 
         <div className="relative flex-1 flex items-center overflow-hidden">
-          <div ref={trackRef} className="flex will-change-transform">
-            {SEVEN_WONDERS.map((wonder) => (
-              <article
-                key={wonder.id}
-                className="relative w-screen shrink-0 px-8 xl:px-12 flex items-center justify-center"
-              >
-                <div className="mx-auto grid w-full max-w-[1340px] grid-cols-12 items-center gap-6 xl:gap-8">
-                  <div className="col-span-6 space-y-4 xl:space-y-5 relative z-10">
-                    <div className="flex items-center gap-3">
-                      <span className="font-led text-xs tracking-[0.18em] text-[var(--halo)]">
+          <div ref={trackRef} className="flex w-screen will-change-transform">
+            {SEVEN_WONDERS.map((wonder) => {
+              const light = Boolean(wonder.isLight);
+              return (
+                <article
+                  key={wonder.id}
+                  className={`relative w-screen shrink-0 px-8 xl:px-12 flex items-center justify-center ${
+                    light ? "text-[#150D18]" : "text-[var(--buttercream)]"
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-shout whitespace-nowrap select-none leading-none ${
+                      light ? "text-[#150D18]/[0.06]" : "text-[var(--buttercream)]/[0.045]"
+                    }`}
+                    style={{ fontSize: "clamp(7rem, 17vw, 18rem)" }}
+                  >
+                    {wonder.name}
+                  </span>
+
+                  <div className="relative z-10 mx-auto grid w-full max-w-[1340px] grid-cols-12 items-center gap-6 xl:gap-8">
+                    <div className="col-span-6 space-y-4 xl:space-y-5">
+                      <span
+                        className={`block font-data text-xs tracking-[0.18em] ${
+                          light ? "text-[var(--cherry)]" : "text-[var(--halo)]"
+                        }`}
+                      >
                         WONDER {wonder.num} · {wonder.weight} · 100% EGGLESS
                       </span>
-                    </div>
 
-                    <div>
-                      <h2
-                        className="font-shout candle-glow-text text-[var(--buttercream)]"
-                        style={{ fontSize: "clamp(2.8rem, 5.6vw, 6.2rem)" }}
-                      >
-                        {wonder.name}
-                      </h2>
+                      <div>
+                        <h2
+                          className="font-shout candle-glow-text"
+                          style={{ fontSize: "clamp(2.8rem, 5.4vw, 5.8rem)" }}
+                        >
+                          {wonder.name}
+                        </h2>
+                        <p
+                          className={`font-whisper -mt-1 ${
+                            light ? "text-[var(--cherry)]" : "text-[var(--halo)]"
+                          }`}
+                          style={{ fontSize: "clamp(2rem, 3.4vw, 3.5rem)" }}
+                        >
+                          {wonder.whisper}
+                        </p>
+                      </div>
+
                       <p
-                        className="font-whisper text-[var(--halo)] -mt-1"
-                        style={{ fontSize: "clamp(2rem, 3.4vw, 3.5rem)" }}
+                        className={`font-scribble text-xl xl:text-2xl -rotate-1 ${
+                          light ? "text-[#150D18]/80" : "text-[var(--sugar)]"
+                        }`}
                       >
-                        {wonder.whisper}
+                        “{wonder.note}”
                       </p>
+
+                      <p
+                        className={`max-w-md text-sm xl:text-base leading-relaxed ${
+                          light
+                            ? "text-[var(--muted-on-light)]"
+                            : "text-[var(--muted-on-dark)]"
+                        }`}
+                      >
+                        {wonder.description}
+                      </p>
+
+                      <div className="flex flex-wrap items-center gap-4 pt-2 xl:pt-3">
+                        <PriceFlip
+                          price={wonder.priceInr}
+                          slicesLabel={wonder.slices}
+                          light={light}
+                        />
+                        <IcingButton
+                          variant="cherry"
+                          onClick={() => handleMakeItMine(wonder)}
+                          className="px-6 py-3 text-sm"
+                        >
+                          <span>Make it mine</span>
+                          <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
+                        </IcingButton>
+                      </div>
                     </div>
 
-                    <p className="font-scribble text-xl xl:text-2xl text-[var(--sugar)] -rotate-1">
-                      “{wonder.note}”
-                    </p>
-
-                    <p className="max-w-md text-sm xl:text-base text-[var(--muted-on-dark)] leading-relaxed">
-                      {wonder.description}
-                    </p>
-
-                    <div className="flex flex-wrap items-center gap-4 pt-2 xl:pt-3">
-                      <PriceFlip
-                        price={wonder.priceInr}
-                        slicesLabel={wonder.slices}
-                      />
-                      <IcingButton
-                        variant="cherry"
+                    <div className="col-span-6 relative flex items-center justify-center">
+                      <div
+                        data-cursor="taste →"
                         onClick={() => handleMakeItMine(wonder)}
-                        className="px-6 py-3 text-sm"
-                      >
-                        <span>Make it mine</span>
-                        <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
-                      </IcingButton>
-                    </div>
-                  </div>
-
-                  <div className="col-span-6 relative flex items-center justify-center">
-                    <div
-                      data-cursor="taste"
-                      onClick={() => handleMakeItMine(wonder)}
-                      role="button"
-                      tabIndex={0}
-                      aria-label={`Customize ${wonder.name} ${wonder.whisper}`}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
-                          handleMakeItMine(wonder);
-                        }
-                      }}
-                      className="group relative flex h-[340px] w-[340px] xl:h-[460px] xl:w-[460px] items-center justify-center cursor-pointer"
-                    >
-                      <div
-                        aria-hidden="true"
-                        style={{ background: wonder.glow }}
-                        className="pointer-events-none absolute inset-0 rounded-full transition-transform duration-500 group-hover:scale-110"
-                      />
-
-                      <img
-                        src={assets.garnish.cherry}
-                        alt=""
-                        aria-hidden="true"
-                        draggable={false}
-                        className="pointer-events-none absolute top-6 left-4 z-20 w-16 h-16 object-contain opacity-0 scale-75 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:-translate-x-5 group-hover:-translate-y-4 group-hover:-rotate-12"
-                      />
-                      <img
-                        src={assets.garnish.chocoCurl}
-                        alt=""
-                        aria-hidden="true"
-                        draggable={false}
-                        className="pointer-events-none absolute top-8 right-4 z-20 w-20 h-20 object-contain opacity-0 scale-75 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:translate-x-5 group-hover:-translate-y-5 group-hover:rotate-12"
-                      />
-                      <img
-                        src={assets.garnish.sprinkles}
-                        alt=""
-                        aria-hidden="true"
-                        draggable={false}
-                        className="pointer-events-none absolute bottom-6 right-6 z-0 w-24 h-24 object-contain opacity-0 scale-75 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-90 group-hover:scale-100 group-hover:translate-x-4 group-hover:translate-y-4"
-                      />
-
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute bottom-8 left-1/2 -translate-x-1/2 h-10 w-64 rounded-full"
-                        style={{
-                          background:
-                            "radial-gradient(ellipse, rgba(0,0,0,0.6) 0%, transparent 72%)",
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`Customize ${wonder.name} ${wonder.whisper}`}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            handleMakeItMine(wonder);
+                          }
                         }}
-                      />
-
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute -top-6 right-2 font-shout text-[11rem] leading-none text-[var(--buttercream)]/[0.04] select-none"
+                        className="group relative flex h-[340px] w-[340px] xl:h-[460px] xl:w-[460px] items-center justify-center cursor-pointer"
                       >
-                        {wonder.num}
-                      </span>
+                        <div
+                          aria-hidden="true"
+                          style={{ background: wonder.glow }}
+                          className="pointer-events-none absolute inset-0 rounded-full transition-transform duration-500 group-hover:scale-110"
+                        />
 
-                      <img
-                        src={wonder.image}
-                        alt={wonder.alt}
-                        loading="lazy"
-                        draggable={false}
-                        className="relative z-10 h-[86%] w-[86%] object-contain transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06] group-hover:-translate-y-2 group-hover:rotate-1"
-                      />
+                        <img
+                          src={assets.garnish.cherry}
+                          alt=""
+                          aria-hidden="true"
+                          draggable={false}
+                          className="pointer-events-none absolute top-6 left-4 z-20 w-16 h-16 object-contain opacity-0 scale-75 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:-translate-x-6 group-hover:-translate-y-5 group-hover:-rotate-12"
+                        />
+                        <img
+                          src={assets.garnish.chocoCurl}
+                          alt=""
+                          aria-hidden="true"
+                          draggable={false}
+                          className="pointer-events-none absolute top-8 right-4 z-20 w-20 h-20 object-contain opacity-0 scale-75 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:translate-x-6 group-hover:-translate-y-5 group-hover:rotate-12"
+                        />
+                        <img
+                          src={assets.garnish.sprinkles}
+                          alt=""
+                          aria-hidden="true"
+                          draggable={false}
+                          className="pointer-events-none absolute bottom-6 right-6 z-0 w-24 h-24 object-contain opacity-0 scale-75 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-95 group-hover:scale-100 group-hover:translate-x-5 group-hover:translate-y-5"
+                        />
+
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute bottom-8 left-1/2 -translate-x-1/2 h-10 w-64 rounded-full"
+                          style={{
+                            background: light
+                              ? "radial-gradient(ellipse, rgba(21,13,24,0.22) 0%, transparent 72%)"
+                              : "radial-gradient(ellipse, rgba(0,0,0,0.6) 0%, transparent 72%)",
+                          }}
+                        />
+
+                        <img
+                          src={wonder.image}
+                          alt={wonder.alt}
+                          loading="lazy"
+                          draggable={false}
+                          className="relative z-10 h-[86%] w-[86%] object-contain transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06] group-hover:-translate-y-3 group-hover:rotate-1"
+                        />
+                      </div>
                     </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         </div>
 
-        <div className="mx-auto w-full max-w-[1440px] px-8 xl:px-12 flex items-center justify-between pt-3 border-t border-[var(--line-dark)] shrink-0">
+        <div
+          className={`mx-auto w-full max-w-[1440px] px-8 xl:px-12 flex items-center justify-between pt-3 border-t shrink-0 transition-colors duration-500 ${
+            isLightStage ? "border-[var(--line-light)]" : "border-[var(--line-dark)]"
+          }`}
+        >
           <div className="flex items-center gap-3.5 xl:gap-6">
             {SEVEN_WONDERS.map((w, idx) => (
               <span
                 key={w.id}
-                className={`font-led text-[10px] xl:text-[11px] tracking-[0.12em] transition-colors ${
+                className={`font-data text-[10px] xl:text-[11px] tracking-[0.12em] transition-colors ${
                   idx === activeIdx
-                    ? "text-[var(--halo)]"
-                    : "text-[var(--buttercream)]/35"
+                    ? isLightStage
+                      ? "text-[var(--cherry)]"
+                      : "text-[var(--halo)]"
+                    : isLightStage
+                      ? "text-[#150D18]/40"
+                      : "text-[var(--buttercream)]/35"
                 }`}
               >
                 {w.num} · {w.name.split(" ")[0]}
               </span>
             ))}
           </div>
-          <span className="font-led text-[10px] tracking-[0.14em] text-[var(--muted-on-dark)]">
+          <span
+            className={`font-data text-[10px] tracking-[0.14em] ${
+              isLightStage ? "text-[#150D18]/65" : "text-[var(--muted-on-dark)]"
+            }`}
+          >
             HOVER PRICE FOR SLICES · SCROLL →
           </span>
         </div>
       </div>
 
-      <div className="lg:hidden py-16 px-5 sm:px-8 space-y-8">
+      <div className="lg:hidden bg-[var(--night)] text-[var(--buttercream)] py-16 px-5 sm:px-8 space-y-8">
         <div className="flex flex-col sm:flex-row items-center sm:items-end justify-between gap-4 border-b border-[var(--line-dark)] pb-5 text-center sm:text-left">
           <div>
-            <span className="font-led text-[11px] tracking-[0.18em] text-[var(--halo)]">
+            <span className="font-data text-[11px] tracking-[0.18em] text-[var(--halo)]">
               THE 7 WONDERS · 100% EGGLESS
             </span>
             <h2 className="font-shout text-4xl sm:text-5xl mt-1 text-[var(--buttercream)]">
@@ -468,53 +531,77 @@ export function SevenWonders() {
           ref={mobileTrackRef}
           className="no-scrollbar flex gap-5 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-4"
         >
-          {SEVEN_WONDERS.map((wonder) => (
-            <article
-              key={wonder.id}
-              className="snap-center sm:snap-start shrink-0 w-[86vw] sm:w-[400px] md:w-[440px] rounded-2xl border border-[var(--line-dark)] bg-[var(--night-elevated)]/80 p-5 sm:p-6 flex flex-col justify-between gap-5 text-center sm:text-left"
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-led text-[11px] tracking-[0.14em] text-[var(--halo)]">
-                  NO. {wonder.num} / 07 · {wonder.weight}
-                </span>
-                <PriceFlip price={wonder.priceInr} slicesLabel={wonder.slices} />
-              </div>
-
-              <div
-                style={{ background: wonder.glow }}
-                className="relative flex aspect-square max-h-[280px] sm:max-h-[320px] w-full items-center justify-center mx-auto"
+          {SEVEN_WONDERS.map((wonder) => {
+            const light = Boolean(wonder.isLight);
+            return (
+              <article
+                key={wonder.id}
+                style={{ backgroundColor: wonder.bgColor }}
+                className={`snap-center sm:snap-start shrink-0 w-[86vw] sm:w-[400px] md:w-[440px] rounded-2xl border p-5 sm:p-6 flex flex-col justify-between gap-5 text-center sm:text-left ${
+                  light
+                    ? "border-[var(--line-light)] text-[#150D18]"
+                    : "border-[var(--line-dark)] text-[var(--buttercream)]"
+                }`}
               >
-                <img
-                  src={wonder.image}
-                  alt={wonder.alt}
-                  loading="lazy"
-                  className="h-[88%] w-[88%] object-contain"
-                />
-              </div>
-
-              <div className="space-y-3">
-                <div>
-                  <h3 className="font-shout text-3xl text-[var(--buttercream)]">
-                    {wonder.name}
-                  </h3>
-                  <p className="font-whisper text-2xl text-[var(--halo)]">
-                    {wonder.whisper}
-                  </p>
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`font-data text-[11px] tracking-[0.14em] ${
+                      light ? "text-[var(--cherry)]" : "text-[var(--halo)]"
+                    }`}
+                  >
+                    NO. {wonder.num} / 07 · {wonder.weight}
+                  </span>
+                  <PriceFlip
+                    price={wonder.priceInr}
+                    slicesLabel={wonder.slices}
+                    light={light}
+                  />
                 </div>
-                <p className="text-sm text-[var(--muted-on-dark)] leading-relaxed">
-                  {wonder.description}
-                </p>
-                <IcingButton
-                  variant="cherry"
-                  onClick={() => handleMakeItMine(wonder)}
-                  className="w-full py-3 text-sm mt-2"
+
+                <div
+                  style={{ background: wonder.glow }}
+                  className="relative flex aspect-square max-h-[260px] sm:max-h-[300px] w-full items-center justify-center mx-auto"
                 >
-                  <span>Make it mine</span>
-                  <ArrowRight className="w-4 h-4" />
-                </IcingButton>
-              </div>
-            </article>
-          ))}
+                  <img
+                    src={wonder.image}
+                    alt={wonder.alt}
+                    loading="lazy"
+                    className="h-[88%] w-[88%] object-contain"
+                  />
+                </div>
+
+                <div className="space-y-3">
+                  <div>
+                    <h3 className="font-shout text-3xl">{wonder.name}</h3>
+                    <p
+                      className={`font-whisper text-2xl ${
+                        light ? "text-[var(--cherry)]" : "text-[var(--halo)]"
+                      }`}
+                    >
+                      {wonder.whisper}
+                    </p>
+                  </div>
+                  <p
+                    className={`text-sm leading-relaxed ${
+                      light
+                        ? "text-[var(--muted-on-light)]"
+                        : "text-[var(--muted-on-dark)]"
+                    }`}
+                  >
+                    {wonder.description}
+                  </p>
+                  <IcingButton
+                    variant="cherry"
+                    onClick={() => handleMakeItMine(wonder)}
+                    className="w-full py-3 text-sm mt-2"
+                  >
+                    <span>Make it mine</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </IcingButton>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -14,9 +14,21 @@ const GlbSliceCanvas = dynamic(() => import("./GlbSliceCanvas"), {
 export function HeroSliceStage() {
   const stageRef = useRef<HTMLDivElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
+  const cherryTopRef = useRef<HTMLImageElement>(null);
+  const cherryLowRef = useRef<HTMLImageElement>(null);
+  const sprinklesRef = useRef<HTMLImageElement>(null);
   const [viewMode, setViewMode] = useState<"studio" | "3d">("studio");
+  const [canLoad3d, setCanLoad3d] = useState(false);
 
   const slot = assets.three.heroSlice;
+
+  useEffect(() => {
+    if (!slot.glb) return;
+    if (window.innerWidth < 1024) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setTimeout(() => setCanLoad3d(true), 600);
+    return () => window.clearTimeout(id);
+  }, [slot.glb]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -28,24 +40,37 @@ export function HeroSliceStage() {
     let rafId = 0;
     let rx = 0;
     let ry = 0;
+    let px = 0;
+    let py = 0;
 
     const update = () => {
       card.style.transform = `perspective(1100px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      if (cherryTopRef.current) {
+        cherryTopRef.current.style.transform = `translate3d(${(px * 18).toFixed(1)}px, ${(py * 14).toFixed(1)}px, 0) rotate(12deg)`;
+      }
+      if (cherryLowRef.current) {
+        cherryLowRef.current.style.transform = `translate3d(${(-px * 14).toFixed(1)}px, ${(-py * 12).toFixed(1)}px, 0) rotate(-14deg)`;
+      }
+      if (sprinklesRef.current) {
+        sprinklesRef.current.style.transform = `translate3d(${(px * 8).toFixed(1)}px, ${(py * 8).toFixed(1)}px, 0) rotate(6deg)`;
+      }
       rafId = 0;
     };
 
     const onMove = (e: MouseEvent) => {
       const rect = stage.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / rect.width - 0.5;
-      const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      ry = nx * 18;
-      rx = -ny * 14;
+      px = (e.clientX - rect.left) / rect.width - 0.5;
+      py = (e.clientY - rect.top) / rect.height - 0.5;
+      ry = px * 18;
+      rx = -py * 14;
       if (!rafId) rafId = window.requestAnimationFrame(update);
     };
 
     const onLeave = () => {
       rx = 0;
       ry = 0;
+      px = 0;
+      py = 0;
       if (!rafId) rafId = window.requestAnimationFrame(update);
     };
 
@@ -62,29 +87,29 @@ export function HeroSliceStage() {
   return (
     <div
       ref={stageRef}
-      className="relative mx-auto flex aspect-square w-full max-w-[290px] sm:max-w-[360px] lg:max-w-[390px] xl:max-w-[480px] items-center justify-center select-none"
+      className="relative mx-auto flex aspect-square w-full max-w-[270px] sm:max-w-[330px] lg:max-w-[360px] xl:max-w-[440px] items-center justify-center select-none"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-2 rounded-full opacity-75"
+        className="pointer-events-none absolute inset-3 rounded-full opacity-75"
         style={{
           background:
-            "radial-gradient(circle, rgba(255,194,61,0.3) 0%, rgba(225,33,58,0.14) 38%, transparent 68%)",
+            "radial-gradient(circle, rgba(255,194,61,0.28) 0%, rgba(225,33,58,0.12) 40%, transparent 68%)",
         }}
       />
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-10 left-1/2 -translate-x-1/2 h-10 w-56 rounded-full"
+        className="pointer-events-none absolute bottom-8 left-1/2 -translate-x-1/2 h-9 w-52 rounded-full"
         style={{
           background:
-            "radial-gradient(ellipse, rgba(0,0,0,0.65) 0%, transparent 72%)",
+            "radial-gradient(ellipse, rgba(0,0,0,0.68) 0%, transparent 72%)",
         }}
       />
 
       <div
         ref={tiltRef}
-        data-cursor="taste"
+        data-cursor="taste →"
         onClick={() => {
           if (viewMode === "studio") {
             playPop();
@@ -102,7 +127,7 @@ export function HeroSliceStage() {
         }}
         className="relative z-10 h-[92%] w-[92%] flex items-center justify-center transition-transform duration-300 ease-out will-change-transform animate-float-slow cursor-pointer"
       >
-        {viewMode === "3d" && slot.glb ? (
+        {viewMode === "3d" && slot.glb && canLoad3d ? (
           <GlbSliceCanvas url={slot.glb} />
         ) : (
           <img
@@ -116,37 +141,31 @@ export function HeroSliceStage() {
       </div>
 
       <img
+        ref={cherryTopRef}
         src={assets.garnish.cherry}
         alt=""
         aria-hidden="true"
         draggable={false}
-        className="pointer-events-none absolute top-0 right-1 sm:right-3 z-20 w-12 sm:w-16 xl:w-20 h-auto object-contain rotate-12 animate-float-slow"
+        className="pointer-events-none absolute top-2 right-0 sm:right-2 z-20 w-11 sm:w-14 xl:w-16 h-auto object-contain rotate-12 transition-transform duration-200 ease-out will-change-transform"
       />
       <img
-        src={assets.garnish.chocoCurl}
+        ref={cherryLowRef}
+        src={assets.garnish.cherry}
         alt=""
         aria-hidden="true"
         draggable={false}
-        className="pointer-events-none absolute top-1/2 left-0 sm:-left-4 z-20 w-12 sm:w-16 xl:w-20 h-auto object-contain -rotate-12"
+        className="pointer-events-none absolute bottom-12 left-0 sm:-left-4 z-20 w-10 sm:w-12 xl:w-14 h-auto object-contain -rotate-12 transition-transform duration-200 ease-out will-change-transform"
       />
       <img
+        ref={sprinklesRef}
         src={assets.garnish.sprinkles}
         alt=""
         aria-hidden="true"
         draggable={false}
-        className="pointer-events-none absolute bottom-10 right-0 sm:-right-2 z-0 w-16 sm:w-24 xl:w-28 h-auto object-contain opacity-85 rotate-6"
+        className="pointer-events-none absolute bottom-6 right-0 sm:-right-3 z-0 w-16 sm:w-24 xl:w-28 h-auto object-contain opacity-85 rotate-6 transition-transform duration-200 ease-out will-change-transform"
       />
 
-      <div className="pointer-events-none absolute bottom-2 sm:bottom-8 left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0 xl:-left-4 z-20 -rotate-3 sm:-rotate-6 rounded-md border border-[var(--halo)]/35 bg-[var(--night-deep)]/95 px-3 py-1.5 sm:px-3.5 sm:py-2 whitespace-nowrap">
-        <p className="font-scribble text-lg sm:text-xl leading-none text-[var(--halo)]">
-          100% eggless · baked fresh
-        </p>
-        <p className="mt-1 font-led text-[10px] tracking-[0.14em] text-[var(--buttercream)]/70">
-          CIVIL LINES · TILL 12 AM
-        </p>
-      </div>
-
-      {slot.glb && (
+      {slot.glb && canLoad3d && (
         <div className="absolute -bottom-1 right-2 z-30 inline-flex items-center rounded-full border border-[var(--line-dark)] bg-[var(--night-deep)]/90 p-1 backdrop-blur-md">
           <button
             type="button"
@@ -155,7 +174,7 @@ export function HeroSliceStage() {
               playPop();
               setViewMode("studio");
             }}
-            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-led text-[10px] tracking-wider transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-data text-[10px] tracking-wider transition-colors cursor-pointer ${
               viewMode === "studio"
                 ? "bg-[var(--buttercream)] text-[var(--night)]"
                 : "text-[var(--buttercream)]/70 hover:text-[var(--buttercream)]"
@@ -171,14 +190,14 @@ export function HeroSliceStage() {
               playPop();
               setViewMode("3d");
             }}
-            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-led text-[10px] tracking-wider transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-data text-[10px] tracking-wider transition-colors cursor-pointer ${
               viewMode === "3d"
                 ? "bg-[var(--halo)] text-[var(--night)]"
                 : "text-[var(--buttercream)]/70 hover:text-[var(--buttercream)]"
             }`}
           >
             <Box className="w-3 h-3" />
-            3D GLB
+            3D
           </button>
         </div>
       )}

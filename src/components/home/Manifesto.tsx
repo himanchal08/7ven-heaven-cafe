@@ -1,18 +1,26 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { assets } from "@/config/assets";
 import { useReveal } from "@/lib/motion/useReveal";
 import { SlotWord } from "@/components/type/SlotWord";
 import { ScribbleArrow } from "@/components/type/Scribble";
 
+gsap.registerPlugin(ScrollTrigger);
+
 const OCCASION_SLOTS = [
-  "BIRTHDAYS",
-  "BREAKUPS",
-  "BOARD EXAMS",
-  "11:58 PM SURPRISES",
+  "birthdays",
+  "breakups",
+  "board exams",
+  "11:58 PM surprises",
 ] as const;
 
 export function Manifesto() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const bgRef = useRef<HTMLImageElement>(null);
+  const swipePathRef = useRef<SVGPathElement>(null);
   const paraRef = useRef<HTMLParagraphElement>(null);
 
   useReveal(paraRef, {
@@ -21,42 +29,102 @@ export function Manifesto() {
     end: "bottom 42%",
   });
 
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const ctx = gsap.context(() => {
+      if (bgRef.current) {
+        gsap.fromTo(
+          bgRef.current,
+          { yPercent: -8, scale: 1.08 },
+          {
+            yPercent: 8,
+            scale: 1.0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+            },
+          }
+        );
+      }
+
+      if (swipePathRef.current) {
+        const len = swipePathRef.current.getTotalLength();
+        gsap.set(swipePathRef.current, {
+          strokeDasharray: len,
+          strokeDashoffset: len,
+        });
+        gsap.to(swipePathRef.current, {
+          strokeDashoffset: 0,
+          duration: 0.9,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: swipePathRef.current,
+            start: "top 85%",
+            once: true,
+          },
+        });
+      }
+    }, section);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="manifesto"
       data-floor="05"
       data-floor-label="MIDNIGHT CLUB"
       aria-label="Midnight Manifesto"
-      className="relative min-h-[85svh] w-full bg-after-hours text-[var(--buttercream)] flex items-center py-24 md:py-36 overflow-hidden"
+      className="relative min-h-[85svh] w-full bg-[#150D18] text-[var(--buttercream)] flex items-center py-24 md:py-36 overflow-hidden"
     >
-      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8 md:px-12 space-y-10 sm:space-y-14 text-center md:text-left">
+      <img
+        ref={bgRef}
+        src={assets.photos.pipingInscription.src}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="pointer-events-none select-none absolute inset-0 h-full w-full object-cover opacity-[0.14] will-change-transform"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#150D18]/80 via-[#150D18]/55 to-[#150D18]/90"
+      />
+
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8 md:px-12 space-y-10 sm:space-y-14 text-center md:text-left">
         <div className="flex flex-col sm:flex-row items-center sm:justify-between gap-2 border-b border-[var(--line-dark)] pb-4">
-          <span className="font-led text-[11px] tracking-[0.2em] text-[var(--halo)]">
+          <span className="font-data text-[11px] tracking-[0.2em] text-[var(--halo)]">
             THE MIDNIGHT MANIFESTO
           </span>
-          <span className="font-led text-[11px] tracking-[0.16em] text-[var(--muted-on-dark)]">
-            10:00 AM to 12:00 AM IST
+          <span className="font-data text-[11px] tracking-[0.16em] text-[var(--muted-on-dark)]">
+            10:00 AM - 12:00 AM IST
           </span>
         </div>
 
         <p
           ref={paraRef}
           className="font-shout candle-glow-text text-[var(--buttercream)] leading-[0.98]"
-          style={{ fontSize: "clamp(2.1rem, 5.2vw, 4.75rem)" }}
+          style={{ fontSize: "clamp(2.2rem, 5.2vw, 4.75rem)" }}
         >
           Birthdays at 11:58. Breakups at 10:40. Board-exam survival at 9.
-          Post-dinner sweet tooths on Shivpuri Road. Whatever brought you down
-          these stairs,
+          Whatever it is,
         </p>
 
         <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-4 pt-2">
           <SlotWord
             words={OCCASION_SLOTS}
+            intervalMs={2200}
             className="text-3xl sm:text-5xl md:text-6xl"
           />
 
           <span
-            className="relative inline-block font-whisper text-[var(--halo)]"
+            className="relative inline-block font-whisper text-[var(--buttercream)]"
             style={{ fontSize: "clamp(2.6rem, 5.8vw, 5.2rem)" }}
           >
             …deserves cake.
@@ -64,9 +132,10 @@ export function Manifesto() {
               viewBox="0 0 260 22"
               fill="none"
               aria-hidden="true"
-              className="absolute -bottom-2 left-0 w-full h-4 text-[var(--cherry)]"
+              className="absolute -bottom-2 left-0 w-full h-4 text-[var(--halo)]"
             >
               <path
+                ref={swipePathRef}
                 d="M4 13 C 42 3, 76 21, 118 11 C 160 1, 200 19, 256 9"
                 stroke="currentColor"
                 strokeWidth="3.5"
@@ -81,7 +150,7 @@ export function Manifesto() {
             direction="loop-right"
             className="hidden sm:block w-16 h-9 shrink-0"
           />
-          <p className="font-scribble text-xl sm:text-2xl text-[var(--buttercream)]/80 -rotate-1">
+          <p className="font-scribble text-xl sm:text-2xl text-[var(--buttercream)]/85 -rotate-1">
             Especially at 11:50 PM when every other bakery has pulled the shutter.
           </p>
         </div>

@@ -2,16 +2,21 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { RotateCcw } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
 import { assets } from "@/config/assets";
 import { playPop } from "@/lib/motion/sound";
 
+gsap.registerPlugin(ScrollTrigger);
+
 const RECEIPT_META = [
-  { orderNo: "#0418", item: "500G TRIPLE CHOCO", rot: -3, tone: "kraft" },
-  { orderNo: "#0712", item: "1KG RED VELVET", rot: 2.4, tone: "buttercream" },
-  { orderNo: "#0904", item: "PAAN EXOTIC + COFFEE", rot: -2, tone: "sugar" },
-  { orderNo: "#1152", item: "MIDNIGHT BROWNIE BOX", rot: 3, tone: "kraft" },
+  { orderNo: "#0418", item: "500G TRIPLE CHOCO", rot: -2.8, tone: "kraft" },
+  { orderNo: "#0712", item: "1KG RED VELVET", rot: 2.2, tone: "buttercream" },
+  { orderNo: "#0904", item: "PAAN EXOTIC + COFFEE", rot: -1.8, tone: "sugar" },
+  { orderNo: "#1152", item: "2KG BIRTHDAY CAKE", rot: 2.6, tone: "kraft" },
+  { orderNo: "#1289", item: "BROWNIE + COLD COFFEE", rot: -2.1, tone: "buttercream" },
 ] as const;
 
 const TONE_CLASSES: Record<string, string> = {
@@ -22,40 +27,70 @@ const TONE_CLASSES: Record<string, string> = {
 
 export function ReceiptWall() {
   const prefersReduced = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);
   const [resetKey, setResetKey] = useState(0);
   const [canDrag, setCanDrag] = useState(false);
+  const [rating, setRating] = useState("4.8");
 
   useEffect(() => {
-    setCanDrag(window.matchMedia("(pointer: fine) and (min-width: 768px)").matches);
+    setCanDrag(
+      window.matchMedia("(pointer: fine) and (min-width: 768px)").matches
+    );
+  }, []);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const obj = { val: 3.4 };
+    const ctx = gsap.context(() => {
+      gsap.to(obj, {
+        val: 4.8,
+        duration: 1.15,
+        ease: "power2.out",
+        onUpdate: () => setRating(obj.val.toFixed(1)),
+        scrollTrigger: {
+          trigger: section,
+          start: "top 80%",
+          once: true,
+        },
+      });
+    }, section);
+
+    return () => ctx.revert();
   }, []);
 
   return (
     <section
+      ref={sectionRef}
       id="reviews"
       data-floor="02"
       data-floor-label="RECEIPT WALL"
       aria-label="Reviews from Jhansi"
-      className="relative bg-after-hours text-[var(--buttercream)] py-20 md:py-28 border-t border-[var(--line-dark)] overflow-hidden"
+      className="relative bg-[var(--buttercream)] text-[#150D18] py-20 md:py-28 border-t border-[var(--line-light)] overflow-hidden"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12 space-y-12">
-        <div className="flex flex-col md:flex-row items-center md:items-end justify-between gap-5 md:gap-6 border-b border-[var(--line-dark)] pb-6 text-center md:text-left">
+        <div className="flex flex-col md:flex-row items-center md:items-end justify-between gap-5 md:gap-6 border-b border-[var(--line-light)] pb-6 text-center md:text-left">
           <div className="space-y-2">
-            <span className="font-led text-[11px] tracking-[0.18em] text-[var(--halo)]">
-              THE RECEIPT WALL · LOVED ACROSS CIVIL LINES
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#150D18] px-3.5 py-1 font-data text-[11px] tracking-[0.16em] text-[var(--halo)]">
+              <span>{rating} ★</span>
+              <span aria-hidden="true">·</span>
+              <span>8+ YEARS IN JHANSI</span>
             </span>
             <h2
-              className="font-shout candle-glow-text text-[var(--buttercream)]"
+              className="font-shout text-[#150D18]"
               style={{ fontSize: "clamp(2.6rem, 5.8vw, 5.2rem)" }}
             >
-              KIND WORDS FROM{" "}
-              <span className="font-whisper text-[var(--halo)]">Jhansi.</span>
+              THE RECEIPT{" "}
+              <span className="font-whisper text-[var(--cherry)]">wall.</span>
             </h2>
           </div>
 
           <div className="flex flex-wrap items-center justify-center md:justify-end gap-4">
-            <span className="hidden md:inline-block font-scribble text-xl text-[var(--halo)] -rotate-2">
-              psst… you can drag &amp; toss these receipts
+            <span className="hidden md:inline-block font-scribble text-xl text-[var(--cherry)] -rotate-2">
+              drag &amp; toss these counter notes
             </span>
             {canDrag && (
               <button
@@ -64,7 +99,7 @@ export function ReceiptWall() {
                   playPop();
                   setResetKey((k) => k + 1);
                 }}
-                className="inline-flex items-center gap-2 rounded-full border border-[var(--line-dark)] bg-[var(--night-elevated)] px-4 py-2 font-led text-[11px] tracking-[0.12em] text-[var(--buttercream)] hover:border-[var(--halo)] hover:text-[var(--halo)] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--line-light)] bg-[#FFFBF2] px-4 py-2 font-data text-[11px] tracking-[0.12em] text-[#150D18] hover:border-[#150D18] transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 TIDY DESK
@@ -76,27 +111,30 @@ export function ReceiptWall() {
         <div
           ref={boardRef}
           key={resetKey}
-          className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 py-4"
+          className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 py-4"
         >
-          {siteConfig.testimonials.map((t, idx) => {
+          {siteConfig.testimonials.slice(0, 5).map((t, idx) => {
             const meta = RECEIPT_META[idx % RECEIPT_META.length];
             return (
               <motion.article
                 key={`${t.author}-${resetKey}`}
+                data-cursor="drag"
                 drag={canDrag && !prefersReduced}
                 dragConstraints={boardRef}
                 dragElastic={0.18}
                 whileHover={
-                  canDrag && !prefersReduced ? { scale: 1.03, rotate: 0 } : undefined
+                  canDrag && !prefersReduced
+                    ? { scale: 1.03, rotate: 0 }
+                    : undefined
                 }
-                whileDrag={{ scale: 1.06, rotate: 0, zIndex: 40 }}
+                whileDrag={{ scale: 1.05, rotate: 0, zIndex: 40 }}
                 initial={{ rotate: canDrag && !prefersReduced ? meta.rot : 0 }}
                 transition={{ type: "spring", stiffness: 320, damping: 24 }}
-                className={`relative flex flex-col justify-between gap-6 rounded-sm border p-6 shadow-[0_22px_40px_-14px_rgba(0,0,0,0.65)] text-center md:text-left select-none ${
+                className={`relative flex flex-col justify-between gap-6 rounded-sm border p-6 shadow-[0_18px_36px_-14px_rgba(21,13,24,0.22)] text-center md:text-left select-none ${
                   canDrag ? "cursor-grab active:cursor-grabbing" : ""
                 } ${TONE_CLASSES[meta.tone]}`}
               >
-                <div className="flex items-center justify-between border-b border-dashed border-[#150D18]/25 pb-3 font-led text-[10px] tracking-[0.12em] text-[#150D18]/65">
+                <div className="flex items-center justify-between border-b border-dashed border-[#150D18]/25 pb-3 font-data text-[10px] tracking-[0.12em] text-[#150D18]/65">
                   <span>7VEN HEAVEN · B1</span>
                   <span>{meta.orderNo}</span>
                 </div>
@@ -106,7 +144,7 @@ export function ReceiptWall() {
                 </p>
 
                 <div className="space-y-2 border-t border-dashed border-[#150D18]/25 pt-3">
-                  <div className="flex items-center justify-between font-led text-[10px] tracking-[0.1em] text-[#E1213A]">
+                  <div className="flex items-center justify-between font-data text-[10px] tracking-[0.1em] text-[#E1213A]">
                     <span>{meta.item}</span>
                     <span>★★★★★</span>
                   </div>
@@ -114,7 +152,7 @@ export function ReceiptWall() {
                     <span className="font-scribble text-xl text-[#150D18]">
                       by {t.author}
                     </span>
-                    <span className="font-led text-[10px] text-[#150D18]/60">
+                    <span className="font-data text-[10px] text-[#150D18]/60">
                       {t.location}
                     </span>
                   </div>
@@ -122,46 +160,47 @@ export function ReceiptWall() {
               </motion.article>
             );
           })}
-        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-6 border-t border-[var(--line-dark)]">
-          {[
-            {
-              slot: assets.photos.pipingInscription,
-              tag: "01 · HAND-PIPED",
-              caption: "Fresh rosettes & custom inscriptions piped on cue.",
-            },
-            {
-              slot: assets.photos.boxingCake,
-              tag: "02 · EXACT WEIGHT",
-              caption: "Weighed at the counter and boxed crisp for transit.",
-            },
-            {
-              slot: assets.photos.teamPortrait,
-              tag: "03 · CIVIL LINES CREW",
-              caption: "The friendly faces keeping the lights on till 12 AM.",
-            },
-          ].map((card) => (
-            <figure
-              key={card.tag}
-              className="group overflow-hidden rounded-xl border border-[var(--line-dark)] bg-[var(--night-elevated)]"
-            >
-              <div className="relative aspect-[16/10] overflow-hidden">
-                <img
-                  src={card.slot.src}
-                  alt={card.slot.alt}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
-                />
-                <span className="absolute top-3 left-3 rounded bg-[var(--night)]/85 px-2.5 py-1 font-led text-[10px] tracking-[0.14em] text-[var(--halo)]">
-                  {card.tag}
-                </span>
-              </div>
-              <figcaption className="px-4 py-3 text-xs sm:text-sm text-[var(--muted-on-dark)] text-center md:text-left">
-                {card.caption}
-              </figcaption>
-            </figure>
-          ))}
+          <motion.figure
+            key={`team-polaroid-${resetKey}`}
+            data-cursor="drag"
+            drag={canDrag && !prefersReduced}
+            dragConstraints={boardRef}
+            dragElastic={0.18}
+            whileHover={
+              canDrag && !prefersReduced
+                ? { scale: 1.03, rotate: 0 }
+                : undefined
+            }
+            whileDrag={{ scale: 1.05, rotate: 0, zIndex: 40 }}
+            initial={{ rotate: canDrag && !prefersReduced ? 2.4 : 0 }}
+            transition={{ type: "spring", stiffness: 320, damping: 24 }}
+            className={`relative flex flex-col justify-between bg-[#FFFDF8] border border-[#150D18]/20 p-3.5 pb-5 shadow-[0_20px_38px_-14px_rgba(21,13,24,0.28)] select-none ${
+              canDrag ? "cursor-grab active:cursor-grabbing" : ""
+            }`}
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-3 left-1/2 -translate-x-1/2 h-6 w-20 -rotate-2 bg-[#FFC23D]/65 border border-[#150D18]/10 shadow-sm"
+            />
+            <div className="overflow-hidden aspect-[4/3] bg-[#150D18]">
+              <img
+                src={assets.photos.teamPortrait.src}
+                alt={assets.photos.teamPortrait.alt}
+                loading="lazy"
+                draggable={false}
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <figcaption className="mt-3 flex items-baseline justify-between gap-2 px-1">
+              <span className="font-scribble text-xl text-[#150D18]">
+                the Civil Lines crew
+              </span>
+              <span className="font-data text-[10px] tracking-[0.12em] text-[#E1213A]">
+                OPEN TILL 12 AM
+              </span>
+            </figcaption>
+          </motion.figure>
         </div>
       </div>
     </section>
