@@ -83,24 +83,24 @@ export function Footer({ showGame = true }: FooterProps) {
       className="relative w-full bg-[var(--night)] text-[var(--buttercream)] border-t border-[var(--line-dark)] overflow-x-clip"
     >
       <div className="mx-auto max-w-[1440px]">
-        <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[var(--line-dark)]">
-          <div className="flex flex-col justify-between gap-8 px-5 sm:px-8 lg:px-12 py-12 lg:py-14 text-center lg:text-left items-center lg:items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--line-dark)]">
+          <div className="lg:col-span-5 flex flex-col justify-center gap-7 px-5 sm:px-8 lg:px-10 xl:px-12 py-10 lg:py-12 text-center lg:text-left items-center lg:items-start">
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-5">
                 <h2
-                  className="font-display candle-glow-text text-[var(--buttercream)] leading-[1.06]"
-                  style={{ fontSize: "clamp(2.35rem, 4.6vw, 4.35rem)" }}
+                  className="font-display candle-glow-text text-[var(--buttercream)] leading-[1.04]"
+                  style={{ fontSize: "clamp(2.5rem, 4.9vw, 4.75rem)" }}
                 >
                   YOU HAVE
                   <br />
                   ARRIVED.
                 </h2>
 
-                <div className="inline-flex flex-col items-center justify-center rounded-lg border border-[var(--halo)]/35 bg-night-deep px-4 py-2.5 shadow-[inset_0_2px_8px_rgba(0,0,0,0.85),0_0_24px_rgba(255,194,61,0.2)]">
+                <div className="inline-flex flex-col items-center justify-center rounded-lg border border-[var(--halo)]/35 bg-night-deep px-5 py-3 shadow-[inset_0_2px_8px_rgba(0,0,0,0.85),0_0_24px_rgba(255,194,61,0.2)]">
                   <span className="font-data text-sm leading-none tracking-[0.12em] text-[var(--buttercream)]/65">
                     FLOOR
                   </span>
-                  <span className="font-data text-3xl sm:text-4xl leading-none text-[var(--halo)] [text-shadow:0_0_14px_rgba(255,194,61,0.5)]">
+                  <span className="font-data text-4xl sm:text-[2.6rem] leading-none text-[var(--halo)] [text-shadow:0_0_14px_rgba(255,194,61,0.5)]">
                     B1
                   </span>
                 </div>
@@ -147,7 +147,7 @@ export function Footer({ showGame = true }: FooterProps) {
             </IcingButton>
           </div>
 
-          <div className="px-5 sm:px-8 lg:px-10 py-10 lg:py-12 flex flex-col justify-center">
+          <div className="lg:col-span-7 px-5 sm:px-6 lg:px-7 py-6 lg:py-8 flex flex-col justify-center">
             {showGame ? (
               <StackACakeGame />
             ) : (

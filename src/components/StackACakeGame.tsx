@@ -45,13 +45,13 @@ const PALETTE = [
 
 const CONFETTI_COLORS = ["#FFC23D", "#E1213A", "#F6EAD7", "#F4C9D2"] as const;
 
-const CANVAS_H = 256;
-const LAYER_H = 24;
-const BASE_Y = 232;
-const START_WIDTH = 122;
-const MIN_SURVIVAL_WIDTH = 22;
-const PERFECT_TOLERANCE = 3.5;
-const SHOT_CLOCK_MS = 3400;
+const CANVAS_H = 360;
+const LAYER_H = 30;
+const BASE_Y = 330;
+const START_WIDTH = 132;
+const MIN_SURVIVAL_WIDTH = 34;
+const PERFECT_TOLERANCE = 2.2;
+const SHOT_CLOCK_MS = 2450;
 
 export function StackACakeGame() {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -75,7 +75,7 @@ export function StackACakeGame() {
     confetti: [] as ConfettiSpark[],
     activeX: 60,
     activeW: START_WIDTH,
-    baseSpeed: 4.3,
+    baseSpeed: 5.4,
     dir: 1 as 1 | -1,
     phase: 0,
     score: 0,
@@ -136,7 +136,7 @@ export function StackACakeGame() {
   const startGame = useCallback(() => {
     playPop();
     const s = stateRef.current;
-    const baseW = Math.min(START_WIDTH, Math.floor(s.width * 0.34));
+    const baseW = Math.min(START_WIDTH, Math.floor(s.width * 0.28));
     const baseX = (s.width - baseW) / 2;
 
     s.stack = [
@@ -152,7 +152,7 @@ export function StackACakeGame() {
     s.confetti = [];
     s.activeW = baseW;
     s.activeX = 16;
-    s.baseSpeed = 4.3;
+    s.baseSpeed = 5.4;
     s.dir = 1;
     s.phase = 0;
     s.score = 0;
@@ -202,7 +202,7 @@ export function StackACakeGame() {
       placedX = prev.x;
       placedW = Math.min(
         START_WIDTH,
-        prev.width + (s.streak >= 1 ? 4 : 0)
+        prev.width + (s.streak >= 2 ? 3 : 0)
       );
       s.streak += 1;
       setPerfectFlash(true);
@@ -270,7 +270,7 @@ export function StackACakeGame() {
     s.activeW = placedW;
     s.dir = nextScore % 2 === 0 ? 1 : -1;
     s.activeX = s.dir === 1 ? 14 : s.width - placedW - 14;
-    s.baseSpeed = Math.min(10.2, 4.3 + nextScore * 0.62);
+    s.baseSpeed = Math.min(13.8, 5.4 + nextScore * 1.15);
     s.tierStartedAt = performance.now();
   }, [startGame, triggerGameOver]);
 
@@ -402,7 +402,7 @@ export function StackACakeGame() {
       ctx.setLineDash([]);
 
       ctx.fillStyle = "rgba(246, 234, 215, 0.16)";
-      drawRoundRect(W / 2 - 86, BASE_Y + 2, 172, 6, 3);
+      drawRoundRect(W / 2 - 106, BASE_Y + 2, 212, 7, 3.5);
 
       const visibleStack = s.stack.slice(-8);
       const stackOffset = Math.max(0, s.stack.length - 8);
@@ -421,10 +421,10 @@ export function StackACakeGame() {
         const drawY = BASE_Y - (idx + 1) * LAYER_H + (LAYER_H - 3 - drawH);
 
         ctx.fillStyle = layer.color;
-        drawRoundRect(drawX, drawY, drawW, drawH, 5);
+        drawRoundRect(drawX, drawY, drawW, drawH, 6);
 
         ctx.fillStyle = layer.icing;
-        drawRoundRect(drawX, drawY, drawW, 5, 3);
+        drawRoundRect(drawX, drawY, drawW, 6, 3.5);
       });
 
       if (s.candleDropped && visibleStack.length > 0) {
@@ -435,7 +435,7 @@ export function StackACakeGame() {
       }
 
       if (s.status === "playing") {
-        const allowedMs = Math.max(2100, SHOT_CLOCK_MS - s.score * 110);
+        const allowedMs = Math.max(1450, SHOT_CLOCK_MS - s.score * 135);
         const elapsedMs = now - s.tierStartedAt;
         const remainingRatio = Math.max(0, 1 - elapsedMs / allowedMs);
 
@@ -447,8 +447,11 @@ export function StackACakeGame() {
         if (elapsedMs >= allowedMs) {
           triggerGameOver("TIME UP! DROP FASTER");
         } else {
-          s.phase += 0.095 * dt;
-          const surge = s.score >= 2 ? 1 + Math.sin(s.phase) * 0.32 : 1;
+          s.phase += 0.115 * dt;
+          const surge =
+            s.score >= 1
+              ? 1 + Math.sin(s.phase) * Math.min(0.45, 0.24 + s.score * 0.04)
+              : 1;
           s.activeX += s.baseSpeed * surge * s.dir * dt;
           const minX = 10;
           const maxX = Math.max(minX + 4, W - s.activeW - 10);
@@ -465,9 +468,9 @@ export function StackACakeGame() {
           const nextPal = PALETTE[s.stack.length % PALETTE.length];
 
           ctx.fillStyle = nextPal.color;
-          drawRoundRect(s.activeX, y, s.activeW, LAYER_H - 3, 5);
+          drawRoundRect(s.activeX, y, s.activeW, LAYER_H - 3, 6);
           ctx.fillStyle = nextPal.icing;
-          drawRoundRect(s.activeX, y, s.activeW, 5, 3);
+          drawRoundRect(s.activeX, y, s.activeW, 6, 3.5);
         }
       }
 
@@ -617,7 +620,7 @@ export function StackACakeGame() {
         role="button"
         tabIndex={-1}
         aria-label="Drop cake layer"
-        className="relative w-full h-[256px] overflow-hidden cursor-pointer select-none"
+        className="relative w-full h-[360px] overflow-hidden cursor-pointer select-none"
       >
         <canvas ref={canvasRef} className="block w-full h-full" />
 
