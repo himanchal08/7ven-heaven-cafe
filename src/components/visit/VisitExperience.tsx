@@ -86,8 +86,8 @@ function polarToCartesian(cx: number, cy: number, r: number, hour24: number) {
   const angleDeg = (hour24 / 24) * 360 - 90;
   const rad = (angleDeg * Math.PI) / 180;
   return {
-    x: cx + r * Math.cos(rad),
-    y: cy + r * Math.sin(rad),
+    x: Number((cx + r * Math.cos(rad)).toFixed(2)),
+    y: Number((cy + r * Math.sin(rad)).toFixed(2)),
   };
 }
 
