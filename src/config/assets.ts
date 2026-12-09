@@ -19,10 +19,6 @@ export const assets = {
   },
 
   three: {
-    heroFrostingLockup: {
-      src: "/assets/hero/hero-frosting-lockup.webp",
-      alt: "HEAVEN IS ONE FLOOR DOWNSTAIRS! piped in creamy buttercream frosting",
-    } satisfies AssetSlot,
     heroSlice: {
       glb: null,
       fallbackImage: "/images/hero/hero-slice-cutout.webp",

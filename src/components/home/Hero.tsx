@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { siteConfig } from "@/config/siteConfig";
-import { assets } from "@/config/assets";
+import { PipedHeroHeadline } from "@/components/PipedHeroHeadline";
 import { CountdownChip } from "@/components/ui/CountdownChip";
 import { HeroSliceStage } from "@/components/three/HeroSliceStage";
 import { scrollToTarget } from "@/lib/motion/MotionProvider";
@@ -14,15 +14,13 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
-  const lockupRef = useRef<HTMLDivElement>(null);
   const arrowCurveRef = useRef<SVGPathElement>(null);
   const arrowHeadRef = useRef<SVGPathElement>(null);
   const stageWrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
-    const lockup = lockupRef.current;
-    if (!section || !lockup) return;
+    if (!section) return;
 
     let cancelled = false;
     let ctx: gsap.Context | null = null;
@@ -45,25 +43,15 @@ export function Hero() {
           gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
         });
 
-        const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-
-        tl.from(lockup, {
-          y: 34,
-          scale: 0.94,
-          opacity: 0,
-          duration: 0.9,
-          ease: "back.out(1.25)",
-          clearProps: "transform",
-        }).to(
-          drawPaths,
-          {
+        if (drawPaths.length > 0) {
+          gsap.to(drawPaths, {
             strokeDashoffset: 0,
             duration: 0.65,
             stagger: 0.14,
+            delay: 0.45,
             ease: "power2.out",
-          },
-          "-=0.4"
-        );
+          });
+        }
 
         const mm = gsap.matchMedia();
         mm.add("(min-width: 1024px)", () => {
@@ -146,30 +134,20 @@ export function Hero() {
             </p>
           </div>
 
-          <div className="relative z-20 w-full flex flex-col items-center lg:pr-[60px] xl:pr-[90px]">
-            <h1 className="sr-only">HEAVEN IS ONE FLOOR DOWNSTAIRS!</h1>
-
-            <div
-              ref={lockupRef}
-              className="relative w-full max-w-[440px] sm:max-w-[660px] md:max-w-[800px] lg:max-w-[920px] xl:max-w-[1060px] select-none"
-            >
-              <img
-                src={assets.three.heroFrostingLockup.src}
-                alt={assets.three.heroFrostingLockup.alt}
-                width={913}
-                height={457}
-                fetchPriority="high"
-                draggable={false}
-                className="block w-full h-auto [filter:drop-shadow(0_18px_34px_rgba(0,0,0,0.7))]"
-              />
-            </div>
+          <div className="relative z-20 w-full flex flex-col items-center lg:pr-[120px] xl:pr-[150px]">
+            <PipedHeroHeadline
+              showSprinkles
+              animate="both"
+              startDelay={0.05}
+              className="w-full max-w-[440px] sm:max-w-[660px] md:max-w-[800px] lg:max-w-[880px] xl:max-w-[1000px]"
+            />
 
             <p className="mt-4 lg:hidden font-scribble text-2xl sm:text-3xl text-[var(--halo)] -rotate-[4deg]">
               yes, it is a basement.
             </p>
           </div>
 
-          <div className="mt-6 sm:mt-8 w-full flex justify-center lg:mt-0 lg:w-auto lg:pointer-events-none lg:absolute lg:right-[-3%] xl:right-[-2%] lg:top-[12%] xl:top-[10%] z-30">
+          <div className="mt-6 sm:mt-8 w-full flex justify-center lg:mt-0 lg:w-auto lg:pointer-events-none lg:absolute lg:right-[-2%] xl:right-[0%] lg:top-[11%] xl:top-[9%] z-30">
             <div
               ref={stageWrapRef}
               className="pointer-events-auto w-full lg:w-auto will-change-transform [perspective:1100px]"
