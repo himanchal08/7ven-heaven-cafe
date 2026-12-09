@@ -87,7 +87,7 @@ export function HeroSliceStage() {
   return (
     <div
       ref={stageRef}
-      className="relative mx-auto flex aspect-square w-full max-w-[270px] sm:max-w-[330px] lg:max-w-[360px] xl:max-w-[440px] items-center justify-center select-none"
+      className="relative mx-auto flex aspect-square w-full max-w-[240px] sm:max-w-[300px] lg:max-w-[360px] xl:max-w-[440px] items-center justify-center select-none"
     >
       <div
         aria-hidden="true"

@@ -90,20 +90,23 @@ export function Hero() {
             "-=0.35"
           );
 
-        if (stageWrapRef.current) {
-          gsap.to(stageWrapRef.current, {
-            yPercent: -10,
-            rotateY: 16,
-            rotateZ: 2.5,
-            ease: "none",
-            scrollTrigger: {
-              trigger: section,
-              start: "top top",
-              end: "bottom top",
-              scrub: true,
-            },
-          });
-        }
+        const mm = gsap.matchMedia();
+        mm.add("(min-width: 1024px)", () => {
+          if (stageWrapRef.current) {
+            gsap.to(stageWrapRef.current, {
+              yPercent: -10,
+              rotateY: 16,
+              rotateZ: 2.5,
+              ease: "none",
+              scrollTrigger: {
+                trigger: section,
+                start: "top top",
+                end: "bottom top",
+                scrub: true,
+              },
+            });
+          }
+        });
       }, section);
     };
 
@@ -229,11 +232,13 @@ export function Hero() {
             </p>
           </div>
 
-          <div
-            ref={stageWrapRef}
-            className="mt-6 lg:mt-0 lg:absolute lg:right-[-1%] xl:right-[2%] lg:top-[52%] lg:-translate-y-1/2 z-30 will-change-transform [perspective:1100px]"
-          >
-            <HeroSliceStage />
+          <div className="mt-6 sm:mt-8 w-full flex justify-center lg:mt-0 lg:w-auto lg:pointer-events-none lg:absolute lg:inset-y-0 lg:right-[-1%] xl:right-[2%] lg:flex lg:items-center z-30">
+            <div
+              ref={stageWrapRef}
+              className="pointer-events-auto w-full lg:w-auto will-change-transform [perspective:1100px]"
+            >
+              <HeroSliceStage />
+            </div>
           </div>
         </div>
       </div>
