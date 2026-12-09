@@ -64,8 +64,8 @@ const ROUTE_FLOORS: Record<string, { code: string; label: string }> = {
   "/catering": { code: "02", label: "BIG DAYS" },
   "/visit": { code: "B1", label: "FIND HEAVEN" },
   "/links": { code: "B1", label: "BIO LINKS" },
-  "/policies": { code: "P", label: "FINE PRINT" },
-  "/legal": { code: "P", label: "FINE PRINT" },
+  "/policies": { code: "P", label: "POLICIES & CARE" },
+  "/legal": { code: "P", label: "POLICIES & CARE" },
 };
 
 interface LiftFloorContextValue {
@@ -104,6 +104,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
   const toggleMenu = useCallback(() => setMenuOpen((prev) => !prev), []);
 
   useEffect(() => {
+    if (pathname === "/links") return;
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
@@ -130,7 +131,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
       lenis.destroy();
       lenisInstance = null;
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (!clock.mounted) return;

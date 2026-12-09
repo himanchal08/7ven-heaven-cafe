@@ -4,7 +4,7 @@ export type LookbookCategory =
   | "All"
   | "Birthdays"
   | "Anniversary"
-  | "Kids 3D & Theme"
+  | "Kids 3D"
   | "Photo Cakes"
   | "Multi-Tier";
 
@@ -12,7 +12,7 @@ export const LOOKBOOK_CATEGORIES: readonly LookbookCategory[] = [
   "All",
   "Birthdays",
   "Anniversary",
-  "Kids 3D & Theme",
+  "Kids 3D",
   "Photo Cakes",
   "Multi-Tier",
 ] as const;
@@ -21,24 +21,23 @@ export const LOOKBOOK_TAB_LABELS: Record<LookbookCategory, string> = {
   All: "ALL DESIGNS",
   Birthdays: "BIRTHDAYS",
   Anniversary: "ANNIVERSARY",
-  "Kids 3D & Theme": "KIDS 3D & THEME",
+  "Kids 3D": "KIDS 3D",
   "Photo Cakes": "PHOTO CAKES",
   "Multi-Tier": "MULTI-TIER",
 };
 
 export interface LookbookDesign {
   id: string;
+  flavourParam: string;
   num: string;
   title: string;
-  category: Exclude<LookbookCategory, "All">;
+  categories: readonly Exclude<LookbookCategory, "All">[];
   priceLabel: string;
+  flipLabel: string;
   note: string;
-  description: string;
   image: string;
   alt: string;
   isCutout: boolean;
-  darkStage?: boolean;
-  featured?: boolean;
   studioPreset: {
     sponge: string;
     frosting: string;
@@ -50,18 +49,17 @@ export interface LookbookDesign {
 
 export const CAKE_LOOKBOOK_DESIGNS: readonly LookbookDesign[] = [
   {
-    id: "midnight-ganache-drip",
+    id: "midnight-truffle-drip",
+    flavourParam: "midnight-truffle",
     num: "01",
-    title: "Midnight Triple Ganache",
-    category: "Birthdays",
+    title: "Midnight Truffle Drip",
+    categories: ["Birthdays"],
     priceLabel: "FROM 500G · ₹800",
-    note: "Change drip colour, gold leaf & piped name",
-    description:
-      "Glossy dark-chocolate drip poured thick over three 100% eggless cocoa layers, topped with hand-shaved curls and custom birthday piping.",
+    flipLabel: "100% EGGLESS · SAME-DAY",
+    note: "Change colours, flavour & piped name",
     image: assets.wonders.tripleChocolate.src,
     alt: assets.wonders.tripleChocolate.alt,
     isCutout: true,
-    featured: true,
     studioPreset: {
       sponge: "Dark Cocoa",
       frosting: "Triple Ganache",
@@ -71,14 +69,14 @@ export const CAKE_LOOKBOOK_DESIGNS: readonly LookbookDesign[] = [
     },
   },
   {
-    id: "crimson-velvet-rosette",
+    id: "velvet-rose-tier",
+    flavourParam: "velvet-rose",
     num: "02",
-    title: "Crimson Velvet Rosette",
-    category: "Anniversary",
-    priceLabel: "FROM 500G · ₹800",
-    note: "Swap velvet crumbs for pastel cream florals",
-    description:
-      "Plush red velvet sponge wrapped in whipped cream cheese rosettes and crushed ruby crumb - a Civil Lines anniversary favourite.",
+    title: "Velvet Rose Tier",
+    categories: ["Anniversary", "Multi-Tier"],
+    priceLabel: "FROM 1 KG · ₹1,450",
+    flipLabel: "100% EGGLESS · SAME-DAY",
+    note: "Change colours, flavour & piped name",
     image: assets.wonders.redVelvet.src,
     alt: assets.wonders.redVelvet.alt,
     isCutout: true,
@@ -91,58 +89,37 @@ export const CAKE_LOOKBOOK_DESIGNS: readonly LookbookDesign[] = [
     },
   },
   {
-    id: "piped-script-celebration",
+    id: "paan-pistachio-fusion",
+    flavourParam: "paan-pistachio",
     num: "03",
-    title: "Piped Name & Heart Platter",
-    category: "Birthdays",
-    priceLabel: "1 KG · ₹1,450",
-    note: "Pick your font colour, icing drip & candle",
-    description:
-      "Minimalist Korean-style buttercream finish hand-piped live to order at our B1 Civil Lines counter, ready even for 11 PM rescues.",
-    image: assets.photos.pipingInscription.src,
-    alt: assets.photos.pipingInscription.alt,
-    isCutout: false,
-    studioPreset: {
-      sponge: "Dark Cocoa",
-      frosting: "Triple Ganache",
-      topping: "Midnight Sprinkles",
-      weight: "1 kg",
-      inscription: "Happy 25th!",
-    },
-  },
-  {
-    id: "mango-blueberry-splash",
-    num: "04",
-    title: "Twin Splash Kids Theme",
-    category: "Kids 3D & Theme",
-    priceLabel: "FROM 1 KG · ₹1,550",
-    note: "Add cartoon toppers, fondant stars or sprinkles",
-    description:
-      "Bright dual-glaze canvas loaded with fresh fruit and playful colour-blocked cream swirls - built to hold themed birthday toppers.",
-    image: assets.wonders.mangoBlueberry.src,
-    alt: assets.wonders.mangoBlueberry.alt,
+    title: "Paan Pistachio Fusion",
+    categories: ["Birthdays"],
+    priceLabel: "FROM 500G · ₹800",
+    flipLabel: "100% EGGLESS · SAME-DAY",
+    note: "Change colours, flavour & piped name",
+    image: assets.wonders.paan.src,
+    alt: assets.wonders.paan.alt,
     isCutout: true,
     studioPreset: {
-      sponge: "Classic Vanilla",
-      frosting: "Whipped Vanilla",
-      topping: "Fresh Fruit & Cherries",
-      weight: "1 kg",
-      inscription: "Happy Birthday Champ!",
+      sponge: "Sweet Paan",
+      frosting: "Gulkand Cream",
+      topping: "Rose Petals & Vark",
+      weight: "500g",
+      inscription: "Happy Birthday!",
     },
   },
   {
-    id: "salted-caramel-crown",
-    num: "05",
-    title: "Golden Caramel & White Curl",
-    category: "Anniversary",
+    id: "golden-caramel-swirl",
+    flavourParam: "golden-caramel",
+    num: "04",
+    title: "Golden Caramel Swirl",
+    categories: ["Anniversary"],
     priceLabel: "FROM 500G · ₹800",
-    note: "Custom biscuit topper, walnut crunch or pearls",
-    description:
-      "Slow-cooked amber salted caramel ribboned over fluffy vanilla sponge with ivory white chocolate curls and roasted crunch.",
+    flipLabel: "100% EGGLESS · SAME-DAY",
+    note: "Change colours, flavour & piped name",
     image: assets.wonders.caramelWhiteChoco.src,
     alt: assets.wonders.caramelWhiteChoco.alt,
     isCutout: true,
-    darkStage: true,
     studioPreset: {
       sponge: "Classic Vanilla",
       frosting: "Salted Caramel",
@@ -152,80 +129,37 @@ export const CAKE_LOOKBOOK_DESIGNS: readonly LookbookDesign[] = [
     },
   },
   {
-    id: "edible-photo-classic",
-    num: "06",
-    title: "Edible Sugar-Sheet Photo Cake",
-    category: "Photo Cakes",
-    priceLabel: "FROM 1 KG · ₹1,550",
-    note: "Send any HD photo on WhatsApp + frame border",
-    description:
-      "Crisp food-grade edible sugar print sealed over chilled whipped vanilla cream and framed in custom rosette piping.",
-    image: assets.photos.boxingCake.src,
-    alt: assets.photos.boxingCake.alt,
-    isCutout: false,
+    id: "mango-berry-glaze",
+    flavourParam: "mango-berry",
+    num: "05",
+    title: "Mango & Berry Glaze",
+    categories: ["Birthdays"],
+    priceLabel: "FROM 500G · ₹800",
+    flipLabel: "100% EGGLESS · SAME-DAY",
+    note: "Change colours, flavour & piped name",
+    image: assets.wonders.mangoBlueberry.src,
+    alt: assets.wonders.mangoBlueberry.alt,
+    isCutout: true,
     studioPreset: {
       sponge: "Classic Vanilla",
       frosting: "Whipped Vanilla",
-      topping: "Midnight Sprinkles",
-      weight: "1 kg",
-      inscription: "Best Memories!",
-    },
-  },
-  {
-    id: "royal-paan-festive",
-    num: "07",
-    title: "Nawaabi Paan & Rose Vark",
-    category: "Multi-Tier",
-    priceLabel: "FROM 1.5 KG · CUSTOM",
-    note: "Great for engagement, sangeet & family elders",
-    description:
-      "Our signature gulkand-pistachio paan cream dressed with dried damask rose petals and edible silver vark for Jhansi family feasts.",
-    image: assets.wonders.paan.src,
-    alt: assets.wonders.paan.alt,
-    isCutout: true,
-    darkStage: true,
-    studioPreset: {
-      sponge: "Sweet Paan",
-      frosting: "Gulkand Cream",
-      topping: "Rose Petals & Vark",
-      weight: "1.5 kg+",
-      inscription: "Warm Wishes",
-    },
-  },
-  {
-    id: "grand-two-tier-atelier",
-    num: "08",
-    title: "Two-Tier Celebration Tower",
-    category: "Multi-Tier",
-    priceLabel: "FROM 2 KG · CUSTOM",
-    note: "Mix two flavours across tiers + venue delivery",
-    description:
-      "Sculptural double-tier celebration centerpiece boxed chilled from Civil Lines with dowel support and matching cupcake platters.",
-    image: assets.photos.counterDisplay.src,
-    alt: assets.photos.counterDisplay.alt,
-    isCutout: false,
-    featured: true,
-    studioPreset: {
-      sponge: "Dark Cocoa",
-      frosting: "Cream Cheese",
       topping: "Fresh Fruit & Cherries",
-      weight: "Custom Tier",
-      inscription: "Cheers To Us!",
+      weight: "500g",
+      inscription: "Happy 25th!",
     },
   },
   {
-    id: "sunshine-pineapple-pinata",
-    num: "09",
-    title: "Sunny Pineapple Bento / Classic",
-    category: "Kids 3D & Theme",
+    id: "classic-pineapple-cloud",
+    flavourParam: "pineapple-cloud",
+    num: "06",
+    title: "Classic Pineapple Cloud",
+    categories: ["Birthdays"],
     priceLabel: "FROM 500G · ₹650",
-    note: "Switch to comic-cake outline or rainbow dots",
-    description:
-      "Light golden pineapple soak with bright tropical glaze and glacé cherries - playful, crowd-pleasing, and never heavy.",
+    flipLabel: "100% EGGLESS · SAME-DAY",
+    note: "Change colours, flavour & piped name",
     image: assets.wonders.pineapple.src,
     alt: assets.wonders.pineapple.alt,
     isCutout: true,
-    darkStage: true,
     studioPreset: {
       sponge: "Classic Vanilla",
       frosting: "Whipped Vanilla",
@@ -235,23 +169,63 @@ export const CAKE_LOOKBOOK_DESIGNS: readonly LookbookDesign[] = [
     },
   },
   {
-    id: "polaroid-collage-photo",
-    num: "10",
-    title: "Black Forest Polaroid Frame",
-    category: "Photo Cakes",
-    priceLabel: "FROM 1 KG · ₹1,350",
-    note: "Send 1 main photo + chocolate bark border",
-    description:
-      "Timeless dark chocolate shavings and cherries bordering your printed milestone photo on 100% eggless cocoa sponge.",
+    id: "black-forest-cherry-crown",
+    flavourParam: "black-forest",
+    num: "07",
+    title: "Black Forest Cherry Crown",
+    categories: ["Birthdays"],
+    priceLabel: "FROM 500G · ₹650",
+    flipLabel: "100% EGGLESS · SAME-DAY",
+    note: "Change colours, flavour & piped name",
     image: assets.wonders.blackForest.src,
     alt: assets.wonders.blackForest.alt,
     isCutout: true,
     studioPreset: {
       sponge: "Dark Cocoa",
       frosting: "Whipped Vanilla",
-      topping: "Chocolate Curls",
-      weight: "1 kg",
+      topping: "Fresh Fruit & Cherries",
+      weight: "500g",
       inscription: "Midnight Surprise 🍰",
+    },
+  },
+  {
+    id: "custom-edible-photo-sheet",
+    flavourParam: "edible-photo",
+    num: "08",
+    title: "Custom Edible Photo Sheet",
+    categories: ["Photo Cakes", "Kids 3D"],
+    priceLabel: "FROM 1 KG · ₹1,350",
+    flipLabel: "100% EGGLESS · SAME-DAY",
+    note: "Change colours, flavour & piped name",
+    image: assets.photos.boxingCake.src,
+    alt: assets.photos.boxingCake.alt,
+    isCutout: false,
+    studioPreset: {
+      sponge: "Classic Vanilla",
+      frosting: "Whipped Vanilla",
+      topping: "Midnight Sprinkles",
+      weight: "1 kg",
+      inscription: "Happy Birthday!",
+    },
+  },
+  {
+    id: "two-tier-pastel-celebration",
+    flavourParam: "pastel-two-tier",
+    num: "09",
+    title: "2-Tier Pastel Celebration",
+    categories: ["Multi-Tier", "Anniversary"],
+    priceLabel: "FROM 2 KG · ₹2,800",
+    flipLabel: "100% EGGLESS · CUSTOM PRE-ORDER",
+    note: "Change colours, flavour & piped name",
+    image: assets.photos.pipingInscription.src,
+    alt: assets.photos.pipingInscription.alt,
+    isCutout: false,
+    studioPreset: {
+      sponge: "Dark Cocoa",
+      frosting: "Cream Cheese",
+      topping: "Fresh Fruit & Cherries",
+      weight: "Custom Tier",
+      inscription: "Cheers To Us!",
     },
   },
 ] as const;

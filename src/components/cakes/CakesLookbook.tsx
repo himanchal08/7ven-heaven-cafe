@@ -50,16 +50,18 @@ export function CakesLookbook() {
 
   const visibleDesigns = useMemo(() => {
     if (activeCategory === "All") return CAKE_LOOKBOOK_DESIGNS;
-    return CAKE_LOOKBOOK_DESIGNS.filter((d) => d.category === activeCategory);
+    return CAKE_LOOKBOOK_DESIGNS.filter((d) =>
+      d.categories.includes(activeCategory)
+    );
   }, [activeCategory]);
 
   const buildWhatsAppOrder = (design: LookbookDesign) =>
     siteConfig.contact.whatsappPrefill(
-      `Hi 7ven Heaven Cafe! I want to order the ${design.title} cake (${design.category} · ${design.priceLabel}) from The Lookbook.\n• Flavour / Date / Name to pipe:`
+      `Hi 7ven Heaven Cafe, I want to order the ${design.title} cake (${design.priceLabel}) from The Lookbook. Can we customize the flavour, weight & name?`
     );
 
   const customReferenceUrl = siteConfig.contact.whatsappPrefill(
-    "Hi 7ven Heaven Cafe! I found a custom cake design reference and wanted a price & weight quote from your Civil Lines counter."
+    "Hi 7ven Heaven Cafe! I found a cake design on Pinterest/Instagram and wanted to get a quote for weight & price."
   );
 
   return (
@@ -68,65 +70,54 @@ export function CakesLookbook() {
         data-floor="03"
         data-floor-label="THE LOOKBOOK"
         aria-label="Custom Cake Lookbook Hero"
-        className="relative bg-after-hours text-[var(--buttercream)] pt-28 md:pt-36 pb-14 md:pb-20 border-b border-[var(--line-dark)] overflow-x-clip"
+        className="relative bg-after-hours text-[var(--buttercream)] pt-28 md:pt-36 pb-14 md:pb-18 border-b border-[var(--line-dark)] overflow-x-clip"
       >
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-6 text-center lg:text-left">
-          <span className="inline-block font-data text-lg leading-none tracking-[0.08em] text-[var(--halo)]">
-            03 / CUSTOM CAKE ARCHIVE · CIVIL LINES, JHANSI
-          </span>
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 text-center flex flex-col items-center space-y-4">
+          <h1
+            className="display-hero text-[var(--buttercream)] leading-[0.98]"
+            style={{ fontSize: "clamp(2.8rem, 7vw, 6.25rem)" }}
+          >
+            THE LOOKBOOK
+          </h1>
 
-          <div className="flex flex-col lg:flex-row items-center lg:items-end justify-between gap-6 lg:gap-10">
-            <h1 className="candle-glow-text leading-[1.02]">
-              <span
-                className="font-display text-[var(--buttercream)] block sm:inline sm:mr-5"
-                style={{ fontSize: "clamp(2.6rem, 6.8vw, 5.8rem)" }}
-              >
-                THE LOOKBOOK
-              </span>
-              <span
-                className="font-display accent-word mt-2 sm:mt-0"
-                style={{ fontSize: "clamp(1.65rem, 3.3vw, 2.85rem)" }}
-              >
-                100% eggless, custom built.
-              </span>
-            </h1>
+          <div className="relative flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+            <p
+              className="font-display font-semibold text-[var(--halo)] -rotate-2 leading-[1.15]"
+              style={{ fontSize: "clamp(1.45rem, 3vw, 2.35rem)" }}
+            >
+              100% eggless, custom built.
+            </p>
 
-            <div className="flex items-center justify-center lg:justify-end gap-3 text-[var(--halo)] shrink-0">
+            <div className="flex items-center gap-2 text-[var(--halo)] sm:pl-2">
               <svg
-                width="48"
-                height="36"
-                viewBox="0 0 48 36"
+                width="36"
+                height="28"
+                viewBox="0 0 36 28"
                 fill="none"
                 aria-hidden="true"
                 className="hidden sm:block shrink-0"
               >
                 <path
                   ref={heroArrowRef}
-                  d="M 4 28 C 12 10, 26 8, 42 18"
+                  d="M 32 24 C 20 22, 10 15, 6 4"
                   stroke="currentColor"
-                  strokeWidth="2"
+                  strokeWidth="1.9"
                   strokeLinecap="round"
                 />
                 <path
                   ref={heroHeadRef}
-                  d="M 34 10 L 43 18 L 32 23"
+                  d="M 2 9 L 5.5 3.5 L 11 6.5"
                   stroke="currentColor"
-                  strokeWidth="2"
+                  strokeWidth="1.9"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
               </svg>
-              <p className="font-scribble text-xl sm:text-2xl leading-[1.2] -rotate-2">
+              <span className="font-scribble text-lg sm:text-xl leading-[1.2] text-[var(--buttercream)]/90 -rotate-2">
                 pick a vibe, we pipe your name on it.
-              </p>
+              </span>
             </div>
           </div>
-
-          <p className="text-lead text-prose-dark mx-auto lg:mx-0">
-            Save the &ldquo;designs bhejo&rdquo; wait on WhatsApp. Pick any
-            template below to tweak flavours in our Studio, or ping the counter
-            directly.
-          </p>
         </div>
       </section>
 
@@ -134,12 +125,12 @@ export function CakesLookbook() {
         aria-label="Filterable Custom Cake Gallery"
         className="surface-light relative bg-[var(--buttercream)] text-[#150D18]"
       >
-        <div className="sticky top-[64px] md:top-[72px] z-30 bg-[var(--buttercream)]/95 backdrop-blur-md border-b border-[var(--line-light)]">
-          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-3.5 flex flex-col lg:flex-row items-center justify-between gap-3">
+        <div className="sticky top-[64px] md:top-[72px] z-30 backdrop-blur-md bg-[#F6EAD7]/92 border-b border-[var(--line-light)]">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-3 flex items-center justify-start sm:justify-center">
             <div
               role="tablist"
               aria-label="Filter cake designs by occasion"
-              className="no-scrollbar flex w-full lg:w-auto items-center justify-start lg:justify-start gap-2 sm:gap-3 overflow-x-auto pb-1 lg:pb-0"
+              className="no-scrollbar flex items-center gap-2.5 sm:gap-4 overflow-x-auto pb-1 sm:pb-0"
             >
               {LOOKBOOK_CATEGORIES.map((category, idx) => {
                 const isActive = activeCategory === category;
@@ -153,26 +144,23 @@ export function CakesLookbook() {
                         playPop();
                         setActiveCategory(category);
                       }}
-                      className={`relative shrink-0 px-2.5 py-2 font-data text-lg sm:text-xl leading-none tracking-[0.06em] transition-colors cursor-pointer ${
+                      className={`relative shrink-0 px-2 py-2 font-data text-lg sm:text-xl leading-none tracking-[0.06em] transition-colors cursor-pointer ${
                         isActive
                           ? "text-[#150D18]"
-                          : "text-[#150D18]/60 hover:text-[#150D18]"
+                          : "text-[#150D18]/58 hover:text-[#150D18]"
                       }`}
                     >
                       {LOOKBOOK_TAB_LABELS[category]}
                       {isActive && (
                         <motion.span
-                          layoutId="lookbookCategoryUnderline"
+                          layoutId="lookbookFilterUnderline"
                           transition={
                             prefersReduced
                               ? { duration: 0 }
                               : { type: "spring", stiffness: 460, damping: 36 }
                           }
-                          className="absolute inset-x-1 bottom-0 flex items-center justify-center"
-                        >
-                          <span className="block h-[2px] w-full bg-[var(--cherry)]" />
-                          <span className="absolute h-2 w-2 rounded-full bg-[var(--cherry)]" />
-                        </motion.span>
+                          className="absolute inset-x-0 bottom-0 h-[3px] bg-[var(--cherry)] rounded-full"
+                        />
                       )}
                     </button>
                     {idx < LOOKBOOK_CATEGORIES.length - 1 && (
@@ -187,10 +175,6 @@ export function CakesLookbook() {
                 );
               })}
             </div>
-
-            <span className="font-data text-base sm:text-lg leading-none tracking-[0.08em] text-[#150D18]/65 shrink-0">
-              SHOWING {String(visibleDesigns.length).padStart(2, "0")} DESIGNS
-            </span>
           </div>
         </div>
 
@@ -200,126 +184,116 @@ export function CakesLookbook() {
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-b border-[var(--line-light)]"
           >
             <AnimatePresence mode="popLayout">
-              {visibleDesigns.map((design) => {
-                const spanWide =
-                  activeCategory === "All" && Boolean(design.featured);
-                return (
-                  <motion.article
-                    key={design.id}
-                    layout={!prefersReduced}
-                    initial={prefersReduced ? false : { opacity: 0, y: 18 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={
-                      prefersReduced
-                        ? undefined
-                        : { opacity: 0, scale: 0.96 }
-                    }
-                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                    className={`group flex flex-col justify-between gap-6 p-6 sm:p-8 lg:p-10 border-b border-[var(--line-light)] md:border-r md:[&:nth-child(2n)]:border-r-0 lg:[&:nth-child(2n)]:border-r lg:[&:nth-child(3n)]:border-r-0 ${
-                      spanWide ? "md:col-span-2 lg:col-span-2" : ""
-                    }`}
+              {visibleDesigns.map((design) => (
+                <motion.article
+                  key={design.id}
+                  layout={!prefersReduced}
+                  initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={
+                    prefersReduced
+                      ? undefined
+                      : { opacity: 0, scale: 0.96 }
+                  }
+                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                  className="group flex flex-col items-center justify-between gap-5 px-6 sm:px-8 py-10 sm:py-12 border-b border-[var(--line-light)] md:border-r md:[&:nth-child(2n)]:border-r-0 lg:[&:nth-child(2n)]:border-r lg:[&:nth-child(3n)]:border-r-0 text-center"
+                >
+                  <div
+                    data-cursor="taste →"
+                    className="relative flex h-64 w-full items-center justify-center overflow-hidden"
                   >
-                    <div className="space-y-5">
-                      <div className="flex flex-wrap items-center justify-between gap-2 font-data text-lg leading-none tracking-[0.06em]">
-                        <span className="text-[var(--cherry)]">
-                          {design.num} · {design.category.toUpperCase()}
-                        </span>
-                        <span className="text-[#150D18]/80 tabular-nums">
+                    <img
+                      src={design.image}
+                      alt={design.alt}
+                      loading="lazy"
+                      draggable={false}
+                      className={`transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2 group-hover:scale-[1.04] ${
+                        design.isCutout
+                          ? "h-64 w-auto max-w-full object-contain [filter:drop-shadow(0_16px_26px_rgba(21,13,24,0.22))]"
+                          : "h-56 w-full max-w-[340px] object-cover border border-[#150D18]/18"
+                      }`}
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <h2
+                      className="font-display font-semibold text-[#150D18] leading-[1.15]"
+                      style={{ fontSize: "1.45rem" }}
+                    >
+                      {design.title}
+                    </h2>
+
+                    <div
+                      style={{ perspective: "560px" }}
+                      className="h-6 overflow-hidden flex items-center justify-center"
+                    >
+                      <div className="relative grid transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] [transform-style:preserve-3d] group-hover:[transform:rotateX(180deg)] group-focus-within:[transform:rotateX(180deg)]">
+                        <span className="col-start-1 row-start-1 font-data text-lg sm:text-xl leading-none tracking-[0.06em] text-[#6B5852] [backface-visibility:hidden] whitespace-nowrap">
                           {design.priceLabel}
                         </span>
-                      </div>
-
-                      <div
-                        className={`relative overflow-hidden border border-[#150D18]/18 flex items-center justify-center ${
-                          spanWide ? "aspect-[16/9]" : "aspect-[4/3]"
-                        }`}
-                        style={{
-                          background: design.isCutout
-                            ? design.darkStage
-                              ? "radial-gradient(circle at 50% 52%, #2B1A2E 0%, #150D18 100%)"
-                              : "radial-gradient(circle at 50% 52%, #FFFDF8 0%, #EFE0C6 70%, #E5D1B0 100%)"
-                            : "#150D18",
-                        }}
-                      >
-                        <img
-                          src={design.image}
-                          alt={design.alt}
-                          loading="lazy"
-                          draggable={false}
-                          className={`transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] ${
-                            design.isCutout
-                              ? "h-[84%] w-[84%] object-contain"
-                              : "h-full w-full object-cover"
-                          }`}
-                        />
-                      </div>
-
-                      <div className="space-y-2 text-center md:text-left">
-                        <h2 className="font-display text-2xl sm:text-[1.75rem] leading-[1.15] text-[#150D18]">
-                          {design.title}
-                        </h2>
-                        <p className="font-scribble text-xl leading-[1.25] text-[var(--cherry)]">
-                          “{design.note}”
-                        </p>
-                        <p className="text-sm sm:text-[15px] text-prose-light leading-[1.7] pt-1">
-                          {design.description}
-                        </p>
+                        <span
+                          aria-hidden="true"
+                          className="col-start-1 row-start-1 font-data text-base sm:text-lg leading-none tracking-[0.06em] text-[var(--cherry)] [backface-visibility:hidden] [transform:rotateX(180deg)] whitespace-nowrap"
+                        >
+                          {design.flipLabel}
+                        </span>
                       </div>
                     </div>
 
-                    <div className="pt-4 border-t border-dashed border-[#150D18]/20 flex flex-col sm:flex-row items-center justify-between gap-3">
-                      <Link
-                        href={`/?design=${design.id}#order-cake`}
-                        onClick={() => playPop()}
-                        className="link-icing text-sm text-[#150D18]"
-                      >
-                        Customize in Studio →
-                      </Link>
+                    <p className="font-scribble text-lg leading-[1.25] text-[#6B5852]">
+                      &ldquo;{design.note}&rdquo;
+                    </p>
+                  </div>
 
-                      <a
-                        href={buildWhatsAppOrder(design)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => playPop()}
-                        className="btn-cherry-icing px-4 py-2 text-xs sm:text-[13px] whitespace-nowrap lg:opacity-0 lg:translate-y-1 lg:group-hover:opacity-100 lg:group-hover:translate-y-0 lg:group-focus-within:opacity-100 lg:group-focus-within:translate-y-0 transition-all duration-200"
-                      >
-                        <span>Order this on WhatsApp</span>
-                        <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.5} />
-                      </a>
-                    </div>
-                  </motion.article>
-                );
-              })}
+                  <div className="flex flex-col items-center gap-3 pt-1">
+                    <Link
+                      href={`/?flavour=${design.flavourParam}#order-cake`}
+                      onClick={() => playPop()}
+                      className="link-icing text-sm text-[#150D18]"
+                    >
+                      Customize in Studio →
+                    </Link>
+
+                    <a
+                      href={buildWhatsAppOrder(design)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => playPop()}
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-[#150D18]/25 bg-transparent px-5 py-2.5 font-display font-semibold text-xs sm:text-sm text-[#150D18] transition-all duration-200 group-hover:bg-[var(--cherry)] group-hover:border-[var(--cherry)] group-hover:text-[var(--buttercream)] group-hover:shadow-[0_4px_0_var(--cherry-deep)] group-focus-within:bg-[var(--cherry)] group-focus-within:border-[var(--cherry)] group-focus-within:text-[var(--buttercream)] group-focus-within:shadow-[0_4px_0_var(--cherry-deep)] hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95"
+                    >
+                      <span>Order this on WhatsApp</span>
+                      <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.5} />
+                    </a>
+                  </div>
+                </motion.article>
+              ))}
             </AnimatePresence>
           </motion.div>
         </div>
       </section>
 
       <section
-        aria-label="Send your Instagram or Pinterest cake reference"
-        className="bg-[var(--night)] text-[var(--buttercream)] border-t border-[var(--line-dark)] py-16 md:py-20"
+        aria-label="Send your Pinterest or Instagram cake reference"
+        className="bg-[var(--night)] text-[var(--buttercream)] border-t border-[var(--line-dark)] py-16 md:py-24"
       >
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-left">
-          <div className="space-y-3 max-w-2xl">
-            <span className="inline-block font-data text-lg leading-none tracking-[0.08em] text-[var(--halo)]">
-              CUSTOM SCREENSHOT DESK · DIRECT TO B1 KITCHEN
-            </span>
-            <h2 className="font-display text-2xl sm:text-4xl leading-[1.12] text-[var(--buttercream)]">
-              Found a design on Instagram? Send us the screenshot.
-            </h2>
-            <p className="font-scribble text-xl sm:text-2xl text-[var(--halo)] -rotate-1">
-              Pin it, DM it, we bake it 100% eggless in Jhansi.
-            </p>
-          </div>
+        <div className="mx-auto max-w-4xl px-5 sm:px-8 flex flex-col items-center text-center gap-5">
+          <h2 className="font-display text-2xl sm:text-4xl leading-[1.12] text-[var(--buttercream)]">
+            Found a design on Pinterest or Instagram?
+          </h2>
+
+          <p className="text-base sm:text-lg text-prose-dark max-w-2xl leading-[1.72]">
+            Send us the screenshot on WhatsApp - our Civil Lines bakers will
+            quote exact weight &amp; price in 15 mins.
+          </p>
 
           <IcingButton
             href={customReferenceUrl}
             external
             variant="cherry"
-            className="px-7 py-4 text-sm sm:text-base whitespace-nowrap shrink-0"
+            className="mt-1 px-7 py-4 text-sm sm:text-base whitespace-nowrap"
           >
             <MessageCircle className="w-4 h-4" />
-            <span>Send screenshot on WhatsApp</span>
+            <span>Send Screenshot on WhatsApp</span>
             <ExternalLink className="w-4 h-4" />
           </IcingButton>
         </div>

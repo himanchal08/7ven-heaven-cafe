@@ -64,15 +64,20 @@ export function CakeBuilder() {
   const [candleLit, setCandleLit] = useState(false);
   const [openingWa, setOpeningWa] = useState(false);
 
-  // Sync from Lookbook (?design=<id>) query param on mount
+  // Sync from Lookbook (?flavour=<slug> or ?design=<id>) query param on mount
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+    const flavourSlug = params.get("flavour");
     const designId = params.get("design");
-    if (!designId) return;
-    const match = CAKE_LOOKBOOK_DESIGNS.find((d) => d.id === designId);
+    if (!flavourSlug && !designId) return;
+    const match = CAKE_LOOKBOOK_DESIGNS.find(
+      (d) =>
+        (flavourSlug && d.flavourParam === flavourSlug) ||
+        (designId && d.id === designId)
+    );
     if (!match) return;
 
-    setSelectedWonderName(`${match.title} (${match.category})`);
+    setSelectedWonderName(`${match.title} (${match.categories[0]})`);
     const sIdx = SPONGES.findIndex(
       (s) => s.name === match.studioPreset.sponge
     );
