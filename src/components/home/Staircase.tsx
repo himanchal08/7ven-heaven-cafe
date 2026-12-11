@@ -95,7 +95,7 @@ export function Staircase() {
   const pathRefs = useRef<(SVGPathElement | null)[]>([]);
   const handrailRef = useRef<SVGPathElement>(null);
   const doorwayRef = useRef<SVGPathElement>(null);
-  const [activeIdx, setActiveIdx] = useState(0);
+  const [activeIdx, setActiveIdx] = useState(DESCENT_STEPS.length - 1);
   const paletteId = useSitePalette();
   const isDarkSurface = getPaletteSpec(paletteId).isLightHero;
 
@@ -139,37 +139,25 @@ export function Staircase() {
             p,
             {
               strokeDashoffset: 0,
-              duration: 0.48,
+              duration: 0.44,
               ease: "power2.out",
             },
-            idx * 0.34
+            idx * 0.16
           );
-          if (idx < DESCENT_STEPS.length - 1) {
-            tl.call(
-              () => {
-                const nextIdx = idx + 1;
-                setActiveIdx(nextIdx);
-                const step = DESCENT_STEPS[nextIdx];
-                setCurrentFloor(step.floor, step.stat);
-              },
-              undefined,
-              idx * 0.34 + 0.24
-            );
-          }
         });
 
         if (handrailRef.current) {
           tl.to(
             handrailRef.current,
-            { strokeDashoffset: 0, duration: 2.1, ease: "power2.out" },
-            0.2
+            { strokeDashoffset: 0, duration: 1.45, ease: "power2.out" },
+            0.12
           );
         }
         if (doorwayRef.current) {
           tl.to(
             doorwayRef.current,
-            { strokeDashoffset: 0, duration: 0.8, ease: "power2.out" },
-            1.95
+            { strokeDashoffset: 0, duration: 0.65, ease: "power2.out" },
+            0.95
           );
         }
       }, section);

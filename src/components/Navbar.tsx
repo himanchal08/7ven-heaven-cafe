@@ -107,7 +107,7 @@ export function Navbar() {
           isLightMode ? "surface-light " : ""
         }${headerSurface}`}
       >
-        <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-2 sm:gap-4 px-4 sm:px-6 lg:px-10">
+        <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-1.5 sm:gap-4 px-3 sm:px-6 lg:px-10">
           <Link
             href="/"
             onClick={() => playPop()}
@@ -117,7 +117,7 @@ export function Navbar() {
             <img
               src={assets.brand.markSvg}
               alt="7ven Heaven"
-              className="h-8 w-8 sm:hidden"
+              className="h-7 w-7 sm:hidden"
             />
             <img
               src={
@@ -171,7 +171,7 @@ export function Navbar() {
             <div
               role="group"
               aria-label="Theme mode"
-              className={`hidden lg:inline-flex items-center rounded-md border p-0.5 transition-colors ${
+              className={`inline-flex items-center rounded-md border p-0.5 transition-colors ${
                 isLightMode
                   ? "border-[var(--line-light)] bg-night/[0.04]"
                   : "border-[var(--line-dark)] bg-white/[0.03]"
@@ -197,7 +197,7 @@ export function Navbar() {
                     aria-label={label}
                     aria-pressed={active}
                     title={label}
-                    className={`inline-flex h-7 w-7 items-center justify-center rounded transition-colors cursor-pointer ${
+                    className={`inline-flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded transition-colors cursor-pointer ${
                       active
                         ? isLightMode
                           ? "bg-night text-[var(--buttercream)]"
@@ -225,7 +225,7 @@ export function Navbar() {
                 soundOn ? "Mute sound effects" : "Enable sound effects"
               }
               title={soundOn ? "Audio ON" : "Audio OFF"}
-              className={`hidden lg:inline-flex h-9 w-9 items-center justify-center rounded-md border transition-colors cursor-pointer ${iconBtnTone}`}
+              className={`inline-flex h-7 w-7 sm:h-9 sm:w-9 items-center justify-center rounded-md border transition-colors cursor-pointer ${iconBtnTone}`}
             >
               {soundOn ? (
                 <Volume2
@@ -267,7 +267,7 @@ export function Navbar() {
                 type="button"
                 onClick={() => scrollToTarget("#order-cake", -72)}
                 variant="cherry"
-                className="px-3.5 sm:px-5 py-1.5 sm:py-2 text-xs sm:text-sm whitespace-nowrap"
+                className="px-3 sm:px-5 py-1.5 sm:py-2 text-xs sm:text-sm whitespace-nowrap"
               >
                 <span>
                   Order <span className="hidden sm:inline">a cake</span>
@@ -278,7 +278,7 @@ export function Navbar() {
               <IcingButton
                 href="/#order-cake"
                 variant="cherry"
-                className="px-3.5 sm:px-5 py-1.5 sm:py-2 text-xs sm:text-sm whitespace-nowrap"
+                className="px-3 sm:px-5 py-1.5 sm:py-2 text-xs sm:text-sm whitespace-nowrap"
               >
                 <span>
                   Order <span className="hidden sm:inline">a cake</span>
@@ -296,7 +296,7 @@ export function Navbar() {
               aria-expanded={menuOpen}
               aria-controls="lift-menu-overlay"
               aria-label="Open lift menu"
-              className={`inline-flex md:hidden h-9 w-9 items-center justify-center rounded-md border transition-colors cursor-pointer ${
+              className={`inline-flex md:hidden h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-md border transition-colors cursor-pointer ${
                 isLightMode
                   ? "border-[var(--line-light)] text-night"
                   : "border-[var(--line-dark)] text-[var(--buttercream)]"

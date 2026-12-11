@@ -217,66 +217,66 @@ export function LiftMenuOverlay({
                 })}
               </ul>
             </nav>
-          </motion.div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:hidden">
-            <div
-              role="group"
-              aria-label="Theme mode"
-              className="inline-flex items-center rounded-full border border-[var(--line-dark)] bg-night/90 p-1"
-            >
-              {(
-                [
-                  { id: "light", label: "LIGHT", toast: "Light Mode · Espresso & Pistachio", Icon: Sun },
-                  { id: "dark", label: "DARK", toast: "Dark Mode · Whipped Butter & Blueberry", Icon: Moon },
-                  { id: "christmas", label: "XMAS", toast: "Christmas Mode · Earl Grey & Fig", Icon: TreePine },
-                ] as const
-              ).map(({ id, label, toast, Icon }) => {
-                const active = paletteId === id;
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    onClick={() => {
-                      playPop();
-                      setSitePalette(id as SitePaletteId, true);
-                      showToast(toast);
-                    }}
-                    aria-pressed={active}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-data text-base leading-none tracking-[0.06em] transition-colors cursor-pointer ${
-                      active
-                        ? "bg-[var(--halo)] text-night"
-                        : "text-[var(--buttercream)]/75 hover:text-[var(--buttercream)]"
-                    }`}
-                  >
-                    <Icon className="w-3.5 h-3.5" />
-                    <span>{label}</span>
-                  </button>
-                );
-              })}
+            <div className="mt-4 pt-4 border-t border-[var(--line-dark)] flex flex-wrap items-center justify-between gap-3">
+              <div
+                role="group"
+                aria-label="Theme mode"
+                className="inline-flex items-center rounded-full border border-[var(--line-dark)] bg-night-deep/80 p-1"
+              >
+                {(
+                  [
+                    { id: "light", label: "LIGHT", toast: "Light Mode · Espresso & Pistachio", Icon: Sun },
+                    { id: "dark", label: "DARK", toast: "Dark Mode · Whipped Butter & Blueberry", Icon: Moon },
+                    { id: "christmas", label: "XMAS", toast: "Christmas Mode · Earl Grey & Fig", Icon: TreePine },
+                  ] as const
+                ).map(({ id, label, toast, Icon }) => {
+                  const active = paletteId === id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => {
+                        playPop();
+                        setSitePalette(id as SitePaletteId, true);
+                        showToast(toast);
+                      }}
+                      aria-pressed={active}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-data text-base leading-none tracking-[0.06em] transition-colors cursor-pointer ${
+                        active
+                          ? "bg-[var(--halo)] text-night"
+                          : "text-[var(--buttercream)]/75 hover:text-[var(--buttercream)]"
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                      <span>{label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  const next = toggleSound();
+                  showToast(next ? "Sound ON · Lift chimes active" : "Sound muted");
+                }}
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--line-dark)] bg-night-deep/80 px-3.5 py-2 font-data text-base leading-none tracking-[0.08em] text-[var(--buttercream)] hover:border-[var(--halo)] cursor-pointer"
+              >
+                {soundOn ? (
+                  <>
+                    <Volume2 className="w-3.5 h-3.5 text-[var(--halo)]" />
+                    <span>AUDIO ON</span>
+                  </>
+                ) : (
+                  <>
+                    <VolumeX className="w-3.5 h-3.5 text-[var(--buttercream)]/60" />
+                    <span>AUDIO OFF</span>
+                  </>
+                )}
+              </button>
             </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                const next = toggleSound();
-                showToast(next ? "Sound ON · Lift chimes active" : "Sound muted");
-              }}
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--line-dark)] bg-night/90 px-4 py-2 font-data text-lg leading-none tracking-[0.08em] text-[var(--buttercream)] hover:border-[var(--halo)] cursor-pointer"
-            >
-              {soundOn ? (
-                <>
-                  <Volume2 className="w-3.5 h-3.5 text-[var(--halo)]" />
-                  <span>AUDIO ON</span>
-                </>
-              ) : (
-                <>
-                  <VolumeX className="w-3.5 h-3.5 text-[var(--buttercream)]/60" />
-                  <span>AUDIO OFF</span>
-                </>
-              )}
-            </button>
-          </div>
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>
