@@ -296,10 +296,33 @@ export function Footer({ showGame = true }: FooterProps) {
         </div>
       </div>
 
-      <div className="border-t border-[var(--line-dark)] px-5 py-4 text-center">
-        <p className="font-data text-base sm:text-lg leading-snug tracking-[0.08em] text-[var(--buttercream)]/60">
-          EST. 2018 · 100% EGGLESS · OPEN DAILY 10 AM - 12 AM · CIVIL LINES, JHANSI · ALL RIGHTS RESERVED
-        </p>
+      <div className="border-t border-[var(--line-dark)] px-5 sm:px-8 lg:px-12 py-4">
+        <div className="mx-auto max-w-[1440px] flex flex-col md:flex-row items-center justify-between gap-2 text-center md:text-left font-data text-base sm:text-lg leading-snug tracking-[0.08em] text-[var(--buttercream)]/60">
+          <p>
+            EST. 2018 · 100% EGGLESS · OPEN DAILY 10 AM - 12 AM · CIVIL LINES, JHANSI · ALL RIGHTS RESERVED
+          </p>
+          <p className="inline-flex flex-wrap items-center justify-center gap-x-1.5 shrink-0">
+            <span>Made with</span>
+            <svg
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+              className="w-4 h-4 shrink-0 text-[var(--accent-dark)]"
+            >
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            <span className="sr-only">love</span>
+            <span>by</span>
+            <a
+              href="https://www.himanchalkhattri.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--buttercream)]/85 underline decoration-[var(--halo)]/55 underline-offset-4 transition-colors hover:text-[var(--halo)] hover:decoration-[var(--halo)] focus-visible:text-[var(--halo)]"
+            >
+              Himanchal Khattri
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );
